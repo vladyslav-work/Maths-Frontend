@@ -11,7 +11,8 @@ const Classes = ({ ClassesData }) => {
             </div>
             <div className="classes-container">
                 {ClassesData?.length === 0 ? (
-                    <CircularProgress />
+                    // <CircularProgress />
+                    <></>
                 ) : (
                     ClassesData.map((c, key) => (
                         <Fragment key={key}>

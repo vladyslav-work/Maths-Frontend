@@ -30,7 +30,8 @@ const Timetable = ({ classTimetable, SettingsData, timeTableTitleData }) => {
 
             <div className="timetable-container timetable-display-card">
                 {classTimetable?.length === 0 ? (
-                    <CircularProgress />
+                    // <CircularProgress />
+                    <></>
                 ) : (
                     classTimetable?.map((r, key) => (
                         <Fragment key={key}>

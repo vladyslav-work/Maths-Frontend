@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import finalLogo from '../../assets/finalLogo.png';
+import mathsteacherLogo from '../../assets/mathsteacherLogo.svg';
 import { Link } from 'react-router-dom';
 import './navbar.css';
 
@@ -9,7 +9,7 @@ const Navbar = () => {
         <div className="navbar" id="navbar">
             <div className="logo" id="logo">
                 <Link to="/">
-                    <img src={finalLogo} height={74} alt="Logo" />
+                    <img src={mathsteacherLogo} alt="Logo" />
                 </Link>
             </div>
 
@@ -138,7 +138,7 @@ const Navbar = () => {
                         </Link>
                     </li>
                     <li>
-                        <Link className="pink" to="/gallery" onClick={() => setMenuOpen(!menuOpen)}> 
+                        <Link className="pink" to="/gallery" onClick={() => setMenuOpen(!menuOpen)}>
                             Gallery
                         </Link>
                     </li>

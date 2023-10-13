@@ -4,15 +4,13 @@
     justify-content: space-between;
     box-sizing: border-box;
     width: 100%;
-    height: 80px;
-    max-height: 80px;
-    margin-top: 1.2rem;
+    height: 100px;
+    max-height: 100px;
     padding: 0 4rem;
     padding-bottom: 16px;
     align-items: center;
     border-bottom: 5px solid;
-    border-image: linear-gradient(
-            to right,
+    border-image: linear-gradient(to right,
             #f27b81 14.28%,
             #f7c44e 14.28%,
             #f7c44e 28.56%,
@@ -24,9 +22,7 @@
             #f7c44e 71.4%,
             #dd72b3 71.4%,
             #dd72b3 85.68%,
-            #fcc6e6 85.68%
-        )
-        5;
+            #fcc6e6 85.68%) 5;
 }
 
 .nav-container {
@@ -94,14 +90,16 @@
     justify-content: flex-end;
 }
 
-.top-nav-container > li > a {
+.top-nav-container>li>a {
     font-size: medium;
     font-weight: 400;
     color: gray;
 }
-.top-nav-container > li > a:hover {
+
+.top-nav-container>li>a:hover {
     color: black;
 }
+
 .pink:after {
     background-color: pink;
 }
@@ -201,8 +199,12 @@
     display: none;
 }
 
+.logo a img {
+    width: 160px;
+}
+
 @media screen and (max-width: 1024px) {
-    .logo > a > img {
+    .logo>a>img {
         height: 64px;
     }
 
@@ -221,13 +223,14 @@
 }
 
 @media screen and (max-width: 950px) {
-    .logo > a > img {
+    /* .logo>a>img {
         height: 60px;
-    }
+    } */
 
     .navbar {
-        padding-left: 40px;
-        padding-right: 40px;
+        padding-left: 15px;
+        padding-right: 15px;
+        height: 70px;
     }
 
     .nav-container li {
@@ -256,6 +259,8 @@
 
 @media screen and (max-width: 525px) {
     .navbar {
-        padding: 30px;
+        padding: 2px 15px 0px 0;
+        margin-top: -13px;
+        height: 80px;
     }
 }

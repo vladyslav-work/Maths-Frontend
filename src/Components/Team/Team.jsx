@@ -19,7 +19,8 @@ const Team = ({ TeachersData, teamPageDetails }) => {
 
             <div className="team-container">
                 {TeachersData?.length === 0 ? (
-                    <CircularProgress />
+                    // <CircularProgress />
+                    <></>
                 ) : (
                     TeachersData?.map((t, key) => (
                         <Fragment key={key} className="main-container">
