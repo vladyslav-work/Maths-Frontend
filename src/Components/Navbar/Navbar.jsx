@@ -9,7 +9,7 @@ const Navbar = () => {
         <div className="navbar" id="navbar">
             <div className="logo" id="logo">
                 <Link to="/">
-                    <img src={mathsteacherLogo} alt="Logo" />
+                    <img src={mathsteacherLogo} alt="Logo" height={70} />
                 </Link>
             </div>
 
