@@ -19,6 +19,7 @@ const SuccessPage = () => {
         course_data: from.course_data,
         course_time: from.course_time,
         course_location: from.course_location,
+        subjectStatus: "math"
       }
       axios
         .post(`${API_URL}/api/join-courses`, data)
