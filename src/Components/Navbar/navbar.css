@@ -4,8 +4,8 @@
     justify-content: space-between;
     box-sizing: border-box;
     width: 100%;
-    height: 100px;
-    max-height: 100px;
+    height: 80px;
+    max-height: 80px;
     margin-top: 1.2rem;
     padding: 0 4rem;
     padding-bottom: 16px;
@@ -198,10 +198,6 @@
 .right,
 .menu {
     display: none;
-}
-
-.logo a img {
-    width: 170px;
 }
 
 @media screen and (max-width: 1024px) {
