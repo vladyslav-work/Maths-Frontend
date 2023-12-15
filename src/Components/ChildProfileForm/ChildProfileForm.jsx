@@ -199,10 +199,8 @@ const ChildProfileForm = () => {
                                 style={{ maxWidth: '700px', marginBottom: '12px', fontSize: '17px', fontFamily: 'Open Sans' }}
                             >
                                 If you are interested in Math tuition for your child, please complete the expression of interest form
-                                below, and we will get in touch with you as soon as possible. Or please email us at{' '}
-                                <a href="mailto:hello@englishteacher.co.uk" className="contact-link-style">
-                                    hello@englishteacher.co.uk{' '}
-                                </a>
+                                below, and we will get in touch with you as soon as possible.
+                               
                             </p>
                         </div>
                         <hr style={{ width: '98%' }} />
