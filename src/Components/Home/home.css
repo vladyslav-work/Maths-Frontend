@@ -61,16 +61,12 @@
         margin-right: 4rem;
     }
 
-    .header-image img {
-        height: 95%;
-    }
-
 }
 
 @media screen and (max-width: 1225px) {
-    .header-image img {
+    /* .header-image img {
         height: 90%;
-    }
+    } */
 
     .header-content h1 {
         font-size: 48px;
