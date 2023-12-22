@@ -72,14 +72,7 @@ input {
     line-height: 1.2em;
 }
 
-textarea {
-    min-width: 99%;
-    max-width: 99%;
-    min-height: 100px;
-    max-height: 140px;
-    margin-top: 5px;
-    padding: 5px;
-}
+
 .red {
     color: red;
 }

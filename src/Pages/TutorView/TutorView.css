@@ -38,14 +38,7 @@ p {
     font-family: 'Open Sans';
 }
 
-textarea {
-    min-width: 99%;
-    max-width: 99%;
-    min-height: 100px;
-    max-height: 140px;
-    margin-top: 5px;
-    padding: 5px;
-}
+
 
 .red {
     color: red;
@@ -88,10 +81,10 @@ textarea {
     margin: 1rem 0;
 }
 
-.tutor-view-container .text-header .price{
+.tutor-view-container .text-header .price {
     font-size: 25pt;
     font-weight: 700;
-    text-wrap:nowrap;
+    text-wrap: nowrap;
 }
 
 .tutor-view-container .text {
@@ -114,7 +107,7 @@ textarea {
     margin-bottom: 0.5rem;
 }
 
-.tutor-view-container .info:last-child{
+.tutor-view-container .info:last-child {
     justify-content: flex-end;
     margin-top: 1rem;
     margin-bottom: 0;
@@ -147,8 +140,23 @@ textarea {
     margin-bottom: 0.25rem;
 }
 
-.tutor-view-container .box.about h3{
+.tutor-view-container .box.about h3 {
     margin-left: 1rem;
+}
+
+.tutor-view-container .message-button-box {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.tutor-view-container .social-link {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+}
+
+.tutor-view-container .right-container>div {
+    height:fit-content;
 }
 
 
@@ -178,25 +186,47 @@ textarea {
     .tutor-view-container {
         flex-direction: column;
     }
+
     .tutor-view-container .button {
         display: none;
+    }
+
+    .tutor-view-container .right-container {
+        flex: 3;
+        display: flex;
+        gap: 2rem;
+    }
+
+    .tutor-view-container .right-container .message {
+        flex: 1
+    }
+
+    .tutor-view-container .right-container .links {
+        width: 200px;
     }
 }
 
 @media screen and (max-width: 768px) {
-    .tutor-view-container .box.main{
+    .tutor-view-container .box.main {
         flex-direction: column;
     }
 
-    .tutor-view-container .description{
+    .tutor-view-container .description {
         width: 100%;
+    }
 }
-}
-
-
 
 @media screen and (max-width: 525px) {
     .tutor-view {
         margin: 30px;
+    }
+
+    .tutor-view-container .right-container {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .tutor-view-container .right-container .links {
+        width: auto;
     }
 }

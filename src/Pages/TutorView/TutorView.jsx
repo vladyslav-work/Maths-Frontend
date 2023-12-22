@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import './TutorView.css';
-import { LocationOnOutlined, EmailOutlined, PhoneOutlined } from '@mui/icons-material';
+import { LocationOnOutlined, EmailOutlined, PhoneOutlined, SendOutlined, Instagram, Twitter,LinkedIn, Web, Facebook } from '@mui/icons-material';
 import { useDispatch, useSelector } from 'react-redux';
 import userAvatar from '../../assets/User-avatar.svg.png'
+import Textarea from '../../Components/TextArea';
+import { Button } from '@mui/material';
+import { Link } from 'react-router-dom';
 
 const TutorView = () => {
   const dispatch = useDispatch();
@@ -49,11 +52,27 @@ const TutorView = () => {
       </div>
       <div className="right-container">
         <div className="box message">
-          <textarea cols="30" rows="10"></textarea>
+          <h3 style={{ margin: '0 0 0.5rem 1rem' }}>Message</h3>
+          <Textarea minRows={5} style={{ width: '100%' }} placeholder='your message...' />
+          <div className="message-button-box">
+            <Button
+              type="button"
+              variant="contained"
+              sx={{ backgroundColor: '#0084ff', ':hover': { bgcolor: '#0084ffaa' } }}
+              onClick={() => {
+              }}
+            >
+              <SendOutlined style={{ marginRight: '0.75rem' }} /> Send
+            </Button>
+          </div>
         </div>
         <div className="box links">
-          <div className="tutor-view-box">
-          </div>
+          <h3 style={{ margin: '0 0 0.5rem 1rem' }}>Social Links</h3>
+          <a href="https://pdfcake.com" target='_blank' rel='noreferrer' className='social-link'> <Facebook style={{ marginRight: '0.75rem'}} /> facebook</a>
+          <a href="https://pdfcake.com" target='_blank' rel='noreferrer' className='social-link'> <Instagram style={{ marginRight: '0.75rem', color:'#7700ff'  }} /> instagram</a>
+          <a href="https://pdfcake.com" target='_blank' rel='noreferrer' className='social-link'> <Twitter style={{ marginRight: '0.75rem',color:'#000000' }} /> twitter</a>
+          <a href="https://pdfcake.com" target='_blank' rel='noreferrer' className='social-link'> <LinkedIn style={{ marginRight: '0.75rem',color:'#0d4c94' }} /> linkedin</a>
+          <a href="https://pdfcake.com" target='_blank' rel='noreferrer' className='social-link'> <Web style={{ marginRight: '0.75rem',color:'#10ac02' }} /> website</a>
         </div>
       </div>
     </div>
