@@ -78,7 +78,7 @@ const Navbar = () => {
                         </Link>
                     </li>
                     <li>
-                        <Link className="pink" to="/team" onClick={() => setMenuOpen(!menuOpen)}>
+                        <Link className="pink" to="/search" onClick={() => setMenuOpen(!menuOpen)}>
                             Find math tutor
                         </Link>
                     </li>
@@ -100,7 +100,7 @@ const Navbar = () => {
                         </Link>
                     </li>
                     <li>
-                        <Link className="pink" to="/contact-us" onClick={() => setMenuOpen(!menuOpen)}>
+                        <Link className="pink" to="/signin" onClick={() => setMenuOpen(!menuOpen)}>
                             Sign in
                         </Link>
                     </li>
