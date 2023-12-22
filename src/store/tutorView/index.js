@@ -7,7 +7,7 @@ const initialState = {
   firstName: 'Ali',
   lastName: 'Lei',
   title: 'Maths Teacher',
-  about: 'about soiehfwop wop jweioc jwoefhwpefweo',
+  about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
   online: true,
   faceToFace: true,
   location: 'London, UK',
@@ -20,7 +20,11 @@ const initialState = {
     student: 'student',
     studyingLevel: 'A-level'
   },
-  avatar: null
+  avatar: null,
+  email:'user@gmail.com',
+  phone:'12345678',
+  level:'A-level',
+  gender:'male'
 }
 
 export const uploadAvatar = createAsyncThunk('search/uploadAvatar', async (avatarFile) => {

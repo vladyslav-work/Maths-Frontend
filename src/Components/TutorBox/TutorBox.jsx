@@ -3,14 +3,16 @@ import userAvatar from '../../assets/User-avatar.svg.png'
 import { ComputerOutlined, LocationOnOutlined, PersonOutlined } from "@mui/icons-material";
 import { Button } from "@mui/material";
 import './TutorBox.css'
+import { useNavigate } from "react-router-dom";
 
 const TutorBox = (props) => {
+  const navigate = useNavigate()
   const { tutor } = props;
   const { firstName, lastName, avatar, location, about, range, qualifications, title, online, inPerson } = tutor
   const costText = value => `\u00A3${value}`;
   console.log(qualifications);
   return (
-    <div className="tutor-box">
+    <div className="tutor-box" onClick={() => navigate('/tutor/1')}>
       <div className="avatar">
         <img src={avatar ?? userAvatar} alt="" />
       </div>
@@ -32,7 +34,7 @@ const TutorBox = (props) => {
               </div>
             </div>
           </div>
-          <div className="button"><Button variant="contained" style={{textWrap:'nowrap'}}>View Profile</Button></div>
+          <div className="button"><Button variant="contained" style={{textWrap:'nowrap'}} onClick={() => navigate('/tutor/1')} >View Profile</Button></div>
         </div>
         <hr />
         <div className="about">

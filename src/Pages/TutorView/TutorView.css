@@ -5,11 +5,17 @@
     justify-content: center;
     padding: 2rem;
     gap: 2rem;
-    padding-top: 0;
+}
+
+.tutor-view-container .left-container {
+    flex: 7;
+}
+
+.tutor-view-container .right-container {
+    flex: 3;
 }
 
 .tutor-view-container .box {
-    text-align: center;
     padding: 1rem 1rem;
     border: 1px solid whitesmoke;
     border-radius: 10px;
@@ -18,58 +24,18 @@
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
-
-
-.sub-tutor-view-box{
-    display: block;
+.tutor-view-container .box:not(:last-child) {
+    margin-bottom: 2rem;
 }
 
-.tutor-view-box {
-    width: 100%;
-}
-
-.filter-box {
-    width: 20%;
-    min-width: 300px;
-    margin-top: 3rem;
-}
-
-.result-box {
-    flex:1
-}
-
-.tutor-view-container .name-box {
+.tutor-view-container .box.main {
     display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    margin-bottom: 0.5rem;
-    align-items: center;
-    margin: 0.5rem 0;
-}
-
-
-
-.page-heading {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
     align-items: center;
 }
-
-
-
 
 p {
     font-size: 17px;
     font-family: 'Open Sans';
-}
-
-input {
-    margin-top: 5px;
-    padding: 5px;
-    min-width: 280px;
-    margin-right: 10px;
-    line-height: 1.2em;
 }
 
 textarea {
@@ -80,45 +46,124 @@ textarea {
     margin-top: 5px;
     padding: 5px;
 }
+
 .red {
     color: red;
 }
-.input-container {
-    display: flex;
-    flex-direction: column;
-}
-
-.btn-class {
-    width: 120px;
-    padding: 8px 12px;
-    color: white;
-    background: red;
-}
 
 
-.tutor-view-container .pagination-box{
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 0.5rem;
-}
-
-.tutor-view-container .pagination-box nav:last-child{
-    display: none;
-}
-
-.name {
-    flex: 1;
+.tutor-view-container .avatar {
+    height: 100%;
     width: auto;
 }
 
+.tutor-view-container .main-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-transform: capitalize;
+}
+
+.tutor-view-container .title {
+    font-size: 25pt;
+    font-weight: 800;
+    text-transform: capitalize;
+    margin-bottom: 0.5rem;
+}
+
+.tutor-view-container .avatar img {
+    height: 200px;
+    width: auto;
+}
+
+.tutor-view-container .description {
+    flex: 1;
+}
+
+.tutor-view-container .text-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+}
+
+.tutor-view-container .text-header .price{
+    font-size: 25pt;
+    font-weight: 700;
+    text-wrap:nowrap;
+}
+
+.tutor-view-container .text {
+    flex: 1;
+}
+
+.tutor-view-container .button {
+    flex: 0;
+    padding: 1rem 0 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tutor-view-container .info {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.tutor-view-container .info:last-child{
+    justify-content: flex-end;
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+.tutor-view-container .name {
+    margin-right: 0.5rem;
+    font-size: 30pt;
+    font-weight: 800;
+    color: rgb(0, 68, 255);
+}
+
+
+.tutor-view-container .info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.tutor-view-container .qualification {
+    display: inline-block;
+    margin: 0.5rem;
+    border: black solid 1px;
+    padding: 0.2rem 0.5rem;
+    border-radius: 1rem;
+}
+
+.tutor-view-container .qualification-title {
+    margin-top: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.tutor-view-container .box.about h3{
+    margin-left: 1rem;
+}
+
+
+@media screen and (max-width: 1050px) {
+    .tutor-view-container .button {
+        display: flex;
+    }
+}
+
+
+
+
 @media screen and (max-width: 1200px) {
-    input[type='file'] {
-        min-width: 26%;
-        max-width: 100% !important;
-        padding: 10px;
-        border-radius: 5px;
-        margin-bottom: 5px;
-        margin-left: 0px;
+    .tutor-view-container .button {
+        display: none;
     }
 }
 
@@ -127,27 +172,25 @@ textarea {
         width: 100%;
         margin-top: 2rem;
     }
-
-    .tutor-view-container{
-        flex-direction: column;
-        gap: 0;
-    }
-
-    .sub-tutor-view-box{
-        display: flex;
-        gap: 1rem;
-    }
 }
 
 @media screen and (max-width: 899px) {
-    
-}
-@media screen and (max-width: 768px) {
-    
-
-    .sub-tutor-view-box {
-        display: block;
+    .tutor-view-container {
+        flex-direction: column;
     }
+    .tutor-view-container .button {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .tutor-view-container .box.main{
+        flex-direction: column;
+    }
+
+    .tutor-view-container .description{
+        width: 100%;
+}
 }
 
 
@@ -155,31 +198,5 @@ textarea {
 @media screen and (max-width: 525px) {
     .tutor-view {
         margin: 30px;
-    }
-
-    .name{
-        flex:auto;
-        width: 100%;
-    }
-
-    .filter-box{
-        width: 100%;
-        min-width: 0;
-    }
-
-    .tutor-view-container {
-        flex-direction: column;
-    }
-
-    .tutor-view-container .up-pagination {
-        display: none;
-    }
-
-    .tutor-view-container .pagination-box nav:last-child{
-        display: block;
-    }
-
-    .tutor-view-container .pagination-box nav:first-child{
-        display: none;
     }
 }
