@@ -16,7 +16,6 @@ import TeamDetailsCard from '../Components/Team/DetailsCard/TeamDetailsCard';
 // import { ResourcesData } from './Resources/Resources'
 // import { ClassesData } from './Classes/Classes';
 // import { CoursesData } from './Courses/Courses';
-import ChildProfileForm from '../Components/ChildProfileForm/ChildProfileForm';
 import ClassDetailsTimetable from '../Components/Timetable/ClassDetailsTimetable/ClassDetailsTimetable';
 import AboutUs from './AboutUs';
 import Faq from '../Components/FAQ';
@@ -26,6 +25,7 @@ import Gallery from '../Components/Gallery/Gallery';
 import SuccessPage from '../Components/SuccessPage/SuccessPage';
 import Profile from './Profile/Profile';
 import Search from './Search/Search';
+import Contact from './Contact/Contact';
 
 // import axios from 'axios';
 
@@ -67,7 +67,7 @@ const Routing = ({
                 <Route path="/testimonials" element={<Testimonials TestimonialsData={TestimonialsData} />} />
                 <Route path="/team" element={<Team TeachersData={TeachersData} teamPageDetails={teamPageDetails} />} />
                 {/* <Route path="/contact" element={<Contact />} /> */}
-                <Route path="/contact" element={<ChildProfileForm />} />
+                <Route path="/contact" element={<Contact />} />
                 
                 <Route path="/about" element={<AboutUs AboutUsData={AboutUsData} />} />
                 <Route path="/faq" element={<Faq faqDetailsData={faqDetailsData} faqData={faqData} />} />
