@@ -1,22 +1,32 @@
-.childprofile {
+.contact {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     padding: 1rem 0rem;
     margin: 1rem 4rem;
-
     border: 1px solid whitesmoke;
     border-radius: 10px;
+    max-width: 100%;
+    margin: 30px;
+    width: 600px ! important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);;
 }
-.childprofile-container {
+.contact-container {
     width: 100%;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
+}
+
+.contact-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
 }
 
 .page-heading {
@@ -50,13 +60,14 @@ p {
 input {
     margin-top: 5px;
     padding: 5px;
-    min-width: 240px;
     margin-right: 10px;
     line-height: 1.2em;
 }
+
 .inp250 {
     min-width: 505px;
 }
+
 textarea {
     min-width: 99%;
     max-width: 99%;
@@ -95,35 +106,22 @@ textarea {
 .contact-link-style:hover {
     color: #2baaff !important;
 }
+
+.submit-contact {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.submit-contact > *{
+    flex:0;
+    padding-right: 1rem;
+    padding-left: 1rem;
+    min-width: 100px ! important;
+}
+
 @media screen and (max-width: 525px) {
-    .childprofile {
-        margin: 30px;
-    }
-    .page-heading {
-        text-align: center;
-    }
-    .submitbtn-inside {
-        float: right;
-        margin-top: 10px;
-    }
-}
-@media (min-width: 526px) and (max-width: 768px) {
-    .submitbtn-inside {
-        float: right;
-        margin-top: 10px;
-    }
-}
-@media (min-width: 769px) and (max-width: 899px) {
-    .submitbtn-inside {
-        float: right;
-        margin-top: 10px;
-    }
-}
-@media (min-width: 900px) and (max-width: 1050px) {
-    .submitbtn-inside {
-        float: none;
-        margin-top: 10px;
-        display: flex;
-        margin-left: 10px;
+    .submit-contact > *{
+        flex:1
     }
 }

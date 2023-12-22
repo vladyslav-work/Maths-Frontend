@@ -56,11 +56,11 @@ const SuccessPage = () => {
           <div className='div_class'>
             <i class="checkmark">✓</i>
           </div>
-          <h1>Thank you for your payment to <a href='https://englishteacher.co.uk'>englishteacher.co.uk.</a> </h1>
-          <p>You will also receive an email with regards to the couse details.</p>
+          <h1>Thank you for your payment to <a href='https://mathteacher.co.uk'>mathteacher.co.uk.</a> </h1>
+          <p>You will also receive an email with regards to the course details.</p>
           <div className='thankyou-payment-grid'>
             <div className='thankyou-payment-6'>
-              <p>englishteacher.co.uk</p>
+              <p>mathteacher.co.uk</p>
             </div>
             <div className='thankyou-payment-6'>
               <h4>{planName}</h4>

@@ -6,6 +6,27 @@
 }
 
 
-.header-component{
-    min-height:calc(100vh - 100px - 70px);
+main {
+    /* min-height: 500px; */
+    position: relative;
+    margin-top: 80px;
+    min-height: calc(100vh - 140px);
+}
+
+main::after{
+    content: '';
+}
+
+.m-0 {
+    margin: 0 !important;
+}
+
+.mx-0 {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.my-0 {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
 }

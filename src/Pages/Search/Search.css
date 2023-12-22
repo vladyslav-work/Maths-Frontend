@@ -1,23 +1,53 @@
-.childprofile {
+.search-container {
+    width: 100%;
+    height: 100%;
     display: flex;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
+    padding: 2rem;
+    gap: 2rem;
+    padding-top: 0;
+}
 
-    padding: 1rem 0rem;
-    margin: 1rem 4rem;
-
+.box {
+    text-align: center;
+    padding: 1rem 1rem;
     border: 1px solid whitesmoke;
     border-radius: 10px;
-}
-.childprofile-container {
+    padding: 1rem;
     width: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
+
+
+
+.sub-search-box{
+    display: block;
+}
+
+.search-box {
+    width: 100%;
+}
+
+.filter-box {
+    width: 20%;
+    min-width: 300px;
+    margin-top: 3rem;
+}
+
+.result-box {
+    flex:1
+}
+
+.search-container .name-box {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+    align-items: center;
+    margin: 0.5rem 0;
+}
+
+
 
 .page-heading {
     display: flex;
@@ -79,10 +109,6 @@ textarea {
     color: white;
     background: red;
 }
-.submitbtn-inside {
-    float: right;
-    margin-top: 140px;
-}
 .childheading {
     display: flex;
     align-items: flex-start;
@@ -94,6 +120,16 @@ textarea {
 }
 .contact-link-style:hover {
     color: #2baaff !important;
+}
+
+.search-container .pagination-box{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.5rem;
+}
+
+.search-container .pagination-box nav:last-child{
+    display: none;
 }
 
 input[type='file'] {
@@ -122,52 +158,24 @@ input[type='file']::file-selector-button {
 input[type='file']::file-selector-button:hover {
     background: #0099ff;
 }
-@media screen and (max-width: 525px) {
-    .childprofile {
-        margin: 30px;
-    }
-    .page-heading {
-        text-align: center;
-    }
+
+.name{
+    flex: 1;
+    width: auto;
+}
+
+@media screen and (max-width: 1200px) {
     input[type='file'] {
-        min-width: 88%;
+        min-width: 26%;
         max-width: 100% !important;
         padding: 10px;
         border-radius: 5px;
         margin-bottom: 5px;
-    }
-    .submitbtn-inside {
-        float: right;
-        margin-top: 10px;
+        margin-left: 0px;
     }
 }
-@media (min-width: 526px) and (max-width: 768px) {
-    input[type='file'] {
-        min-width: 90%;
-        max-width: 100% !important;
-        padding: 10px;
-        border-radius: 5px;
-        margin-bottom: 5px;
-    }
-    .submitbtn-inside {
-        float: right;
-        margin-top: 10px;
-    }
-}
-@media (min-width: 769px) and (max-width: 899px) {
-    input[type='file'] {
-        min-width: 96%;
-        max-width: 100% !important;
-        padding: 10px;
-        border-radius: 5px;
-        margin-bottom: 5px;
-    }
-    .submitbtn-inside {
-        float: right;
-        margin-top: 10px;
-    }
-}
-@media (min-width: 900px) and (max-width: 1050px) {
+
+@media screen and (max-width: 1050px) {
     input[type='file'] {
         min-width: 26%;
         max-width: 100% !important;
@@ -184,17 +192,98 @@ input[type='file']::file-selector-button:hover {
         display: flex;
         margin-left: 10px;
     }
+
+    .filter-box {
+        width: 100%;
+        margin-top: 2rem;
+    }
+
+    .search-container{
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .sub-search-box{
+        display: flex;
+        gap: 1rem;
+    }
 }
-@media (min-width: 1051px) and (max-width: 1200px) {
+
+@media screen and (max-width: 899px) {
     input[type='file'] {
-        min-width: 26%;
+        min-width: 96%;
         max-width: 100% !important;
         padding: 10px;
         border-radius: 5px;
         margin-bottom: 5px;
-        margin-left: 0px;
     }
-    input {
-        min-width: 280px !important;
+    .submitbtn-inside {
+        float: right;
+        margin-top: 10px;
+    }
+}
+@media screen and (max-width: 768px) {
+    input[type='file'] {
+        min-width: 90%;
+        max-width: 100% !important;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 5px;
+    }
+    .submitbtn-inside {
+        float: right;
+        margin-top: 10px;
+    }
+
+    .sub-search-box {
+        display: block;
+    }
+}
+
+
+
+@media screen and (max-width: 525px) {
+    .search {
+        margin: 30px;
+    }
+    .page-heading {
+        text-align: center;
+    }
+    input[type='file'] {
+        min-width: 88%;
+        max-width: 100% !important;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 5px;
+    }
+    
+    .submitbtn-inside {
+        width: 100%;
+    }
+    
+    .name{
+        flex:auto;
+        width: 100%;
+    }
+
+    .filter-box{
+        width: 100%;
+        min-width: 0;
+    }
+
+    .search-container {
+        flex-direction: column;
+    }
+
+    .search-container .up-pagination {
+        display: none;
+    }
+
+    .search-container .pagination-box nav:last-child{
+        display: block;
+    }
+
+    .search-container .pagination-box nav:first-child{
+        display: none;
     }
 }

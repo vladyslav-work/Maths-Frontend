@@ -1,12 +1,12 @@
 .header {
+    position: absolute;
     display: flex;
     flex-direction: row;
-    height: calc(100vh - 100px - 70px);
+    height: 100%;
     background-color: rgb(255, 249, 241);
-
     box-sizing: border-box;
+    width: 100%;
 }
-
 
 .header-image {
     width: 60%;
@@ -19,6 +19,8 @@
 
 .header-image img {
     max-width: 780px;
+    height: auto ! important;
+    width: 100%;
 }
 
 .header-container {
@@ -29,6 +31,7 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+    flex: 1;
 }
 
 .header-content {
@@ -75,9 +78,6 @@
 }
 
 @media screen and (max-width: 1045px) {
-    .header-image img {
-        height: 88%;
-    }
 
     .header-container {
         width: 60%;
@@ -120,7 +120,6 @@
 
     .header-image img {
         position: relative;
-        height: 480px;
         left: -20px;
     }
 

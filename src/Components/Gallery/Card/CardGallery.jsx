@@ -61,8 +61,6 @@ export default function CardGallery(props) {
                         {ReactHtmlParser(props?.test?.details)}
                     </Typography>
                 </CardContent>
-
-
                 {/* </CardActionArea> */}
             </Card>
             <FsLightbox toggler={toggler} sources={[props.test.img?.url]} />

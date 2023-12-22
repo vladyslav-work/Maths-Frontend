@@ -10,14 +10,12 @@ const Home = () => {
 
       <div className="header-container">
         <div className="header-content">
-
-          <h1>Specialist Math<br />Tuition Centre</h1>
-          <h2>Run by Qualified Math Teachers</h2>
+          <h1>Looking for a Maths Tutors</h1>
+          <h2>Search out Maths Tutor's Directory</h2>
           <h4>Primary / 11+</h4>
-          <h4>KS3</h4>
-          <h4>GCSE</h4>
+          <h4>Secondary / GCSE</h4>
           <h4>A Level</h4>
-
+          <h4>University</h4>
         </div>
       </div>
     </div>

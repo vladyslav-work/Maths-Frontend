@@ -1,8 +1,8 @@
 import './App.css';
 import * as React from 'react';
-import Footer from './Components/Footer/Footer';
-import Navbar from './Components/Navbar/Navbar';
-import Routing from './Components/Routes';
+import Footer from './Pages/Footer/Footer';
+import Navbar from './Pages/Navbar/Navbar';
+import Routing from './Pages/Routes';
 import axios from 'axios';
 
 import { API_URL } from './api';
@@ -74,9 +74,10 @@ function App() {
 
         // get about
         axios
-            .get(`${API_URL}/api/about-us?subject=math`)
+            .get(`${API_URL}/api/about-us`)
             .then((res) => {
-                setAboutUsData(res.data);
+                console.log(res.data);
+                setAboutUsData(res.data[0]);
             })
             .catch((error) => console.log(error));
 
@@ -110,7 +111,7 @@ function App() {
             <nav>
                 <Navbar />
             </nav>
-            <header className="header-component">
+            <main className="header-component">
                 <Routing
                     ClassesData={ClassesData}
                     GalleryData={GalleryData}
@@ -126,7 +127,7 @@ function App() {
                     faqData={faqData}
                     teamPageDetails={teamPageDetails}
                 />
-            </header>
+            </main>
             <footer>
                 <Footer />
             </footer>

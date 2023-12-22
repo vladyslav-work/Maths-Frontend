@@ -4,6 +4,10 @@
   src: url('/src/assets/Fonts/GT-Super-Display-Regular.woff2') format('woff2');
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: 'Open Sans', sans-serif, BlinkMacSystemFont, 'Segoe UI',  'Oxygen',
@@ -11,9 +15,18 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x:hidden;
+  padding: 0;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+a {
+  color: #0099FF;
+}
+
+a:hover {
+  color: #57bcff;
 }

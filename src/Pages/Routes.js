@@ -1,28 +1,31 @@
 import React from 'react';
 import Home from './Home/Home';
-import Classes from './Classes/Classes';
-import Timetable from './Timetable/Timetable';
-import Courses from './Courses/Courses';
-import Resources from './Resources/Resources';
-import Testimonials from './Testimonials/Testimonials';
-import Team from './Team/Team';
+import Classes from '../Components/Classes/Classes';
+import Timetable from '../Components/Timetable/Timetable';
+import Courses from '../Components/Courses/Courses';
+import Resources from '../Components/Resources/Resources';
+import Testimonials from '../Components/Testimonials/Testimonials';
+import Team from '../Components/Team/Team';
 // import Contact from './Contact/Contact';
 import { Routes, Route } from 'react-router-dom';
-import ResourceDetailsCard from './Resources/DetailsCard/ResourceDetailsCard';
-import ClassDetailsCard from './Classes/DetailsCard/ClassDetailsCard';
-import CourseDetailsCard from './Courses/DetailsCard/CourseDetailsCard';
-import TeamDetailsCard from './Team/DetailsCard/TeamDetailsCard';
+import ResourceDetailsCard from '../Components/Resources/DetailsCard/ResourceDetailsCard';
+import ClassDetailsCard from '../Components/Classes/DetailsCard/ClassDetailsCard';
+import CourseDetailsCard from '../Components/Courses/DetailsCard/CourseDetailsCard';
+import TeamDetailsCard from '../Components/Team/DetailsCard/TeamDetailsCard';
 //data
 // import { ResourcesData } from './Resources/Resources'
 // import { ClassesData } from './Classes/Classes';
 // import { CoursesData } from './Courses/Courses';
-import ChildProfileForm from './ChildProfileForm/ChildProfileForm';
-import ClassDetailsTimetable from './Timetable/ClassDetailsTimetable/ClassDetailsTimetable';
+import ChildProfileForm from '../Components/ChildProfileForm/ChildProfileForm';
+import ClassDetailsTimetable from '../Components/Timetable/ClassDetailsTimetable/ClassDetailsTimetable';
 import AboutUs from './AboutUs';
-import Faq from './FAQ';
-import JoinTeam from './JoinTeam/JoinTeam';
-import Gallery from './Gallery/Gallery';
-import SuccessPage from './SuccessPage/SuccessPage';
+import Faq from '../Components/FAQ';
+import SignUp from './Signup/SignUp';
+import SignIn from './Signin/SignIn';
+import Gallery from '../Components/Gallery/Gallery';
+import SuccessPage from '../Components/SuccessPage/SuccessPage';
+import Profile from './Profile/Profile';
+import Search from './Search/Search';
 
 // import axios from 'axios';
 
@@ -44,10 +47,13 @@ const Routing = ({
     teamPageDetails,
 }) => {
     return (
-        <div>
             <Routes>
                 <Route path="/" element={<Home />} />
+                <Route path="/signup" element={<SignUp />} />
+                <Route path='/signin' element={<SignIn />} />
+                <Route path="/profile" element={<Profile />} />
                 <Route path="/thank-you" element={<SuccessPage />} />
+                <Route path='/search' element={<Search/>}/>
                 <Route exact path="/classes" element={<Classes ClassesData={ClassesData} />} />
                 <Route
                     path="/timetable"
@@ -61,9 +67,9 @@ const Routing = ({
                 <Route path="/testimonials" element={<Testimonials TestimonialsData={TestimonialsData} />} />
                 <Route path="/team" element={<Team TeachersData={TeachersData} teamPageDetails={teamPageDetails} />} />
                 {/* <Route path="/contact" element={<Contact />} /> */}
-                <Route path="/contact-us" element={<ChildProfileForm />} />
-                <Route path="/join-team" element={<JoinTeam />} />
-                <Route path="/about-us" element={<AboutUs AboutUsData={AboutUsData} />} />
+                <Route path="/contact" element={<ChildProfileForm />} />
+                
+                <Route path="/about" element={<AboutUs AboutUsData={AboutUsData} />} />
                 <Route path="/faq" element={<Faq faqDetailsData={faqDetailsData} faqData={faqData} />} />
                 {/* <Route path="/about-banne-demo" element={<AboutBannerDemo faqDetailsData={faqDetailsData} />} /> */}
                 {ResourcesData.map((d, key) => {
@@ -86,7 +92,6 @@ const Routing = ({
                     return <Route key={key} path={`/team/${t?._id}`} element={<TeamDetailsCard team={t} />} />;
                 })}
             </Routes>
-        </div>
     );
 };
 
