@@ -1,5 +1,5 @@
 import React from 'react';
-// import './Contact.css';
+
 
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
@@ -16,6 +16,8 @@ import { hover } from '@testing-library/user-event/dist/hover';
 import Swal from 'sweetalert2';
 import errorIcon from '../../assets/error-icon.png';
 import successIcon from '../../assets/success-icon.png';
+
+import './contact.css';
 
 const recaptchaRef = React.createRef();
 
