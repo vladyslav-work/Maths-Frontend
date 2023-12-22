@@ -3,11 +3,10 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { backStep, nextStep, setTutorWay, setRange } from '../../../store/profile'
+import { backStep, nextStep } from '../../../store/profile'
 import { FormLabel,  FormControl, TextField } from '@mui/material';
 
 const Step2 = () => {
-  const range = useSelector(state => state.profile.range)
   const tutorWay = useSelector(state => state.profile.tutorWay)
   const dispatch = useDispatch()
   const next = () => {
@@ -26,11 +25,6 @@ const Step2 = () => {
 
   const back = () => {
     dispatch(backStep())
-  }
-
-  const setNewTutorWay = (newTutorWay) => {
-    if (tutorWay === parseInt(newTutorWay)) return;
-    dispatch(setTutorWay(parseInt(newTutorWay)))
   }
 
 

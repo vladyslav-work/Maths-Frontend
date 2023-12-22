@@ -1,21 +1,15 @@
 import React from 'react';
 import './SignIn.css';
 import Box from '@mui/material/Box';
-import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
-import { styled } from '@mui/material/styles';
 import axios from 'axios';
 import { API_URL } from '../../api';
 import { Link, useNavigate } from 'react-router-dom';
 import SweetAlert from 'sweetalert2';
-import { useEffect } from 'react';
-import { makeStyles } from '@mui/styles';
 import CssTextField from '../../Components/CssTextField';
 
 const SignIn = () => {
   const navigate = useNavigate();
-
-  const [joinTeam, setJoinTeam] = React.useState({});
 
   const [user, setUser] = React.useState({
     fullName: '',
@@ -44,7 +38,7 @@ const SignIn = () => {
         confirmButtonColor: '#0099FF',
       });
     }
-    if (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(user?.email.trim())) {
+    if (/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(user?.email.trim())) {
       axios
         .post(API_URL + '/api/join-team', user)
         .then((res) => {
@@ -54,7 +48,7 @@ const SignIn = () => {
             imageUrl: 'https://pixlok.com/wp-content/uploads/2021/12/Green-Tick-Icon-SVG-03vd.png',
             imageHeight: '100px',
             title: 'Thank you for your message.',
-            html: 'I will respond to you as soon as I can.' + '<br/>' + '---Meera Vasudeva---',
+            html: 'I will respond to you as soon as I can.<br/>---Meera Vasudeva---',
             // text: ' I will respond to you as soon as I can. "<br/>" ---Meera Vasudeva---',
             width: 600,
             confirmButtonColor: '#0099FF',
@@ -94,16 +88,7 @@ const SignIn = () => {
     createUser(user);
   };
 
-  useEffect(() => {
-    // get join team page detail
-    axios
-      .get(`${API_URL}/api/join-team-title`)
-      .then((res) => {
-        console.log('team-title', res);
-        setJoinTeam(res?.data);
-      })
-      .catch((error) => console.log(error));
-  }, []);
+
   return (
     <div className='sign-up-container'>
       <div className="child-profile">

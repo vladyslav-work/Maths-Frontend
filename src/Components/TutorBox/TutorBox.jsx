@@ -42,7 +42,7 @@ const TutorBox = (props) => {
         <div className="price"><h3 style={{display:'inline-block', margin:0}}><strong>Price</strong></h3> : {costText(range[0])} ~ {costText(range[1])}</div>
         <h3 className="qualification-title"><strong>Qualifications</strong></h3>
         <div className="qualifications">
-          {Object.keys(qualifications).filter(qualification => qualifications[qualification]).map(qualification => (<span key={qualification} className="qualification">{qualification}</span>))}
+          {Object.keys(qualifications).filter(qualification => qualifications[qualification]).map(qualification => (<span key={qualification} className="qualification">{qualifications[qualification]}</span>))}
         </div>
       </div>
     </div>

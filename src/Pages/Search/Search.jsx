@@ -1,11 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './Search.css';
-import { FormControl, InputLabel, Select, MenuItem, Box, FormGroup, FormControlLabel, Checkbox, FormLabel, Slider, Pagination, Typography } from '@mui/material';
+import { FormControl, InputLabel, Select, MenuItem, Box, FormGroup, FormControlLabel, Checkbox, Slider, Pagination } from '@mui/material';
 import Button from '@mui/material/Button';
-import { Search as SearchIcon } from '@mui/icons-material';
-import { Link, useNavigate } from 'react-router-dom';
-import SweetAlert from 'sweetalert2';
-import { useEffect } from 'react';
 
 import { useDispatch, useSelector } from 'react-redux';
 import { setGender, setInPerson, setLevel, setLocation, setOnLine, setRange, setPage } from '../../store/search';

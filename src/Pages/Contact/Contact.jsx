@@ -5,17 +5,12 @@ import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
-import ReCAPTCHA from 'react-google-recaptcha';
 
 import { styled } from '@mui/material/styles';
 import axios from 'axios';
 import { API_URL } from '../../api';
 import { useNavigate } from 'react-router-dom';
-import { BorderAll } from '@mui/icons-material';
-import { hover } from '@testing-library/user-event/dist/hover';
 import Swal from 'sweetalert2';
-import errorIcon from '../../assets/error-icon.png';
-import successIcon from '../../assets/success-icon.png';
 
 import './contact.css';
 
@@ -133,9 +128,6 @@ const Contact = () => {
     reference: '',
   });
 
-  function onCaptchaChange(value) {
-    // setVerified(true);
-  }
 
   const createChild = (child) => {
     axios
@@ -147,7 +139,7 @@ const Contact = () => {
           imageUrl: 'https://pixlok.com/wp-content/uploads/2021/12/Green-Tick-Icon-SVG-03vd.png',
           imageHeight: '100px',
           title: 'Thank you for your message.',
-          html: 'I will respond to you as soon as I can.' + '<br/>' + '---Meera Vasudeva---',
+          html: 'I will respond to you as soon as I can.<br/>---Meera Vasudeva---',
           // text: ' I will respond to you as soon as I can.   ---Meera Vasudeva---',
           width: 600,
           confirmButtonColor: '#0099FF',

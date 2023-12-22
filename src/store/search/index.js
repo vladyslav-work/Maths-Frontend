@@ -16,82 +16,83 @@ const initialState = {
   resultCount: 100,
   results: [
     {
-      firstName : 'Ali',
-      lastName : 'Lei',
-      title : 'Maths Teacher',
-      about : 'about soiehfwop wop jweioc jwoefhwpefweo',
-      online : true,
-      faceToFace : true,
-      location : 'London, UK',
+      firstName: 'Ali',
+      lastName: 'Lei',
+      title: 'Maths Teacher',
+      about: 'about soiehfwop wop jweioc jwoefhwpefweo',
+      online: true,
+      faceToFace: true,
+      location: 'London, UK',
       range: [30, 50],
       qualifications: {
-        degree: true,
-        teaching: true,
-        enhanced: true,
-        examiner: true,
-        student: true,
-        studyingLevel: true
+        degree: 'degree',
+        teaching: 'teaching',
+        enhanced: 'enhanced DBS',
+        examiner: 'examiner',
+        student: 'student',
+        studyingLevel: 'A-level'
       },
       avatar: null
     },
     {
-      firstName : 'Ali',
-      lastName : 'Lei',
-      title : 'Maths Teacher',
-      about : 'about soiehfwop wop jweioc jwoefhwpefweo',
-      online : true,
-      faceToFace : true,
-      location : 'London, UK',
+      firstName: 'Ali',
+      lastName: 'Lei',
+      title: 'Maths Teacher',
+      about: 'about soiehfwop wop jweioc jwoefhwpefweo',
+      online: true,
+      faceToFace: true,
+      location: 'London, UK',
       range: [30, 50],
       qualifications: {
-        degree: true,
-        teaching: true,
-        enhanced: true,
-        examiner: true,
-        student: true,
-        studyingLevel: true
+        degree: 'degree',
+        teaching: 'teaching',
+        enhanced: 'enhanced DBS',
+        examiner: 'examiner',
+        student: 'student',
+        studyingLevel: 'A-level'
       },
       avatar: null
     },
     {
-      firstName : 'Ali',
-      lastName : 'Lei',
-      title : 'Maths Teacher',
-      about : 'about soiehfwop wop jweioc jwoefhwpefweo',
-      online : true,
-      faceToFace : true,
-      location : 'London, UK',
+      firstName: 'Ali',
+      lastName: 'Lei',
+      title: 'Maths Teacher',
+      about: 'about soiehfwop wop jweioc jwoefhwpefweo',
+      online: true,
+      faceToFace: true,
+      location: 'London, UK',
       range: [30, 50],
       qualifications: {
-        degree: true,
-        teaching: true,
-        enhanced: true,
-        examiner: true,
-        student: true,
-        studyingLevel: true
+        degree: 'degree',
+        teaching: 'teaching',
+        enhanced: 'enhanced DBS',
+        examiner: 'examiner',
+        student: 'student',
+        studyingLevel: 'A-level'
       },
       avatar: null
     },
     {
-      firstName : 'Ali',
-      lastName : 'Lei',
-      title : 'Maths Teacher',
-      about : 'about soiehfwop wop jweioc jwoefhwpefweo',
-      online : true,
-      faceToFace : true,
-      location : 'London, UK',
+      firstName: 'Ali',
+      lastName: 'Lei',
+      title: 'Maths Teacher',
+      about: 'about soiehfwop wop jweioc jwoefhwpefweo',
+      online: true,
+      faceToFace: true,
+      location: 'London, UK',
       range: [30, 50],
       qualifications: {
-        degree: true,
-        teaching: true,
-        enhanced: true,
-        examiner: true,
-        student: true,
-        studyingLevel: true
+        degree: 'degree',
+        teaching: 'teaching',
+        enhanced: 'enhanced DBS',
+        examiner: 'examiner',
+        student: 'student',
+        studyingLevel: 'A-level'
       },
       avatar: null
     }
-  ]
+  ],
+  all_results: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 }
 
 export const uploadAvatar = createAsyncThunk('search/uploadAvatar', async (avatarFile) => {
@@ -110,7 +111,7 @@ const searchSlice = createSlice({
     setTitle: (state, action) => ({ ...state, filters: { ...state.filters, title: action.payload } }),
     setInPerson: (state, action) => ({ ...state, filters: { ...state.filters, inPerson: action.payload } }),
     setGender: (state, action) => ({ ...state, filters: { ...state.filters, gender: action.payload } }),
-    setPage: (state, action) => ({...state, page:action.payload})
+    setPage: (state, action) => ({ ...state, page: action.payload })
   },
   extraReducers: (builder) => {
     builder.addCase(uploadAvatar.fulfilled, (state, action) => {

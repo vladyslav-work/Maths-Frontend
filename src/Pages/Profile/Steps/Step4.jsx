@@ -3,24 +3,13 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { backStep, nextStep, setTutorWay, setRange } from '../../../store/profile'
-import { FormLabel, Slider, FormControl, FormControlLabel, RadioGroup, Radio } from '@mui/material';
+import { backStep, nextStep, setTutorWay } from '../../../store/profile'
+import { FormLabel,  FormControl, FormControlLabel, RadioGroup, Radio } from '@mui/material';
 
 const Step2 = () => {
-  const range = useSelector(state => state.profile.range)
   const tutorWay = useSelector(state => state.profile.tutorWay)
   const dispatch = useDispatch()
-  const minDistance = 0;
-  const marks = [
-    {
-      value: 0,
-      label: '\u00A30',
-    },
-    {
-      value: 100,
-      label: '\u00A3100',
-    },
-  ];
+
   const next = () => {
     if (tutorWay < 0) {
       SweetAlert.fire({
@@ -43,22 +32,7 @@ const Step2 = () => {
     if (tutorWay === parseInt(newTutorWay)) return;
     dispatch(setTutorWay(parseInt(newTutorWay)))
   }
-  const setNewRange = (event, newRange, activeThumb) => {
-    if (!Array.isArray(newRange)) {
-      return;
-    }
 
-    if (activeThumb === 0) {
-      dispatch(setRange([Math.min(newRange[0], range[1] - minDistance), range[1]]));
-    } else {
-      dispatch(setRange([range[0], Math.max(newRange[1], range[0] + minDistance)]));
-    }
-  }
-
-  function valuetext(value) {
-    console.log(`\u00A3${value}`);
-    return `\u00A3${value}`;
-  }
 
   return (
     <Box

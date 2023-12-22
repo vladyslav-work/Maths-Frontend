@@ -1,10 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import './Profile.css';
-import axios from 'axios';
-import { API_URL } from '../../api';
-import { useNavigate } from 'react-router-dom';
-import SweetAlert from 'sweetalert2';
 import Step0 from './Steps/Step0';
 import Step1 from './Steps/Step1';
 import Step2 from './Steps/Step2';
@@ -13,7 +9,6 @@ import Step4 from './Steps/Step4';
 import Step5 from './Steps/Step5';
 
 const Profile = () => {
-  const navigate = useNavigate();
   const step = useSelector(state => state.profile.step)
 
 
