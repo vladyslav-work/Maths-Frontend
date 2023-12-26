@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { nextStep, setLevel } from '../../../store/profile'
+import { nextStep, setLevel } from '../../../store/setProfile'
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -48,9 +48,9 @@ const Step0 = () => {
     >
       <div className="form">
         <p className='step-title'>What level of maths can you teach?</p>
-        <hr style={{marginBottom:'2rem'}}/>
-        <div style={{display:'flex', justifyContent:'center'}}>
-          <FormControl style={{ maxWidth: '400px', width:'100%' }}>
+        <hr style={{ marginBottom: '2rem' }} />
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <FormControl style={{ maxWidth: '400px', width: '100%' }}>
             <RadioGroup
               aria-labelledby="demo-radio-buttons-group-label"
               defaultValue="-1"
@@ -67,27 +67,28 @@ const Step0 = () => {
               <FormControlLabel value="6" control={<Radio />} label="Maths (Degree / Adult)" />
             </RadioGroup>
             <span className='button-box'>
-          <Button
-            type="button"
-            variant="outlined"
-            size="large"
-            style={{visibility:'hidden'}}
-          >
-            Back
-          </Button>
-          <Button
-            type="button"
-            variant="contained"
-            size="large"
-            onClick={next}
-          >
-            Next
-          </Button>
-        </span>
+              <Button
+                type="button"
+                variant="outlined"
+                size="large"
+              >
+                Draft
+              </Button>
+              <div>
+                <Button
+                  type="button"
+                  variant="contained"
+                  size="large"
+                  onClick={next}
+                >
+                  Next
+                </Button></div>
+
+            </span>
           </FormControl>
-          
+
         </div>
-        
+
       </div>
     </Box>
   );

@@ -11,10 +11,18 @@
     justify-content: space-between;
     flex-wrap: wrap;
     width: 100%;
+    margin: 0 ! important;
+    margin-top: 0.5rem ! important;
+    margin-bottom: 0.5rem ! important;
 }
 
-.answer-box {
+.button-box > div {
+    display: flex;
+    gap: 0.5rem;
+}
 
+.button-box > div > button{
+    flex: 1;
 }
 
 .step-title {
@@ -30,7 +38,6 @@
     flex-wrap: wrap;
     gap: 0.5rem;
     width: 100%;
-    max-width: 400px;
     margin-top: 2rem;
 }
 
@@ -100,6 +107,10 @@ input {
     display: flex;
 }
 
+.gender-select > label{
+    color: rgb(105, 105, 105) ! important;
+}
+
 @media screen and (max-width: 1200px) {}
 
 @media screen and (max-width: 1050px) {}
@@ -145,5 +156,9 @@ input {
         display: flex;
         justify-content: flex-end;
         width: 100%;
+    }
+
+    .button-box > div{
+        flex: 1;
     }
 }

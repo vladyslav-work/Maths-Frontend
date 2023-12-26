@@ -23,6 +23,7 @@ import Profile from './Profile/Profile';
 import Search from './Search/Search';
 import Contact from './Contact/Contact';
 import TutorView from './TutorView/TutorView';
+import DashBoard from './Dashboard/Dashboard';
 
 // import axios from 'axios';
 
@@ -52,9 +53,9 @@ const Routing = ({
                 <Route path="/thank-you" element={<SuccessPage />} />
                 <Route path='/search' element={<Search/>}/>
                 <Route path='/tutor/:tutorId' element={<TutorView />} />
-                <Route path="/resources" element={<Resources ResourcesData={ResourcesData} />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/about" element={<AboutUs AboutUsData={AboutUsData} />} />
+                <Route path='/dashboard' element={<DashBoard/>} />
             </Routes>
     );
 };

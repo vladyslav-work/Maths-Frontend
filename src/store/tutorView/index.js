@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import searchAPI from './tutorViewAPI'
+import tutorviewAPI from './tutorViewAPI.js'
 import SweetAlert from 'sweetalert2';
 
 
@@ -21,14 +21,21 @@ const initialState = {
     studyingLevel: 'A-level'
   },
   avatar: null,
-  email:'user@gmail.com',
-  phone:'12345678',
-  level:'A-level',
-  gender:'male'
+  email: 'user@gmail.com',
+  phone: '12345678',
+  level: 'A-level',
+  gender: 'male',
+  socialLinks: {
+    'facebook': '/',
+    'website': '/',
+    'linkedin': '/',
+    'instagram': '/',
+    'twitter': '/',
+  }
 }
 
 export const uploadAvatar = createAsyncThunk('search/uploadAvatar', async (avatarFile) => {
-  const response = await searchAPI.uploadAvatar(avatarFile)
+  const response = await tutorviewAPI.uploadAvatar(avatarFile)
   return response.data
 })
 

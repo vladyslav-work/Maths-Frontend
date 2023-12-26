@@ -3,15 +3,15 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { backStep, nextStep, setTutorWay, setRange } from '../../../store/profile'
-import { FormLabel, Slider, FormControl, FormControlLabel, RadioGroup, Radio } from '@mui/material';
+import { backStep, nextStep, setTutorWay, setRange } from '../../../store/setProfile'
+import { FormLabel, Slider, FormControl, FormControlLabel, RadioGroup, TextField, Checkbox, FormHelperText } from '@mui/material';
 
 const Step2 = () => {
   const range = useSelector(state => state.profile.range)
   const tutorWay = useSelector(state => state.profile.tutorWay)
   const dispatch = useDispatch()
   const minDistance = 0;
-  const marks = [
+  const priceMarks = [
     {
       value: 0,
       label: '\u00A30',
@@ -30,10 +30,11 @@ const Step2 = () => {
         text: 'Please select your private tutoring options available.',
         confirmButtonColor: '#0099FF',
       });
-      return;
+      // return;
     }
     dispatch(nextStep())
   }
+  const distance = 23;
 
   const back = () => {
     dispatch(backStep())
@@ -55,10 +56,7 @@ const Step2 = () => {
     }
   }
 
-  function valuetext(value) {
-    console.log(`\u00A3${value}`);
-    return `\u00A3${value}`;
-  }
+  const valuetext = value => `\u00A3${value}`;
 
   return (
     <Box
@@ -86,13 +84,13 @@ const Step2 = () => {
                 onChange={setNewRange}
                 valueLabelDisplay="auto"
                 getAriaValueText={valuetext}
-                marks={marks}
+                priceMarks={priceMarks}
                 disableSwap
                 aria-labelledby="price-range"
               />
             </FormControl>
 
-            <FormControl style={{ marginTop: '1rem' }}  className='name-box'>
+            <FormControl style={{ marginTop: '1rem' }} className='name-box'>
               <FormLabel id="demo-row-radio-buttons-group-label">Your private tutoring options available</FormLabel>
               <RadioGroup
                 row
@@ -103,27 +101,55 @@ const Step2 = () => {
                 onChange={(e) => setNewTutorWay(e.target.value)}
                 className='name-box'
               >
-                <FormControlLabel value="0" control={<Radio />} label="Face to face" />
-                <FormControlLabel value="1" control={<Radio />} label="Online" />
+                <FormControlLabel value="0" control={<Checkbox />} label="Face to face" />
+                <FormControlLabel value="1" control={<Checkbox />} label="Online" />
               </RadioGroup>
             </FormControl>
+            <TextField id="outlined-basic" label="Postcode" variant="outlined"
+              helperText="Your full address will never be shown. Only area e.g. London, Muswell Hill
+            " className='name-box' />
+            <FormControl className='name-box'>
+              <FormLabel id="distance">Distance : Within {distance} Miles</FormLabel>
+              <Slider
+                aria-label="distance"
+                valueLabelDisplay="auto"
+                step={1}
+                marks
+                min={0}
+                max={30}
+                value={distance}
+                
+              />
+              <FormHelperText  id="distance" style={{fontSize:'10pt!important;'}}>Select how far you are willing to travel.
+              </FormHelperText>
+            </FormControl>
+
             <span className='button-box'>
               <Button
                 type="button"
                 variant="outlined"
                 size="large"
-                onClick={back}
               >
-                Back
+                Draft
               </Button>
-              <Button
-                type="button"
-                variant="contained"
-                size="large"
-                onClick={next}
-              >
-                Next
-              </Button>
+              <div>
+                <Button
+                  type="button"
+                  variant="contained"
+                  size="large"
+                  onClick={back}
+                >
+                  Back
+                </Button>
+                <Button
+                  type="button"
+                  variant="contained"
+                  size="large"
+                  onClick={next}
+                >
+                  Next
+                </Button></div>
+
             </span>
           </div>
         </div>

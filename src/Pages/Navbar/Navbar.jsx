@@ -1,11 +1,43 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Logo from '../../assets/mathsteacherLogo.svg';
 import { Link } from 'react-router-dom';
 import './navbar.css';
+import { useSelector } from 'react-redux';
+// import userAvatar from '../../assets/User-avatar.svg.png'
 
 const Navbar = () => {
+    const defaultAvatar = 'url(/assets/User-avatar.svg.png)'
+    const isAuth = useSelector(state => state.main.userId)
+    const profile = useSelector(state => state.main.profile)
+
     const [menuOpen, setMenuOpen] = useState(false);
-    const logout = () => {}
+
+
+    const [showProfileMenu, setShowProfileMenu] = useState(false);
+    const profileMenuRef = useRef(null);
+
+    useEffect(() => {
+        // Attach event listener to document body for clicking outside the profileMenu
+        const handleOutsideClick = (event) => {
+            console.log('outside');
+            if (profileMenuRef.current && !profileMenuRef.current.contains(event.target)) {
+                setShowProfileMenu(false);
+            }
+        };
+
+        document.body.addEventListener('click', handleOutsideClick);
+
+        return () => {
+            document.body.removeEventListener('click', handleOutsideClick);
+        };
+    }, []);
+
+    const handleClick = () => {
+        console.log(showProfileMenu);
+        setShowProfileMenu(!showProfileMenu);
+      };
+
+    const logout = () => { }
     return (
         <div className="navbar" id="navbar">
             <div className="logo" id="logo">
@@ -15,7 +47,7 @@ const Navbar = () => {
             </div>
 
             <div className="nav-container">
-                <ul className="top-nav-container">
+                <ul className="top-nav-container" style={{ display: isAuth ? 'none' : 'flex' }}>
                     <li>
                         <Link className="pink" to="/signup">
                             Join Directory
@@ -49,14 +81,23 @@ const Navbar = () => {
                         </Link>
                     </li>
                     <li>
-                        <Link className="pink" to="/services">
-                            Use our services
-                        </Link>
-                    </li>
-                    <li>
                         <Link className="pink" to="/profile">
                             Profile
                         </Link>
+                    </li>
+                    <li className='profile' onClick={handleClick} ref={profileMenuRef}>
+                        <span className='name'><strong>Nicholas teacher</strong></span>
+                        <div className='avatar' style={{ backgroundImage: profile?.avatar ?? defaultAvatar }}></div>
+                        {showProfileMenu && (<div className="profile-menu" >
+                            <ul>
+                                <li>Vladyslav M.</li>
+                                <hr />
+                                <li><Link to="/dashboard">Dashboard</Link></li>
+                                <li><Link to="/my_profile">My Tutor Profile</Link></li>
+                                <hr />
+                                <li><Link>Logout</Link></li>
+                            </ul>
+                        </div>)}
                     </li>
                 </ul>
             </div>
@@ -87,11 +128,6 @@ const Navbar = () => {
                             Contact us
                         </Link>
                     </li>
-                    <li>
-                        <Link className="pink" to="/services" onClick={() => setMenuOpen(!menuOpen)}>
-                            Use our services
-                        </Link>
-                    </li>
                 </ul>
                 <ul>
                     <li>
@@ -106,6 +142,7 @@ const Navbar = () => {
                     </li>
                 </ul>
             </div>
+
         </div>
     );
 };

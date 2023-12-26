@@ -36,7 +36,7 @@ export const uploadAvatar = createAsyncThunk('profile/uploadAvatar', async (avat
   return response.data
 })
 
-const profileSlice = createSlice({
+const setProfileReducer = createSlice({
   name: 'profile',
   initialState,
   reducers: {
@@ -85,6 +85,6 @@ const profileSlice = createSlice({
   }
 });
 
-export const { nextStep, backStep, setLevel, setExam, setRange, setTutorWay, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks } = profileSlice.actions;
+export const { nextStep, backStep, setLevel, setExam, setRange, setTutorWay, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks } = setProfileReducer.actions;
 
-export default profileSlice.reducer;
+export default setProfileReducer.reducer;

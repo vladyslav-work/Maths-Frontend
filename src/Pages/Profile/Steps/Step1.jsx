@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { backStep, nextStep, setExam } from '../../../store/profile'
+import { backStep, nextStep, setExam } from '../../../store/setProfile'
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -70,23 +70,32 @@ const Step1 = () => {
               <FormControlLabel value="5" control={<Radio />} label="Other" />
             </RadioGroup>
             <span className='button-box'>
-          <Button
-            type="button"
-            variant="outlined"
-            size="large"
-            onClick={back}
-          >
-            Back
-          </Button>
-          <Button
-            type="button"
-            variant="contained"
-            size="large"
-            onClick={next}
-          >
-            Next
-          </Button>
-        </span>
+              <Button
+                type="button"
+                variant="outlined"
+                size="large"
+              >
+                Draft
+              </Button>
+              <div>
+                <Button
+                  type="button"
+                  variant="contained"
+                  size="large"
+                  onClick={back}
+                >
+                  Back
+                </Button>
+                <Button
+                  type="button"
+                  variant="contained"
+                  size="large"
+                  onClick={next}
+                >
+                  Next
+                </Button></div>
+
+            </span>
           </FormControl>
           
         </div>

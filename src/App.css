@@ -35,3 +35,27 @@ textarea {
     margin-top: 5px;
     padding: 5px;
 }
+
+label {
+    color : black ! important;
+}
+
+.css-u4tvz2-MuiFormLabel-root{
+    font-size: 14pt ! important;
+}
+
+.blue {
+    color : #0262C2 ! important;
+}
+
+.bg-blue {
+    background-color: #0262C2 ! important;
+}
+
+.bd-blue {
+    border-color: #0262C2 ! important;
+}
+
+.clear {
+    background-color : #00AB55 ! important;
+}

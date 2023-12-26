@@ -3,8 +3,8 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { backStep, nextStep } from '../../../store/profile'
-import { FormLabel,  FormControl, TextField } from '@mui/material';
+import { backStep, nextStep } from '../../../store/setProfile'
+import { FormLabel, FormControl, TextField } from '@mui/material';
 
 const Step2 = () => {
   const tutorWay = useSelector(state => state.profile.tutorWay)
@@ -48,30 +48,39 @@ const Step2 = () => {
           <div style={{ maxWidth: '400px', width: '100%' }}>
             <FormControl className='name-box'>
               <FormLabel id="price-range" className='mb-1'>Your Email</FormLabel>
-              <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ margin: '0' }}  helperText="Your email will be shown in your profile"/>
+              <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ margin: '0' }} helperText="Your email will be shown in your profile" />
             </FormControl>
-            <FormControl className='name-box' style={{marginTop:'1rem'}}>
+            <FormControl className='name-box' style={{ marginTop: '1rem' }}>
               <FormLabel id="price-range" className='mb-1'>Your Telephone</FormLabel>
-              <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ margin: '0' }} helperText="Your telephone number will be shown in your profile"/>
+              <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ margin: '0' }} helperText="Your telephone number will be shown on your profile"/>
 
             </FormControl>
-            <span className='button-box'>
+            <span className='button-box' style={{ maxWidth: '800px' }}>
               <Button
                 type="button"
                 variant="outlined"
                 size="large"
-                onClick={back}
               >
-                Back
+                Draft
               </Button>
-              <Button
-                type="button"
-                variant="contained"
-                size="large"
-                onClick={next}
-              >
-                Submit
-              </Button>
+              <div>
+                <Button
+                  type="button"
+                  variant="contained"
+                  size="large"
+                  onClick={back}
+                >
+                  Back
+                </Button>
+                <Button
+                  type="button"
+                  variant="contained"
+                  size="large"
+                  onClick={next}
+                >
+                  Submit
+                </Button></div>
+
             </span>
           </div>
         </div>

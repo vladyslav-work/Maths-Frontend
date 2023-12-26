@@ -1,0 +1,164 @@
+.my-profile {
+  border: 1px solid whitesmoke;
+  border-radius: 10px;
+  padding: 1rem;
+  width: 100%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  gap: 1rem;
+}
+
+.my-profile .avatar {
+  height: 100%;
+  width: auto;
+  position: relative;
+}
+
+.my-profile .avatar .button{
+  display: none;
+  right: 0rem;
+  top: 0rem;
+}
+
+.my-profile .available {
+  display: flex;
+  width: auto;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.my-profile .main-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-transform: capitalize;
+}
+
+.my-profile .main-text .title{
+  font-size: 18pt;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.my-profile .avatar .image{
+  display: flex;
+  justify-content: center;
+  
+}
+
+.my-profile .avatar img{
+  height: 200px;
+  width: auto;
+}
+
+.my-profile .description {
+  flex: 1;
+  width: 100%;
+}
+
+.my-profile .tutor-header{
+  display: flex;
+}
+
+.my-profile .text {
+  flex: 1;
+}
+
+.my-profile .description .button {
+  flex: 0;
+  padding: 1rem 0 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.my-profile .info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.my-profile .name{
+  margin-right: 0.5rem;
+  font-size: 18pt;
+  font-weight: 800;
+}
+
+.my-profile .main-text {
+  margin-bottom: 0.5rem;
+}
+
+.my-profile .info-items {
+  display: flex;
+  align-items: center;
+  gap:0.25rem;
+  color: darkgray;
+  flex-wrap: wrap;
+}
+
+.my-profile .info-item {
+  display: flex;
+  align-items: center;
+  gap:0.25rem;
+  color: darkgray;
+  margin-right: 0.5rem;
+}
+
+.my-profile .qualification {
+  display: inline-block;
+  margin: 0.5rem;
+  border: darkgray solid 1px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 1rem;
+  color: darkgray;
+}
+
+.my-profile .social-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  overflow-wrap: anywhere;
+  gap: 0.25rem;
+}
+
+.my-profile .qualification-title {
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+@media screen and (max-width: 1200px) {
+}
+
+@media screen and (max-width: 1050px) {
+}
+
+@media screen and (max-width: 899px) {
+  .my-profile{
+    flex-direction: column;
+  }
+  .my-profile .description .button {
+    display: none;
+  }
+
+  .my-profile .avatar {
+    width: 100%;
+    display: relative;
+  }
+
+  .my-profile .avatar .button{
+    display: block;
+    position: absolute;
+  }
+
+  
+}
+
+@media screen and (max-width: 525px) {
+  
+}
+
+

@@ -7,7 +7,7 @@
     width: 100%;
     height: 80px;
     max-height: 80px;
-    padding: 0 4rem;
+    padding: 0 2rem;
     padding-top: 1.2rem;
     padding-bottom: 16px;
     align-items: center;
@@ -51,10 +51,9 @@
 }
 
 .nav-container li {
-    display: inline-block;
-    margin: 0 5px;
+    display: flex;
+    align-items: center;
     font-size: large;
-    font-weight: 600;
 }
 
 .nav-container li a {
@@ -183,11 +182,11 @@
     width: 100%;
 }
 
-.menu ul:first-child{
+.menu ul:first-child {
     padding-top: 6rem;
 }
 
-.menu ul:last-child{
+.menu ul:last-child {
     padding-bottom: 3rem;
 }
 
@@ -212,6 +211,79 @@
     display: none;
 }
 
+.navbar .profile {
+    display: flex;
+    align-items: center;
+    margin-left: 1rem;
+    cursor: pointer;
+}
+
+.navbar .name{
+    display: none;
+}
+
+.navbar .avatar{
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    margin-left: 0.5rem;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: border-box;
+}
+
+.navbar .profile-menu{
+    position: fixed;
+    right: 3.5rem;
+    top: 3rem;
+    background-color: white;
+    border: solid rgb(184, 184, 184) 1px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    z-index: 10;
+    min-width: 200px;
+    display: flex;
+    justify-content: center;
+}
+
+.navbar .profile-menu.active{
+    display: flex;
+}
+
+.navbar .profile-menu ul {
+    margin: 0;
+    padding: 0;
+    flex: 1;
+}
+
+.navbar .profile-menu li a{
+    display: block;
+    text-decoration: none;
+    color: black;
+    padding: 7px 11px;
+    position: relative;
+    z-index: 1;
+    padding: 0.75rem 1.5rem;
+}
+
+
+.navbar .profile-menu li:first-child{
+    font-weight: 800;
+    padding: 2rem 1.5rem;
+}
+
+.navbar hr {
+    width: 90%;
+    height: 1px;
+    border: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-top: solid rgb(194, 194, 194) 1px;
+}
+
+
+
 @media screen and (max-width: 1024px) {
     .logo>a>img {
         height: 64px;
@@ -229,6 +301,8 @@
     .bottom-nav-container {
         padding-left: 20px;
     }
+
+    .navbar .name {display: none;}
 }
 
 @media screen and (max-width: 950px) {
@@ -252,12 +326,15 @@
     .bottom-nav-container {
         padding-left: 10px;
     }
+
+    
 }
 
 @media screen and (max-width: 772px) {
     .nav-container {
         display: none;
     }
+
     .right,
     .menu {
         display: flex;

@@ -1,0 +1,197 @@
+import React from 'react';
+import { FormControl, InputLabel, Select, MenuItem, Box, FormGroup, FormControlLabel, Checkbox, Slider, FormLabel, TextField } from '@mui/material';
+import Button from '@mui/material/Button';
+
+import { useDispatch, useSelector } from 'react-redux';
+import { setGender, setFaceToFace, setLevel, setLocation, setOnline, setRange } from '../../../store/search';
+
+const FilterBox = () => {
+  const dispatch = useDispatch();
+  const { filters } = useSelector(state => state.search)
+  const { level, gender, online, faceToFace, range, distance } = filters
+
+
+  //  ------- pricing ---------
+  const marks = [
+    {
+      value: 0,
+      label: '\u00A30',
+    },
+    {
+      value: range[0],
+      label: '\u00A3' + range[0],
+    },
+    {
+      value: range[1],
+      label: '\u00A3' + range[1],
+    },
+    {
+      value: 100,
+      label: '\u00A3100',
+    },
+  ];
+  if (range[0] < 10) marks.shift()
+  if (range[1] > 90) marks.pop()
+  const valuetext = value => `\u00A3${value}`
+  const minDistance = 0
+  const setNewRange = (event, newRange, activeThumb) => {
+    if (!Array.isArray(newRange)) {
+      return;
+    }
+
+    if (activeThumb === 0) {
+      dispatch(setRange([Math.min(newRange[0], range[1] - minDistance), range[1]]));
+    } else {
+      dispatch(setRange([range[0], Math.max(newRange[1], range[0] + minDistance)]));
+    }
+  }
+
+  // ---------- location -----------
+  const handleOnlineChange = (e) => {
+    setOnline(e.target.checked ? 1 : 0)
+  }
+  const handleFaceToFaceChange = (e) => {
+    setFaceToFace(e.target.checked ? 1 : 0)
+  }
+
+  return (
+    <div className='filter-box'>
+      <div className="box">
+        <div className="search-box">
+          <h2>Filter Options</h2>
+          <Box
+            component="form"
+            onSubmit={null}
+            sx={{
+              '& .MuiTextField-root': { m: 1, maxWidth: '100%' },
+              '& .captcha': { m: 1, mt: 2 },
+              '& .heading': { m: 1, textAlign: 'center' },
+            }}
+            noValidate
+            autoComplete="off"
+          >
+            <div style={{ width: '100%' }} className='sub-search-box'>
+              <div style={{ width: '100%' }} className='name-box'>
+                <FormControl fullWidth>
+                  <InputLabel id="demo-simple-select-label">Math Level</InputLabel>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    defaultValue={-1}
+                    value={level}
+                    label="Math Level"
+                    onChange={(e) => dispatch(setLevel(parseInt(e.target.value)))}
+                  >
+                    <MenuItem value={-1}>All Levels</MenuItem>
+                    <MenuItem value={0}>Maths(All)</MenuItem>
+                    <MenuItem value={1}>Maths(7+/11+)</MenuItem>
+                    <MenuItem value={2}>Maths(Primary)</MenuItem>
+                    <MenuItem value={3}>Maths(Secondary)</MenuItem>
+                    <MenuItem value={4}>Maths(GCSE)</MenuItem>
+                    <MenuItem value={5}>Maths(A-level)</MenuItem>
+                    <MenuItem value={6}>Maths(Degree/Adult)</MenuItem>
+                  </Select>
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="demo-simple-select-label">Gender</InputLabel>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    value={gender}
+                    defaultValue={-1}
+                    label="Gender"
+                    onChange={(e) => dispatch(setGender(parseInt(e.target.value)))}
+                  >
+                    <MenuItem value={-1}>Any Gender</MenuItem>
+                    <MenuItem value={0}>Female</MenuItem>
+                    <MenuItem value={1}>Male</MenuItem>
+                    <MenuItem value={2}>Other</MenuItem>
+                  </Select>
+                </FormControl>
+                <FormControl className='name-box'>
+                  <FormLabel id="price-range">Pricing Range : {valuetext(range[0])} ~ {valuetext(range[1])}</FormLabel>
+                  <Slider
+                    getAriaLabel={() => 'Minimum distance'}
+                    value={range}
+                    onChange={setNewRange}
+                    valueLabelDisplay="auto"
+                    getAriaValueText={valuetext}
+                    marks={marks}
+                    disableSwap
+                    aria-labelledby="price-range"
+                  />
+                </FormControl>
+              </div>
+              <div style={{ width: '100%' }} className='name-box'>
+                <FormControl sx={{ m: 0, mt: 0 }} component="fieldset" variant="standard" style={{ width: '100%' }}>
+                  {/* <FormLabel component="label" sx={{ mb: 1 }} style={{ fontWeight: 600 }}>Lesson Location</FormLabel> */}
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Checkbox checked={online} onChange={handleOnlineChange} name="online" />
+                      }
+                      label="Online"
+                    />
+                    <FormControlLabel
+                      control={
+                        <Checkbox checked={faceToFace} onChange={handleFaceToFaceChange} name="face to face" />
+                      }
+                      label="Face To Face"
+                    />
+                  </FormGroup>
+                  <TextField id="outlined-basic" label="Postcode" variant="outlined"
+                    placeholder="your postcode" className='name-box' style={{ width: '100%' }} fullWidth />
+                  <p id="distance" style={{ margin: 0 }}>Distance : Within {distance} Miles</p>
+                  <Slider
+                    aria-label="distance"
+                    valueLabelDisplay="auto"
+                    step={1}
+                    marks
+                    min={0}
+                    max={30}
+                    value={distance}
+                  />
+                </FormControl>
+              </div>
+            </div>
+            <span style={{ width: '100%', gap: '0.5rem' }} className='name-box'>
+                <Button
+                  type="button"
+                  variant="contained"
+                  size="large"
+                  style={{ flex: 1 }}
+                  sx={{ backgroundColor: '#ff0000bb', ':hover': { bgcolor: '#ff0000aa' } }}
+                  onClick={() => {
+                    dispatch(setLocation(-1))
+                    dispatch(setLevel(-1))
+                    dispatch(setGender(-1))
+                  }}
+                  className='clear'
+                >
+                  Search
+                </Button>
+                <Button
+                  type="button"
+                  variant="contained"
+                  size="large"
+                  style={{ flex: 1 }}
+                  sx={{ backgroundColor: '#ff0000bb', ':hover': { bgcolor: '#ff0000aa' } }}
+                  onClick={() => {
+                    dispatch(setLocation(-1))
+                    dispatch(setLevel(-1))
+                    dispatch(setGender(-1))
+                  }}
+                  className='clear'
+                >
+                  Clear
+                </Button>
+              </span>
+
+          </Box>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default FilterBox;

@@ -3,11 +3,12 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { backStep, nextStep, setTutorWay } from '../../../store/profile'
+import { backStep, nextStep, setTutorWay } from '../../../store/setProfile'
 import { FormLabel,  FormControl, FormControlLabel, RadioGroup, Radio } from '@mui/material';
 
 const Step2 = () => {
   const tutorWay = useSelector(state => state.profile.tutorWay)
+  const studying = -1
   const dispatch = useDispatch()
 
   const next = () => {
@@ -53,7 +54,7 @@ const Step2 = () => {
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <div style={{ maxWidth: '800px', width: '100%' }}>
             <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center'}}  className='name-box qualification'>
-              <FormLabel id="demo-row-radio-buttons-group-label">Do you have a degree?</FormLabel>
+              <FormLabel id="demo-row-radio-buttons-group-label">Degree</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -68,7 +69,7 @@ const Step2 = () => {
               </RadioGroup>
             </FormControl>
             <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center'}}  className='name-box qualification'>
-              <FormLabel id="demo-row-radio-buttons-group-label">Do you have a teaching qualification?</FormLabel>
+              <FormLabel id="demo-row-radio-buttons-group-label">Qualified Teacher</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -83,7 +84,7 @@ const Step2 = () => {
               </RadioGroup>
             </FormControl>
             <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center'}}  className='name-box qualification'>
-              <FormLabel id="demo-row-radio-buttons-group-label">Do you have an enhanced DBS?</FormLabel>
+              <FormLabel id="demo-row-radio-buttons-group-label">Examiner</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -98,7 +99,7 @@ const Step2 = () => {
               </RadioGroup>
             </FormControl>
             <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center'}}  className='name-box qualification'>
-              <FormLabel id="demo-row-radio-buttons-group-label">Have you been an examiner?</FormLabel>
+              <FormLabel id="demo-row-radio-buttons-group-label">Enhanced DBS</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -113,7 +114,7 @@ const Step2 = () => {
               </RadioGroup>
             </FormControl>
             <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center'}}  className='name-box qualification'>
-              <FormLabel id="demo-row-radio-buttons-group-label">Are you currently a student?</FormLabel>
+              <FormLabel id="demo-row-radio-buttons-group-label">Are you currently studying?</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -127,8 +128,8 @@ const Step2 = () => {
                 <FormControlLabel value="0" control={<Radio />} label="No" />
               </RadioGroup>
             </FormControl>
-            <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center'}}  className='name-box qualification'>
-              <FormLabel id="demo-row-radio-buttons-group-label">If you are a student, are you studying A levels or for degree?</FormLabel>
+            <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center', display:(studying > 0 ? 'flex' : 'none')}}  className='name-box qualification'>
+              <FormLabel id="demo-row-radio-buttons-group-label">A-level student or University student</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -147,18 +148,27 @@ const Step2 = () => {
                 type="button"
                 variant="outlined"
                 size="large"
-                onClick={back}
               >
-                Back
+                Draft
               </Button>
-              <Button
-                type="button"
-                variant="contained"
-                size="large"
-                onClick={next}
-              >
-                Next
-              </Button>
+              <div>
+                <Button
+                  type="button"
+                  variant="contained"
+                  size="large"
+                  onClick={back}
+                >
+                  Back
+                </Button>
+                <Button
+                  type="button"
+                  variant="contained"
+                  size="large"
+                  onClick={next}
+                >
+                  Next
+                </Button></div>
+
             </span>
           </div>
         </div>

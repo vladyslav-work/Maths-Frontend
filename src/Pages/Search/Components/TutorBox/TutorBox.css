@@ -7,6 +7,7 @@
   display: flex;
   align-items: center;
   margin-bottom: 1rem;
+  cursor: pointer;
 }
 
 .tutor-box .avatar {
@@ -22,7 +23,7 @@
 }
 
 .tutor-box .main-text .title{
-  font-size: 20pt;
+  font-size: 18pt;
   font-weight: 800;
   text-transform: capitalize;
 }
@@ -59,7 +60,7 @@
 
 .tutor-box .name{
   margin-right: 0.5rem;
-  font-size: 20pt;
+  font-size: 18pt;
   font-weight: 800;
 }
 
@@ -71,14 +72,16 @@
   display: flex;
   align-items: center;
   gap:0.25rem;
+  color: darkgray;
 }
 
 .tutor-box .qualification {
   display: inline-block;
   margin: 0.5rem;
-  border: black solid 1px;
+  border: darkgray solid 1px;
   padding: 0.2rem 0.5rem;
   border-radius: 1rem;
+  color: darkgray;
 }
 
 .tutor-box .qualification-title {

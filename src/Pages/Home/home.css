@@ -17,6 +17,21 @@
 
 }
 
+.header-content .search-bar {
+    display: flex;
+    margin-top: 2rem;
+    min-width: 200px;
+    gap: 0.5rem;
+}
+
+.search-bar .select {
+    flex: 7;
+}
+
+.search-bar .button {
+    flex: 3;
+}
+
 .header-image img {
     max-width: 780px;
     height: auto ! important;
@@ -31,7 +46,6 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    flex: 1;
 }
 
 .header-content {
@@ -129,6 +143,9 @@
         padding: 0px 25px;
 
     }
+    .header {
+        position: static;
+    }
 
 }
 
@@ -157,7 +174,7 @@
         font-size: 24px;
     }
 
-
+    
 }
 
 @media screen and (max-width: 490px) {
@@ -177,4 +194,10 @@
         height: 320px;
         left: 0px;
     }
+
+    .header-content .search-bar {
+        flex-direction: column;
+    }
+
+    
 }

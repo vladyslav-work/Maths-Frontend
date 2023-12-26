@@ -3,7 +3,6 @@ import React from 'react';
 
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
-import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 
 import { styled } from '@mui/material/styles';
@@ -52,69 +51,6 @@ const CssTextField = styled(TextField)(({ theme }) => ({
   },
 }));
 
-const enquiryoptions = [
-  {
-    value: 'ageneralenquiry',
-    label: 'A General Enquiry',
-  },
-  {
-    value: 'reception',
-    label: 'Reception',
-  },
-
-  {
-    value: 'year1',
-    label: 'Year 1',
-  },
-  {
-    value: 'year2',
-    label: 'Year 2',
-  },
-  {
-    value: 'year3',
-    label: 'Year 3',
-  },
-  {
-    value: 'year4',
-    label: 'Year 4',
-  },
-  {
-    value: 'year5',
-    label: 'Year 5',
-  },
-  {
-    value: 'year6',
-    label: 'Year 6',
-  },
-  {
-    value: 'year7',
-    label: 'Year 7',
-  },
-  {
-    value: 'year8',
-    label: 'Year 8',
-  },
-  {
-    value: 'year9',
-    label: 'Year 9',
-  },
-  {
-    value: 'year10',
-    label: 'Year 10',
-  },
-  {
-    value: 'year11',
-    label: 'Year 11',
-  },
-  {
-    value: 'year12',
-    label: 'Year 12',
-  },
-  {
-    value: 'year13',
-    label: 'Year 13',
-  },
-];
 const Contact = () => {
   const navigate = useNavigate();
 
@@ -171,7 +107,7 @@ const Contact = () => {
     <div className='contact-container'>
       <div className="contact">
         <div className="page-heading">
-          <h1>Contact Us</h1>
+          <h1>We're here to help!</h1>
         </div>
         <div className="contact-container">
           <Box
@@ -193,15 +129,8 @@ const Contact = () => {
                   className="heading"
                   style={{ maxWidth: '700px', marginBottom: '12px', fontSize: '17px', fontFamily: 'Open Sans' }}
                 >
-                  If you are interested in Math tuition for your child, please complete the expression of interest form
-                  below, and we will get in touch with you as soon as possible.
-
+                  If you would like to get in touch, don't hesitate to drop us a message by emailing us at info@mathsdirectory.co.uk. We'd love to hear from you. Or Alternatively, write your message below:
                 </p>
-              </div>
-              <hr style={{ width: '98%' }} />
-              <div className="childheading" style={{ margin: '5px' }}>
-                <h2>Math Tuition- Expression of Interest 2022-23</h2>
-                <p>For Math Tuition from September 2022</p>
               </div>
               <hr style={{ width: '98%' }} />
               <div style={{ marginTop: '20px' }}>
@@ -226,64 +155,13 @@ const Contact = () => {
                   style={{width: '100%'}}
                 />
               </div>
-              <div>
-                <div>
-                  <CssTextField
-                    id="custom-css-outlined-input"
-                    label="Child Full Name"
-                    type="text"
-                    value={child?.childName}
-                    onChange={(e) => setChild({ ...child, childName: e.target.value })}
-                    className='mx-0'
-                    style={{width: '100%'}}
-                  />
-                  <CssTextField
-                    id="custom-css-outlined-input"
-                    label="Which school does your child currently attend?"
-                    type="text"
-                    value={child?.school}
-                    onChange={(e) => setChild({ ...child, school: e.target.value })}
-                    className='mx-0'
-                    style={{width: '100%'}}
-                  />
-                </div>
-
-                <div></div>
-                <div className="fullwidth"></div>
-
-                <CssTextField
-                  id="custom-css-outlined-input"
-                  select
-                  label="Which year group is your child currently in? "
-                  value={child?.group}
-                  onChange={(e) => setChild({ ...child, group: e.target.value })}
-                  className='mx-0'
-                  style={{width: '100%'}}
-                >
-                  {enquiryoptions.map((option) => (
-                    <MenuItem key={option.value} value={option.value}>
-                      {option.label}
-                    </MenuItem>
-                  ))}
-                </CssTextField>
-                <CssTextField
-                  required
-                  id="custom-css-outlined-input"
-                  label="How did you hear about us?"
-                  type="text"
-                  value={child?.reference}
-                  onChange={(e) => setChild({ ...child, reference: e.target.value })}
-                  className='mx-0'
-                  style={{width: '100%'}}
-                />
-              </div>
 
               <div>
                 <CssTextField
                   id="custom-css-outlined-input"
                   required
-                  label="Any additional information you would like to share with me?"
-                  placeholder="Any additional information you would like to share with me? E.g.: what they enjoy/ find difficult in Math/ if GCSE which exam board? Or why you would like your child to have additional support?"
+                  label="Your Message"
+                  placeholder="Limit : 1000 characters"
                   multiline
                   maxRows={12}
                   minRows={6}

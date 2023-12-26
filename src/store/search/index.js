@@ -6,10 +6,10 @@ import SweetAlert from 'sweetalert2';
 const initialState = {
   filters: {
     level: -1,
-    location: -1,
+    distance: 30,
     gender: -1,
     online: false,
-    inPerson: false,
+    faceToFace: false,
     range: [0, 100],
   },
   page: 1,
@@ -107,9 +107,9 @@ const searchSlice = createSlice({
     setLevel: (state, action) => ({ ...state, filters: { ...state.filters, level: action.payload } }),
     setLocation: (state, action) => ({ ...state, filters: { ...state.filters, location: action.payload } }),
     setRange: (state, action) => ({ ...state, filters: { ...state.filters, range: action.payload } }),
-    setOnLine: (state, action) => ({ ...state, filters: { ...state.filters, online: action.payload } }),
+    setOnline: (state, action) => ({ ...state, filters: { ...state.filters, online: action.payload } }),
     setTitle: (state, action) => ({ ...state, filters: { ...state.filters, title: action.payload } }),
-    setInPerson: (state, action) => ({ ...state, filters: { ...state.filters, inPerson: action.payload } }),
+    setFaceToFace: (state, action) => ({ ...state, filters: { ...state.filters, faceToFace: action.payload } }),
     setGender: (state, action) => ({ ...state, filters: { ...state.filters, gender: action.payload } }),
     setPage: (state, action) => ({ ...state, page: action.payload })
   },
@@ -130,6 +130,6 @@ const searchSlice = createSlice({
   }
 });
 
-export const { setLevel, setLocation, setRange, setInPerson, setOnLine, setGender, setPage } = searchSlice.actions;
+export const { setLevel, setLocation, setRange, setFaceToFace, setOnline, setGender, setPage } = searchSlice.actions;
 
 export default searchSlice.reducer;
