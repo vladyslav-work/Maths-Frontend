@@ -1,5 +1,4 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 import { KeyboardBackspace } from  '@mui/icons-material'
 import './ControlBar.css'
 

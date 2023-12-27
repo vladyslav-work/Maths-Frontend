@@ -1,8 +1,7 @@
 import React from 'react';
 import './component/AboutUs.css';
 // import { convert } from 'html-to-text';
-import ReactHtmlParser from 'react-html-parser';
-const About = ({ AboutUsData }) => {
+const About = () => {
   return (
     <>
       {/* <div className="about-banner-section">

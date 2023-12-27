@@ -1,4 +1,4 @@
-import { createSlice, createAction, createAsyncThunk } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import mainAPI from './mainAPI';
 
 const initialState = {

@@ -24,7 +24,7 @@ const ProtectedRoute = ({ children, isAuthenticated }) => {
 
 // ... Rest of your code
 
-const Routing = ({ AboutUsData }) => {
+const Routing = () => {
     const isAuth = useSelector(state => !!state.userId);
 
     return (
@@ -32,8 +32,8 @@ const Routing = ({ AboutUsData }) => {
             <Route path="/" element={<Home />} />
             <Route path="/signup" element={<SignUp />} />
             <Route path='/signin' element={<SignIn />} />
-            <Route 
-                path="/profile" 
+            <Route
+                path="/profile"
                 element={
                     <ProtectedRoute isAuthenticated={isAuth}>
                         <Profile />
@@ -44,11 +44,8 @@ const Routing = ({ AboutUsData }) => {
             <Route path='/search' element={<Search />} />
             <Route path='/tutor/:tutorId' element={<TutorView />} />
             <Route path="/contact" element={<Contact />} />
-            <Route 
-                path="/about" 
-                element={<AboutUs AboutUsData={AboutUsData} />}
-            />
-            <Route 
+            <Route path="/about" element={<AboutUs />} />
+            <Route
                 path="/dashboard"
                 element={
                     <ProtectedRoute isAuthenticated={isAuth}>

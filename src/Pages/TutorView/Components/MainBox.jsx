@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { LocationOnOutlined, EmailOutlined, PhoneOutlined } from '@mui/icons-material';
 import { useSelector } from 'react-redux';
-import { LinkedIn, Twitter, Web, Instagram, Facebook } from '@mui/icons-material';
+// import { LinkedIn, Twitter, Web, Instagram, Facebook } from '@mui/icons-material';
 
 const MainBox = () => {
   const [showNumber, setShowNumber] = useState(false)
