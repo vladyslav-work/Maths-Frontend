@@ -17,7 +17,7 @@ const ResultBox = () => {
           {results.map((tutor, index) => (<TutorBox key={index} tutor={tutor} />))}
         </div>
         <div className='pagination-box'>
-          {true ? <CircularProgress /> : <span>Load more</span>}
+          {loading ? <CircularProgress /> : <span>Load more</span>}
         </div>
       </div>
   );

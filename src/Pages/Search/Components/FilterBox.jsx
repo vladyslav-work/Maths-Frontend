@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { FormControl, InputLabel, Select, MenuItem, Box, FormGroup, FormControlLabel, Checkbox, Slider, FormLabel, TextField } from '@mui/material';
 import Button from '@mui/material/Button';
 
@@ -12,7 +12,7 @@ const FilterBox = () => {
   const {filters} = useSelector(state => state.search)
   const { level, gender, online, faceToFace, range, distance, postcode } = filters
 
-  const defaultFilters = {
+  const defaultFilters = useMemo(() => ({
     level: -1,
     distance: 30,
     gender: -1,
@@ -21,14 +21,13 @@ const FilterBox = () => {
     range: [0, 100],
     postcode: '',
     loadSize: 1
-  }
+  }), [])
   // --------- set params of url -----------
   useEffect(() => {
     const params = new URLSearchParams(location.search)
-    
     const paramsSearching = params.get('searching')
     if (!paramsSearching) dispatch(setFilters(defaultFilters))
-  }, [location, dispatch])
+  }, [location, dispatch, defaultFilters])
 
   const search = () => {
     dispatch(setFilters({}))
