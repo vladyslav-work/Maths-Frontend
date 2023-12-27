@@ -25,7 +25,7 @@ const ProtectedRoute = ({ children, isAuthenticated }) => {
 // ... Rest of your code
 
 const Routing = () => {
-    const isAuth = useSelector(state => !!state.userId);
+    const isAuth = useSelector(state => !!state.main.userId);
 
     return (
         <Routes>
