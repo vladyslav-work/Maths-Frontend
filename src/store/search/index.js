@@ -160,6 +160,6 @@ const searchSlice = createSlice({
   }
 });
 
-export const { setLevel, setLocation, setRange, setFaceToFace, setOnline, setGender, setPage, setFilters, setDistance, setPostcode } = searchSlice.actions;
+export const { setLevel, setLocation, setRange, setFaceToFace, setOnline, setGender, setPage, setFilters, setDistance, setPostcode, loadMore } = searchSlice.actions;
 
 export default searchSlice.reducer;

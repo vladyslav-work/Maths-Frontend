@@ -170,8 +170,8 @@ const FilterBox = () => {
                       label="Face To Face"
                     />
                   </FormGroup>
-                  {faceToFace && (<><TextField id="outlined-basic" label="Postcode" variant="outlined"
-                    placeholder="your postcode" className='name-box' style={{ width: '100%' }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))} />
+                  <TextField id="outlined-basic" label="Postcode" variant="outlined"
+                    placeholder="your postcode" className='name-box' style={{ width: '100%' }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))} disabled={!faceToFace}/>
                     <p id="distance" style={{ margin: 0 }}>Distance : Within {distance} Miles</p>
                     <Slider
                       aria-label="distance"
@@ -182,7 +182,8 @@ const FilterBox = () => {
                       max={30}
                       value={distance}
                       onChange={setNewDistance}
-                    /></>)}
+                      disabled={!faceToFace}
+                    />
                 </FormControl>
               </div>
             </div>
