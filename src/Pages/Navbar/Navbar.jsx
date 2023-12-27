@@ -80,20 +80,12 @@ const Navbar = () => {
                             Contact us
                         </Link>
                     </li>
-                    <li>
-                        <Link className="pink" to="/profile">
-                            Profile
-                        </Link>
-                    </li>
                     <li className='profile' onClick={handleClick} ref={profileMenuRef}>
                         <span className='name'><strong>Nicholas teacher</strong></span>
                         <div className='avatar' style={{ backgroundImage: profile?.avatar ?? defaultAvatar }}></div>
                         {showProfileMenu && (<div className="profile-menu" >
                             <ul>
                                 <li>Vladyslav M.</li>
-                                <hr />
-                                <li><Link to="/dashboard">Dashboard</Link></li>
-                                <li><Link to="/my_profile">My Tutor Profile</Link></li>
                                 <hr />
                                 <li><Link>Logout</Link></li>
                             </ul>

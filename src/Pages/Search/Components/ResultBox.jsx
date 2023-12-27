@@ -1,9 +1,9 @@
 import React from 'react';
-
+import { CircularProgress } from '@mui/material';
 import { useSelector } from 'react-redux';
 import TutorBox from './TutorBox/TutorBox';
 const ResultBox = () => {
-  const { resultCount, results } = useSelector(state => state.search)
+  const { resultCount, results, loading } = useSelector(state => state.search)
 
   const resultText = resultCount === 0 ? 'No Tutor' : `${resultCount} Tutor${resultCount === 1 ? '' : 's'}`
 
@@ -17,7 +17,7 @@ const ResultBox = () => {
           {results.map((tutor, index) => (<TutorBox key={index} tutor={tutor} />))}
         </div>
         <div className='pagination-box'>
-          <span>Load more</span>
+          {true ? <CircularProgress /> : <span>Load more</span>}
         </div>
       </div>
   );

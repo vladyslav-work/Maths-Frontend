@@ -3,13 +3,12 @@ import './Search.css';
 import FilterBox from './Components/FilterBox';
 import ResultBox from './Components/ResultBox';
 
-const Search = () => {
+const Search = (props) => {
   return (
     <div className='search-container'>
       <FilterBox />
       <ResultBox />
     </div>
-
   );
 };
 

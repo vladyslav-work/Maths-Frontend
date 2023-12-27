@@ -2,7 +2,6 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import searchAPI from './searchAPI'
 import SweetAlert from 'sweetalert2';
 
-
 const initialState = {
   filters: {
     level: -1,
@@ -11,8 +10,10 @@ const initialState = {
     online: false,
     faceToFace: false,
     range: [0, 100],
+    postcode: '',
+    loadSize: 1,
   },
-  page: 1,
+  loading: false,
   resultCount: 100,
   results: [
     {
@@ -92,11 +93,15 @@ const initialState = {
       avatar: null
     }
   ],
-  all_results: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 }
 
-export const uploadAvatar = createAsyncThunk('search/uploadAvatar', async (avatarFile) => {
-  const response = await searchAPI.uploadAvatar(avatarFile)
+export const fetchTutors = createAsyncThunk('search/fetchTutors', async (params) => {
+  const response = await searchAPI.fetchTutors(params)
+  return response.data
+})
+
+export const fetchMoreTutors = createAsyncThunk('search/fetchMoreTutors', async (params) => {
+  const response = await searchAPI.fetchMoreTutors(params)
   return response.data
 })
 
@@ -104,32 +109,57 @@ const searchSlice = createSlice({
   name: 'search',
   initialState,
   reducers: {
+    setFilters: (state, action) => {
+      const newFilters = { ...state.filters, ...action.payload }
+      fetchTutors(newFilters);
+      return { ...state, filters: newFilters };
+    },
     setLevel: (state, action) => ({ ...state, filters: { ...state.filters, level: action.payload } }),
     setLocation: (state, action) => ({ ...state, filters: { ...state.filters, location: action.payload } }),
     setRange: (state, action) => ({ ...state, filters: { ...state.filters, range: action.payload } }),
     setOnline: (state, action) => ({ ...state, filters: { ...state.filters, online: action.payload } }),
-    setTitle: (state, action) => ({ ...state, filters: { ...state.filters, title: action.payload } }),
+    setPostcode: (state, action) => ({ ...state, filters: { ...state.filters, postcode: action.payload } }),
     setFaceToFace: (state, action) => ({ ...state, filters: { ...state.filters, faceToFace: action.payload } }),
     setGender: (state, action) => ({ ...state, filters: { ...state.filters, gender: action.payload } }),
-    setPage: (state, action) => ({ ...state, page: action.payload })
+    setPage: (state, action) => ({ ...state, page: action.payload }),
+    setDistance: (state, action) => ({ ...state, filters: { ...state.filters, distance: action.payload } }),
+    loadMore: (state) => {
+      const newFilters = { ...state.filters, loadSize: state.filters.loadSize + 1, loading: true }
+      fetchMoreTutors(newFilters)
+      return { ...state, filters: newFilters }
+    }
   },
   extraReducers: (builder) => {
-    builder.addCase(uploadAvatar.fulfilled, (state, action) => {
-      return { ...state, avatar: action.payload }
-    }).addCase(uploadAvatar.rejected, (_, action) => {
+    builder.addCase(fetchTutors.fulfilled, (state, action) => {
+      return { ...state, results: action.payload, loading: false }
+    }).addCase(fetchTutors.rejected, (state, action) => {
       SweetAlert.fire(
         {
           imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
           imageHeight: '100px',
           title: 'Oops...',
-          text: action.message ?? 'Failed uploading Avatar.',
+          text: action.message ?? 'Failed fetching tutors.',
           confirmButtonColor: '#0099FF'
         }
       )
+      return { ...state, loading: false }
+    }).addCase(fetchMoreTutors.fulfilled, (state, action) => {
+      return { ...state, results: [...state.results, ...action.payload], loading: false }
+    }).addCase(fetchMoreTutors.rejected, (state, action) => {
+      SweetAlert.fire(
+        {
+          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+          imageHeight: '100px',
+          title: 'Oops...',
+          text: action.message ?? 'Failed fetching tutors.',
+          confirmButtonColor: '#0099FF'
+        }
+      )
+      return { ...state, loading: false }
     })
   }
 });
 
-export const { setLevel, setLocation, setRange, setFaceToFace, setOnline, setGender, setPage } = searchSlice.actions;
+export const { setLevel, setLocation, setRange, setFaceToFace, setOnline, setGender, setPage, setFilters, setDistance, setPostcode } = searchSlice.actions;
 
 export default searchSlice.reducer;

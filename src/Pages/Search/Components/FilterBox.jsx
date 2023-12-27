@@ -1,14 +1,42 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { FormControl, InputLabel, Select, MenuItem, Box, FormGroup, FormControlLabel, Checkbox, Slider, FormLabel, TextField } from '@mui/material';
 import Button from '@mui/material/Button';
 
 import { useDispatch, useSelector } from 'react-redux';
-import { setGender, setFaceToFace, setLevel, setLocation, setOnline, setRange } from '../../../store/search';
+import { setGender, setFaceToFace, setLevel, setPostcode, setDistance, setOnline, setRange, setFilters } from '../../../store/search';
+import { useLocation } from 'react-router-dom';
 
 const FilterBox = () => {
   const dispatch = useDispatch();
-  const { filters } = useSelector(state => state.search)
-  const { level, gender, online, faceToFace, range, distance } = filters
+  const location = useLocation();
+  const {filters} = useSelector(state => state.search)
+  const { level, gender, online, faceToFace, range, distance, postcode } = filters
+
+  const defaultFilters = {
+    level: -1,
+    distance: 30,
+    gender: -1,
+    online: false,
+    faceToFace: false,
+    range: [0, 100],
+    postcode: '',
+    loadSize: 1
+  }
+  // --------- set params of url -----------
+  useEffect(() => {
+    const params = new URLSearchParams(location.search)
+    
+    const paramsSearching = params.get('searching')
+    if (!paramsSearching) dispatch(setFilters(defaultFilters))
+  }, [location, dispatch])
+
+  const search = () => {
+    dispatch(setFilters({}))
+  }
+
+  const clear = () => {
+    dispatch(setFilters(defaultFilters))
+  }
 
 
   //  ------- pricing ---------
@@ -34,7 +62,7 @@ const FilterBox = () => {
   if (range[1] > 90) marks.pop()
   const valuetext = value => `\u00A3${value}`
   const minDistance = 0
-  const setNewRange = (event, newRange, activeThumb) => {
+  const setNewRange = (_, newRange, activeThumb) => {
     if (!Array.isArray(newRange)) {
       return;
     }
@@ -45,13 +73,17 @@ const FilterBox = () => {
       dispatch(setRange([range[0], Math.max(newRange[1], range[0] + minDistance)]));
     }
   }
+  const setNewDistance = (_, value) => {
+    console.log(value);
+    dispatch(setDistance(value))
+  }
 
   // ---------- location -----------
   const handleOnlineChange = (e) => {
-    setOnline(e.target.checked ? 1 : 0)
+    dispatch(setOnline(e.target.checked))
   }
   const handleFaceToFaceChange = (e) => {
-    setFaceToFace(e.target.checked ? 1 : 0)
+    dispatch(setFaceToFace(e.target.checked))
   }
 
   return (
@@ -139,53 +171,46 @@ const FilterBox = () => {
                       label="Face To Face"
                     />
                   </FormGroup>
-                  <TextField id="outlined-basic" label="Postcode" variant="outlined"
-                    placeholder="your postcode" className='name-box' style={{ width: '100%' }} fullWidth />
-                  <p id="distance" style={{ margin: 0 }}>Distance : Within {distance} Miles</p>
-                  <Slider
-                    aria-label="distance"
-                    valueLabelDisplay="auto"
-                    step={1}
-                    marks
-                    min={0}
-                    max={30}
-                    value={distance}
-                  />
+                  {faceToFace && (<><TextField id="outlined-basic" label="Postcode" variant="outlined"
+                    placeholder="your postcode" className='name-box' style={{ width: '100%' }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))} />
+                    <p id="distance" style={{ margin: 0 }}>Distance : Within {distance} Miles</p>
+                    <Slider
+                      aria-label="distance"
+                      valueLabelDisplay="auto"
+                      step={1}
+                      marks
+                      min={0}
+                      max={30}
+                      value={distance}
+                      onChange={setNewDistance}
+                    /></>)}
                 </FormControl>
               </div>
             </div>
             <span style={{ width: '100%', gap: '0.5rem' }} className='name-box'>
-                <Button
-                  type="button"
-                  variant="contained"
-                  size="large"
-                  style={{ flex: 1 }}
-                  sx={{ backgroundColor: '#ff0000bb', ':hover': { bgcolor: '#ff0000aa' } }}
-                  onClick={() => {
-                    dispatch(setLocation(-1))
-                    dispatch(setLevel(-1))
-                    dispatch(setGender(-1))
-                  }}
-                  className='clear'
-                >
-                  Search
-                </Button>
-                <Button
-                  type="button"
-                  variant="contained"
-                  size="large"
-                  style={{ flex: 1 }}
-                  sx={{ backgroundColor: '#ff0000bb', ':hover': { bgcolor: '#ff0000aa' } }}
-                  onClick={() => {
-                    dispatch(setLocation(-1))
-                    dispatch(setLevel(-1))
-                    dispatch(setGender(-1))
-                  }}
-                  className='clear'
-                >
-                  Clear
-                </Button>
-              </span>
+              <Button
+                type="button"
+                variant="contained"
+                size="large"
+                style={{ flex: 1 }}
+                sx={{ backgroundColor: '#ff0000bb', ':hover': { bgcolor: '#ff0000aa' } }}
+                onClick={search}
+                className='clear'
+              >
+                Search
+              </Button>
+              <Button
+                type="button"
+                variant="contained"
+                size="large"
+                style={{ flex: 1 }}
+                sx={{ backgroundColor: '#ff0000bb', ':hover': { bgcolor: '#ff0000aa' } }}
+                onClick={clear}
+                className='clear'
+              >
+                Clear
+              </Button>
+            </span>
 
           </Box>
         </div>

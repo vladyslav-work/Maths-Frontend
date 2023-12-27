@@ -11,7 +11,6 @@ const TutorBox = (props) => {
   const { tutor } = props;
   const { firstName, lastName, avatar, location, about, range, qualifications, title, online, inPerson, gender } = tutor
   const costText = value => `\u00A3${value}`;
-  console.log(qualifications);
   const userAvatar = gender === 1 ? femaleAvatar : maleAvatar
   return (
     <div className="tutor-box" onClick={() => navigate('/tutor/1')}>
