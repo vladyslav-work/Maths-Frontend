@@ -270,7 +270,7 @@
 
 .navbar .profile-menu li:first-child{
     font-weight: 800;
-    padding: 2rem 1.5rem;
+    padding: 1rem 0rem;
 }
 
 .navbar hr {
@@ -280,6 +280,11 @@
     margin-top: 0;
     margin-bottom: 0;
     border-top: solid rgb(194, 194, 194) 1px;
+}
+
+.navbar .full-name {
+    padding: 1.5rem 1rem;
+    font-size: 16pt;
 }
 
 

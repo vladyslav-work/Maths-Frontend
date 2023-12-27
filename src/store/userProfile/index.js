@@ -2,6 +2,25 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import profileAPI from './profileAPI'
 import SweetAlert from 'sweetalert2';
 
+// const initialState = {
+//   firstName:'',
+//   lastName:'',
+//   level: -1, // -1 ~ 7
+//   exam: -1, // AGA, OCR, Edcxcel, WJEC, CCEA, OTHER
+//   range: [0, 100],
+//   online: -1, // 'Face to face' = 0, 'online' = 1,
+//   faceToFace: -1,
+//   distance:30,
+//   title: '',
+//   avatar: null,
+//   about: '',
+//   gender: null, // male, female, other = 0, 1, 2
+//   socialLinks: {},
+//   qualifications: [],
+//   phone: '',
+//   email: '',
+//   location:''
+// }
 
 const initialState = {
   firstName:'Ali',
@@ -66,6 +85,7 @@ const userProfileReducer = createSlice({
     setQualifications: (state, action) => ({ ...state, qualifications: {...state.qualifications, ...action.payload} }),
     setEmail: (state, action) => ({ ...state, email: action.payload }),
     setPhone: (state, action) => ({ ...state, phone: action.payload }),
+    initProfile: (state) => initialState
   },
   extraReducers: (builder) => {
     builder.addCase(uploadAvatar.fulfilled, (state, action) => {
@@ -84,6 +104,6 @@ const userProfileReducer = createSlice({
   }
 });
 
-export const { nextStep, backStep, setLevel, setExam, setRange, setTutorWay, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks } = userProfileReducer.actions;
+export const { nextStep, backStep, setLevel, setExam, setRange, setTutorWay, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, initProfile } = userProfileReducer.actions;
 
 export default userProfileReducer.reducer;

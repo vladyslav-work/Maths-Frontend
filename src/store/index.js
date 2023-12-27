@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import rootReducer from './mainSlice'; // Import your root reducer
+import rootReducer from './main'; // Import your root reducer
 import setProfileReducer from './setProfile';
 import userProfileReducer from './userProfile';
 import searchReducer from './search'

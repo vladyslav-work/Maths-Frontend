@@ -1,5 +1,5 @@
 import React from "react";
-import { ComputerOutlined, Email, EmailOutlined, Facebook, Instagram, LinkedIn, LocationOnOutlined, PersonOutlined, PhoneOutlined, Twitter, Web, WhatsApp } from "@mui/icons-material";
+import { ComputerOutlined, EmailOutlined, Facebook, Instagram, LinkedIn, LocationOnOutlined, PersonOutlined, PhoneOutlined, Twitter, Web, WhatsApp } from "@mui/icons-material";
 import { Button } from "@mui/material";
 import './MyProfile.css'
 import { useNavigate } from "react-router-dom";

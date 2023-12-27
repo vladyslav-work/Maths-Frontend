@@ -121,7 +121,7 @@ const SignUp = () => {
     <div className='sign-up-container'>
       <div className="child-profile">
         <div className="child-profile-container">
-          <h1>Join the Directory of Maths Tutors</h1>
+          <h1 style={{textAlign:'center'}}>Join the Directory of Maths Tutors</h1>
           <Box
             component="form"
             className="box"
@@ -178,14 +178,6 @@ const SignUp = () => {
                   onChange={(e) => setUser({ ...user, password: e.target.value })}
                 />
               </div>
-              {/* <div style={{ width: '100%' }} className='name-box'>
-                                <ReCAPTCHA
-                                    ref={recaptchaRef}
-                                    size="invisible"
-                                    sitekey="6LcCtQolAAAAAHVYh5FmIVHzuyFPZ_PSrPxhS35F"
-                                    onChange={() => {}}
-                                />
-                            </div> */}
               <span style={{ width: '100%', padding: '0.5rem' }} className='name-box'>
                 <Button
                   type="submit"
