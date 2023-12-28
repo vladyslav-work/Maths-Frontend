@@ -103,9 +103,6 @@
     color: black;
 }
 
-.pink:after {
-    background-color: pink;
-}
 
 .nav-container li a:hover:after {
     opacity: 1;
@@ -183,7 +180,7 @@
 }
 
 .menu ul:first-child {
-    padding-top: 6rem;
+    padding-top: 3rem;
 }
 
 .menu ul:last-child {
@@ -285,6 +282,10 @@
 .navbar .full-name {
     padding: 1.5rem 1rem;
     font-size: 16pt;
+}
+
+.navbar .nav-item {
+    font-weight: 600;
 }
 
 

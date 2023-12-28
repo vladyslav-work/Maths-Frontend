@@ -8,10 +8,12 @@ import { initProfile } from '../../store/userProfile';
 // import userAvatar from '../../assets/User-avatar.svg.png'
 
 const Navbar = () => {
-  const defaultAvatar = 'url(/assets/User-avatar.svg.png)'
   const isAuth = useSelector(state => !!state.main.userId)
-  const { firstName, lastName, avatar } = useSelector(state => state.main)
+  const { firstName, lastName, avatar, gender } = useSelector(state => state.main)
   const fullName = `${firstName.charAt(0).toUpperCase() + firstName.slice(1)} ${lastName.length > 0 ? lastName.charAt(0).toUpperCase() + '.' : ''}`;
+  const maleAvatar = '/assets/image/user/male.png'
+  const femaleAvatar = '/assets/image/user/female.png'
+  const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
 
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -54,35 +56,35 @@ const Navbar = () => {
       <div className="nav-container">
         <ul className="top-nav-container" style={{ display: isAuth ? 'none' : 'flex' }}>
           <li>
-            <Link className="pink" to="/signup">
+            <Link className="nav-item" to="/signup">
               Join Directory
             </Link>
           </li>
           <li>
-            <Link className="pink" to="/signin">
+            <Link className="nav-item" to="/signin">
               Sign in
             </Link>
           </li>
         </ul>
         <ul className="bottom-nav-container">
           <li>
-            <Link className="pink" to="/">
+            <Link className="nav-item" to="/">
               Home
             </Link>
           </li>
           <li>
-            <Link className="pink" to="/search">
+            <Link className="nav-item" to="/search">
               Find maths tutor
             </Link>
           </li>
           <li>
-            <Link className="pink" to="/contact">
+            <Link className="nav-item" to="/contact">
               Contact us
             </Link>
           </li>
           {isAuth && <li className='profile' onClick={handleClick} ref={profileMenuRef}>
             <span className='name'><strong>Nicholas teacher</strong></span>
-            <div className='avatar' style={{ backgroundImage: avatar ?? defaultAvatar }}></div>
+            <div className='avatar' style={{ backgroundImage: `url(${avatar ?? defaultAvatar})` }}></div>
             {showProfileMenu && (<div className="profile-menu" >
               <ul>
                 <li><Link to="/dashboard">{fullName}</Link></li>
@@ -109,27 +111,27 @@ const Navbar = () => {
       <div className={'menu ' + (menuOpen && 'active')}>
         <ul>
           {isAuth && <li className='full-name'>
-            <Link className="pink" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)}>
-              {fullName}
+            <Link className="nav-item" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)} style={{display:'flex', alignItems:'center', gap:'1rem'}}>
+              <div className='avatar' style={{ backgroundImage: `url(${avatar ?? defaultAvatar})`, display:'inline-block', justifyContent:'flex-start' }}></div> {fullName}
             </Link>
           </li>}
           <li>
-            <Link className="pink" to="/" onClick={() => setMenuOpen(!menuOpen)}>
+            <Link className="nav-item" to="/" onClick={() => setMenuOpen(!menuOpen)}>
               Home
             </Link>
           </li>
           {isAuth && <li>
-            <Link className="pink" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)}>
+            <Link className="nav-item" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)}>
               Dashboard
             </Link>
           </li>}
           <li>
-            <Link className="pink" to="/search" onClick={() => setMenuOpen(!menuOpen)}>
+            <Link className="nav-item" to="/search" onClick={() => setMenuOpen(!menuOpen)}>
               Find math tutor
             </Link>
           </li>
           <li>
-            <Link className="pink" to="/contact" onClick={() => setMenuOpen(!menuOpen)}>
+            <Link className="nav-item" to="/contact" onClick={() => setMenuOpen(!menuOpen)}>
               Contact us
             </Link>
           </li>
@@ -137,7 +139,7 @@ const Navbar = () => {
         <ul>
           {isAuth ?
             <li>
-              <Link className="pink" to='/' onClick={() => {
+              <Link className="nav-item" to='/' onClick={() => {
                 setMenuOpen(!menuOpen)
                 logoutHandle()
               }}>
@@ -147,14 +149,14 @@ const Navbar = () => {
             :
             <>
               <li>
-                <Link className="pink" to="/signup" onClick={() => {
+                <Link className="nav-item" to="/signup" onClick={() => {
                   setMenuOpen(!menuOpen)
                 }}>
                   Join Directory
                 </Link>
               </li>
               <li>
-                <Link className="pink" to="/signin" onClick={() => {
+                <Link className="nav-item" to="/signin" onClick={() => {
                   setMenuOpen(!menuOpen)
                 }}>
                   Sign in

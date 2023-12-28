@@ -1,5 +1,5 @@
 import React from 'react';
-import { CircularProgress } from '@mui/material';
+import { CircularProgress, Button } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import TutorBox from './TutorBox/TutorBox';
 import { loadMore } from '../../../store/search'
@@ -7,6 +7,7 @@ import { loadMore } from '../../../store/search'
 const ResultBox = () => {
   const dispatch = useDispatch()
   const { resultCount, results, loading } = useSelector(state => state.search)
+  const loadedAll = resultCount >= results.length
 
   const resultText = resultCount === 0 ? 'No Tutor' : `${resultCount} Maths Tutor${resultCount === 1 ? '' : 's'}`
 
@@ -14,14 +15,22 @@ const ResultBox = () => {
   return (
       <div className='result-box'>
         <div className='name-box'>
-          <span style={{fontSize:'22pt'}}>{resultText}</span>
+          <span style={{fontSize:'18pt'}}>{resultText}</span>
         </div>
         <div className='search-box'>
           {results.map((tutor, index) => (<TutorBox key={index} tutor={tutor} />))}
         </div>
-        <div className='pagination-box'>
-          {loading ? <CircularProgress /> : <span onClick={() => dispatch(loadMore())}>Load more</span>}
-        </div>
+        {loadedAll || <div className='pagination-box'>
+          {loading ? <CircularProgress /> : <Button
+                type="button"
+                variant="contained"
+                style={{ borderRadius: '50px', fontSize:'14pt' }}
+                onClick={() => dispatch(loadMore())}
+                className='clear'
+              >
+                Load more
+              </Button>}
+        </div>}
       </div>
   );
 };

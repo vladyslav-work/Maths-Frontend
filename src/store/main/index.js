@@ -6,7 +6,8 @@ const initialState = {
   email: 'admin@gmail.com',
   avatar: null,
   firstName: 'vladyslav',
-  lastName: 'm'
+  lastName: 'm',
+  gender: 1
 }
 
 // const initialState = {

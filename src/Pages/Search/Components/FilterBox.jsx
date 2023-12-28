@@ -192,7 +192,6 @@ const FilterBox = () => {
                 variant="contained"
                 size="large"
                 style={{ flex: 1 }}
-                sx={{ backgroundColor: '#ff0000bb', ':hover': { bgcolor: '#ff0000aa' } }}
                 onClick={search}
                 className='clear'
               >
@@ -203,7 +202,6 @@ const FilterBox = () => {
                 variant="contained"
                 size="large"
                 style={{ flex: 1 }}
-                sx={{ backgroundColor: '#ff0000bb', ':hover': { bgcolor: '#ff0000aa' } }}
                 onClick={clear}
                 className='clear'
               >

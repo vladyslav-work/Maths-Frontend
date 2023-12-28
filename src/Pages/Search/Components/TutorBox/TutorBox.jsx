@@ -7,12 +7,12 @@ import { useNavigate } from "react-router-dom";
 const TutorBox = (props) => {
 
   const tutoring = ['7+/11+', 'Primary', 'Secondary', 'GCSE', 'A-level', 'Degree/Adult'] 
-  const maleAvatar = '/assets/image/user/male.png'
-  const femaleAvatar = '/assets/image/user/female.png'
   const navigate = useNavigate()
   const { tutor } = props;
   const { firstName, lastName, avatar, location, about, range, qualifications, title, online, faceToFace, gender, level } = tutor
   const costText = value => `\u00A3${value}`;
+  const maleAvatar = '/assets/image/user/male.png'
+  const femaleAvatar = '/assets/image/user/female.png'
   const userAvatar = gender === 1 ? femaleAvatar : maleAvatar
   const [readMoreAbout, setReadMoreAbout] = useState(false)
   const cutAbout = about.slice(0, 100)
