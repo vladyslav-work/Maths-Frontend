@@ -123,37 +123,6 @@ const FilterBox = () => {
                     <MenuItem value={6}>Maths(Degree/Adult)</MenuItem>
                   </Select>
                 </FormControl>
-                <FormControl fullWidth>
-                  <InputLabel id="demo-simple-select-label">Gender</InputLabel>
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    value={gender}
-                    defaultValue={-1}
-                    label="Gender"
-                    onChange={(e) => dispatch(setGender(parseInt(e.target.value)))}
-                  >
-                    <MenuItem value={-1}>Any Gender</MenuItem>
-                    <MenuItem value={0}>Female</MenuItem>
-                    <MenuItem value={1}>Male</MenuItem>
-                    <MenuItem value={2}>Other</MenuItem>
-                  </Select>
-                </FormControl>
-                <FormControl className='name-box'>
-                  <FormLabel id="price-range">Pricing Range : {valuetext(range[0])} ~ {valuetext(range[1])}</FormLabel>
-                  <Slider
-                    getAriaLabel={() => 'Minimum distance'}
-                    value={range}
-                    onChange={setNewRange}
-                    valueLabelDisplay="auto"
-                    getAriaValueText={valuetext}
-                    marks={marks}
-                    disableSwap
-                    aria-labelledby="price-range"
-                  />
-                </FormControl>
-              </div>
-              <div style={{ width: '100%' }} className='name-box'>
                 <FormControl sx={{ m: 0, mt: 0 }} component="fieldset" variant="standard" style={{ width: '100%' }}>
                   {/* <FormLabel component="label" sx={{ mb: 1 }} style={{ fontWeight: 600 }}>Lesson Location</FormLabel> */}
                   <FormGroup>
@@ -170,8 +139,8 @@ const FilterBox = () => {
                       label="Face To Face"
                     />
                   </FormGroup>
-                  <TextField id="outlined-basic" label="Postcode" variant="outlined"
-                    placeholder="your postcode" className='name-box' style={{ width: '100%' }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))} disabled={!faceToFace}/>
+                  {faceToFace && <><TextField id="outlined-basic" label="Postcode" variant="outlined"
+                    placeholder="your postcode" className='name-box' style={{ width: '100%' }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))}/>
                     <p id="distance" style={{ margin: 0 }}>Distance : Within {distance} Miles</p>
                     <Slider
                       aria-label="distance"
@@ -182,8 +151,38 @@ const FilterBox = () => {
                       max={30}
                       value={distance}
                       onChange={setNewDistance}
-                      disabled={!faceToFace}
-                    />
+                    /></>}
+                </FormControl>
+              </div>
+              <div style={{ width: '100%', marginTop:0 }} className='name-box'>
+                <FormControl className='name-box'>
+                  <FormLabel id="price-range">Pricing Range : {valuetext(range[0])} ~ {valuetext(range[1])}</FormLabel>
+                  <Slider
+                    getAriaLabel={() => 'Minimum distance'}
+                    value={range}
+                    onChange={setNewRange}
+                    valueLabelDisplay="auto"
+                    getAriaValueText={valuetext}
+                    marks={marks}
+                    disableSwap
+                    aria-labelledby="price-range"
+                  />
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="demo-simple-select-label">Gender</InputLabel>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    value={gender}
+                    defaultValue={-1}
+                    label="Gender"
+                    onChange={(e) => dispatch(setGender(parseInt(e.target.value)))}
+                  >
+                    <MenuItem value={-1}>Any Gender</MenuItem>
+                    <MenuItem value={0}>Female</MenuItem>
+                    <MenuItem value={1}>Male</MenuItem>
+                    <MenuItem value={2}>Other</MenuItem>
+                  </Select>
                 </FormControl>
               </div>
             </div>

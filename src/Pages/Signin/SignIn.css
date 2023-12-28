@@ -20,7 +20,7 @@
     flex-wrap: wrap;
 }
 
-.name-box {
+.sign-up-container .name-box {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -86,8 +86,6 @@ input {
     padding: 8px 12px;
     color: white;
     background: red;
-}
-.submitbtn-inside {
 }
 .childheading {
     display: flex;
