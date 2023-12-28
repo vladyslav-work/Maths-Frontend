@@ -8,6 +8,8 @@
   align-items: center;
   margin-bottom: 1rem;
   cursor: pointer;
+  gap: 1rem;
+  position: relative;
 }
 
 .tutor-box .avatar {
@@ -15,10 +17,29 @@
   width: auto;
 }
 
-.tutor-box .main-text {
+.tutor-box .right-side {
+  width: 10rem;
+  float: right;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: end;
+}
+
+.tutor-box .main-side {
+  flex: 1;
+}
+
+.tutor-body .main-side > pre {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.tutor-box .right-side .price {
+  font-size: 16pt;
+  font-weight: 600;
+}
+
+.tutor-box .main-text {
   text-transform: capitalize;
 }
 
@@ -34,6 +55,7 @@
 }
 
 .tutor-box .description {
+  width: 100%;
   flex: 1;
 }
 
@@ -77,9 +99,9 @@
 
 .tutor-box .qualification {
   display: inline-block;
-  margin: 0.5rem;
+  margin: 0.2rem;
   border: darkgray solid 1px;
-  padding: 0.2rem 0.5rem;
+  padding: 0.1rem 0.4rem;
   border-radius: 1rem;
   color: darkgray;
 }
@@ -89,16 +111,18 @@
   margin-bottom: 0.25rem;
 }
 
+span.a {
+  text-decoration: underline;
+}
+
+span.a:hover {
+  opacity: 0.8;
+}
+
 @media screen and (max-width: 1200px) {
-  .tutor-box .button {
-    display: none;
-  }
 }
 
 @media screen and (max-width: 1050px) {
-  .tutor-box .button {
-    display: flex;
-  }
 }
 
 @media screen and (max-width: 899px) {
@@ -106,7 +130,9 @@
     flex-direction: column;
   }
   .tutor-box .button {
-    display: none;
+    position: absolute;
+    right: 1rem;
+    top:0rem;
   }
 }
 

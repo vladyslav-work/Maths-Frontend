@@ -31,7 +31,7 @@
 .filter-box {
     width: 20%;
     min-width: 300px;
-    margin-top: 2.3rem;
+    margin-top: 3.5rem;
 }
 
 .result-box {
@@ -167,6 +167,7 @@ input {
     .filter-box{
         width: 100%;
         min-width: 0;
+        margin-top: 0rem;
     }
 
     .search-container {

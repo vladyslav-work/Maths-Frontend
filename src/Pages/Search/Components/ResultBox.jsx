@@ -8,13 +8,13 @@ const ResultBox = () => {
   const dispatch = useDispatch()
   const { resultCount, results, loading } = useSelector(state => state.search)
 
-  const resultText = resultCount === 0 ? 'No Tutor' : `${resultCount} Tutor${resultCount === 1 ? '' : 's'}`
+  const resultText = resultCount === 0 ? 'No Tutor' : `${resultCount} Maths Tutor${resultCount === 1 ? '' : 's'}`
 
 
   return (
       <div className='result-box'>
         <div className='name-box'>
-          <span>{resultText}</span>
+          <span style={{fontSize:'22pt'}}>{resultText}</span>
         </div>
         <div className='search-box'>
           {results.map((tutor, index) => (<TutorBox key={index} tutor={tutor} />))}

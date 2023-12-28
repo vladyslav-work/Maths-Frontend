@@ -20,7 +20,8 @@ const initialState = {
       firstName: 'Ali',
       lastName: 'Lei',
       title: 'Maths Teacher',
-      about: 'about soiehfwop wop jweioc jwoefhwpefweo',
+      about: 'Experienced maths tutor dedicated to helping students excel in mathematics. Passionate about teaching and fostering a deep understanding of mathematical concepts. Patient, adaptable, and committed to student success.',
+      level: 1,
       online: true,
       faceToFace: true,
       location: 'London, UK',
@@ -43,6 +44,7 @@ const initialState = {
       online: true,
       faceToFace: true,
       location: 'London, UK',
+      level: 2,
       range: [30, 50],
       qualifications: {
         degree: 'degree',
@@ -63,6 +65,7 @@ const initialState = {
       faceToFace: true,
       location: 'London, UK',
       range: [30, 50],
+      level: 3,
       qualifications: {
         degree: 'degree',
         teaching: 'teaching',
@@ -80,6 +83,7 @@ const initialState = {
       about: 'about soiehfwop wop jweioc jwoefhwpefweo',
       online: true,
       faceToFace: true,
+      level: 4,
       location: 'London, UK',
       range: [30, 50],
       qualifications: {
