@@ -12,14 +12,7 @@ const initialState = {
   faceToFace: true,
   location: 'London, UK',
   range: [30, 50],
-  qualifications: {
-    degree: 'degree',
-    teaching: 'teaching',
-    enhanced: 'enhanced DBS',
-    examiner: null,
-    student: 'student',
-    studyingLevel: 'A-level'
-  },
+  qualifications: ['Degree', 'QualifiedTeacher', 'Enhanced Teacher', 'Examiner', 'A-level Student'],
   avatar: null,
   email: 'user@gmail.com',
   phone: '12345678',

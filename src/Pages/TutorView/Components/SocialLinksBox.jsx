@@ -8,7 +8,7 @@ const SocialLinksBox = () => {
 
   return (
     <div className="box links">
-      <h3 style={{ margin: '0 0 0.5rem 1rem' }}>Social Links</h3>
+      <h3 style={{ margin: '0 0 0.5rem 0rem' }}>Social Links</h3>
       {count > 0 ? (<>{socialLinks?.facebook && <a href="/" target='_blank' rel='noreferrer' className='social-link'> <Facebook style={{ marginRight: '0.75rem' }} /> Facebook</a>}
         {socialLinks?.instagram && <a href="/" target='_blank' rel='noreferrer' className='social-link'> <Instagram style={{ marginRight: '0.75rem', color: '#7700ff' }} /> Instagram</a>}
         {socialLinks?.twitter && <a href="/" target='_blank' rel='noreferrer' className='social-link'> <Twitter style={{ marginRight: '0.75rem', color: '#000000' }} /> Twitter</a>}

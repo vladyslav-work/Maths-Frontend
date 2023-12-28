@@ -32,6 +32,7 @@
 .tutor-view-container .box.main {
     display: flex;
     align-items: center;
+    gap: 1rem;
 }
 
 p {
@@ -59,7 +60,7 @@ p {
 }
 
 .tutor-view-container .title {
-    font-size: 25pt;
+    font-size: 22pt;
     font-weight: 800;
     text-transform: capitalize;
     margin-bottom: 1rem;
@@ -115,9 +116,15 @@ p {
     margin-bottom: 0;
 }
 
+.tutor-view-container .right-container .links {
+    display: flex;
+    gap: 0.5rem;
+    flex-direction: column;
+}
+
 .tutor-view-container .name {
     margin-right: 0.5rem;
-    font-size: 30pt;
+    font-size: 22pt;
     font-weight: 800;
     color: rgb(0, 68, 255);
 }
@@ -131,24 +138,26 @@ p {
 
 .tutor-view-container .qualification {
     display: inline-block;
-    margin: 0.5rem;
+    margin: 0.25rem 0.5rem;
     border: black solid 1px;
     padding: 0.2rem 0.5rem;
     border-radius: 1rem;
 }
+
 
 .tutor-view-container .qualification-title {
     margin-top: 1rem;
     margin-bottom: 0.25rem;
 }
 
-.tutor-view-container .box.about h3 {
-    margin-left: 1rem;
+.tutor-view-container .qualifications {
+    margin-top: 1rem;
 }
 
 .tutor-view-container .message-button-box {
     display: flex;
     justify-content: flex-end;
+    padding-top: 0.5rem;
 }
 
 .tutor-view-container .social-link {

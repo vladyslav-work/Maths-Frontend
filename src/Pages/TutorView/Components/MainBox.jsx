@@ -29,20 +29,18 @@ const MainBox = () => {
 
           <div className="title">{title}</div>
           <div className="info">
-            <div className="info-item"><LocationOnOutlined /> {location}</div>
-            <div className="info-item"><EmailOutlined /> {email}</div>
-            <div className="info-item">
+            <div className="info-item grey"><LocationOnOutlined /> {location}</div>
+            <div className="info-item grey"><EmailOutlined /> {email}</div>
+            <div className="info-item grey">
               <PhoneOutlined />
               {showNumber ? <span>{phone}</span> : <span className='click' onClick={() => setShowNumber(true)}>Show number</span>}
             </div>
           </div>
           <div className="info">
-            <div className="info-item"><strong>Maths-Level</strong> : {level}</div>
-            <div className="info-item"><strong>Gender</strong> : {gender}</div>
+            <div className="info-item">Tutoring : <strong>{level}</strong></div>
           </div>
-          <h4 className="qualification-title"><strong>Information</strong></h4>
           <div className="qualifications">
-            {Object.keys(qualifications).filter(qualification => qualifications[qualification]).map(qualification => (<span key={qualification} className="qualification blue bd-blue">{qualifications[qualification]}</span>))}
+            {qualifications.map((qualification, index) => (<span key={index} className="qualification blue bd-blue">{qualification}</span>))}
           </div>
         {/* <div className='socialLinks'><strong>Social Links</strong> &nbsp; : &nbsp; {true && (
           <>

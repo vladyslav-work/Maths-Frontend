@@ -8,7 +8,9 @@
 .tutor-view-container .control-bar .back{
   display: flex;
   align-items: center;
+  gap: 0.25rem;
 }
+
 
 .tutor-view-container .control-bar .back:hover{
   color: rgb(58, 183, 255);
@@ -20,6 +22,16 @@
   gap: 1rem;
 }
 
+.tutor-view-container .control-bar .pre-next > span{
+  display: flex;
+  align-items: center;
+  gap: 0rem;
+}
+
 .tutor-view-container .control-bar .pre-next span:hover{
   color: rgb(58, 183, 255);
+}
+
+@media screen and (max-width:525px) {
+  .to-search { display: none;}
 }
