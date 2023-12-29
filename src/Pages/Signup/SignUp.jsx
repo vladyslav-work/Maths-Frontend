@@ -140,8 +140,8 @@ const SignUp = () => {
                 <CssTextField
                   required
                   id="custom-css-outlined-input"
-                  className='name'
-                  label="first name"
+                  className='name bd-blue'
+                  label="First Name"
                   type="text"
                   value={user?.fullName}
                   onChange={(e) => setUser({ ...user, firstName: e.target.value })}
@@ -149,7 +149,7 @@ const SignUp = () => {
                 <CssTextField
                   required
                   id="custom-css-outlined-input"
-                  label="last name"
+                  label="Last Name"
                   className='name'
                   type="text"
                   value={user?.fullName}
@@ -160,8 +160,8 @@ const SignUp = () => {
                 <CssTextField
                   required
                   id="custom-css-outlined-input"
-                  label="email"
-                  type="text"
+                  label="Email"
+                  type="email"
                   style={{ flex: 1 }}
                   value={user?.email}
                   onChange={(e) => setUser({ ...user, email: e.target.value })}
@@ -170,7 +170,7 @@ const SignUp = () => {
               <div style={{ width: '100%' }} className='name-box'>
                 <CssTextField
                   id="custom-css-outlined-input"
-                  label="password"
+                  label="Password"
                   type='password'
                   style={{ flex: 1 }}
                   className="text-field"
@@ -184,13 +184,13 @@ const SignUp = () => {
                   variant="contained"
                   size="large"
                   style={{ flex: 1 }}
-                  sx={{ backgroundColor: '#0099FF', ':hover': { bgcolor: '#0099FFD4' } }}
+                  className='bg-blue'
                 >
                   Submit
                 </Button>
               </span>
               <p style={{ width: '100%', padding: '0.5rem', textAlign: 'center', margin: '0' }}>
-                Already have an account?  <Link to='/signin'> Sign in </Link>
+                Already have an account?  <Link to='/signin' className='blue'> Sign in </Link>
               </p>
             </div>
           </Box>

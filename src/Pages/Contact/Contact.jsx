@@ -1,55 +1,17 @@
 import React from 'react';
-
-
 import Box from '@mui/material/Box';
-import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
-
-import { styled } from '@mui/material/styles';
 import axios from 'axios';
 import { API_URL } from '../../api';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import CssTextField from '../../Components/CssTextField';
 
 import './contact.css';
 
 const recaptchaRef = React.createRef();
 
-const CssTextField = styled(TextField)(({ theme }) => ({
-  '& label.Mui-focused': {
-    color: '#0099FF',
-  },
-  '& .MuiInput-underline:after': {
-    borderBottomColor: '#0099FF',
-  },
-  '& .MuiOutlinedInput-root': {
-    '& fieldset': {
-      borderColor: '#0099FF',
-    },
-    '&.Mui-focused fieldset': {
-      borderColor: '#0099FF',
-    },
-  },
-  // '& .MuiOutlinedInput-root:hover': {
-  //     '& fieldset': {
-  //         borderColor: '#FAECF5',
-  //     },
-  //     '&.Mui-focused fieldset': {
-  //         borderColor: '#FAECF5',
-  //     },
-  // },
 
-  minWidth: '95%',
-  [theme.breakpoints.up('sm')]: {
-    minWidth: '100%',
-  },
-  [theme.breakpoints.up('md')]: {
-    minWidth: '44ch',
-  },
-  [theme.breakpoints.up('lg')]: {
-    minWidth: '50ch',
-  },
-}));
 
 const Contact = () => {
   const navigate = useNavigate();
@@ -129,7 +91,7 @@ const Contact = () => {
                   className="heading"
                   style={{ maxWidth: '700px', marginBottom: '12px', fontSize: '17px', fontFamily: 'Open Sans' }}
                 >
-                  If you would like to get in touch, don't hesitate to drop us a message by emailing us at info@mathsdirectory.co.uk. We'd love to hear from you. Or Alternatively, write your message below:
+                  If you would like to get in touch, don't hesitate to drop us a message by emailing us at <span className='blue'>info@mathsdirectory.co.uk</span>. Or alternatively, write your message below:
                 </p>
               </div>
               <hr style={{ width: '98%' }} />
@@ -142,7 +104,7 @@ const Contact = () => {
                   value={child?.parentName}
                   onChange={(e) => setChild({ ...child, parentName: e.target.value })}
                   className='mx-0'
-                  style={{width: '100%'}}
+                  style={{ width: '100%' }}
                 />
                 <CssTextField
                   required
@@ -152,7 +114,7 @@ const Contact = () => {
                   value={child?.email}
                   onChange={(e) => setChild({ ...child, email: e.target.value })}
                   className='mx-0'
-                  style={{width: '100%'}}
+                  style={{ width: '100%' }}
                 />
               </div>
 
@@ -167,43 +129,21 @@ const Contact = () => {
                   minRows={6}
                   className="text-field mx-0"
                   value={child?.information}
-                  style={{width: '100%'}}
+                  style={{ width: '100%' }}
                   onChange={(e) => setChild({ ...child, information: e.target.value })}
                 />
-                
+
               </div>
               <span className="submit-contact">
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    size="large"
-                    sx={{ backgroundColor: '#0099FF', ':hover': { bgcolor: '#0099FFD4' } }}
-                  >
-                    Submit
-                  </Button>
-                </span>
-
-              {/* <div
-                            className="submitbtn"
-                            style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', marginTop: '0px' }}
-                        >
-                            <Button
-                                type="submit"
-                                variant="contained"
-                                size="large"
-                                sx={{ backgroundColor: '#0099FF', ':hover': { bgcolor: '#0099FFD4' } }}
-                            >
-                                Submit 123
-                            </Button>
-                        </div> */}
-              {/* <div className="captcha">
-                            <ReCAPTCHA
-                                ref={recaptchaRef}
-                                size="invisible"
-                                sitekey="6LcCtQolAAAAAHVYh5FmIVHzuyFPZ_PSrPxhS35F"
-                                onChange={onCaptchaChange}
-                            />
-                        </div> */}
+                <Button
+                  type="submit"
+                  variant="contained"
+                  size="large"
+                  className='bg-blue'
+                >
+                  Submit
+                </Button>
+              </span>
             </div>
           </Box>
         </div>

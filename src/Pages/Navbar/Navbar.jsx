@@ -5,6 +5,7 @@ import './navbar.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../../store/main';
 import { initProfile } from '../../store/userProfile';
+import { Badge } from '@mui/material';
 // import userAvatar from '../../assets/User-avatar.svg.png'
 
 const Navbar = () => {
@@ -90,6 +91,9 @@ const Navbar = () => {
                 <li><Link to="/dashboard">{fullName}</Link></li>
                 <hr />
                 <li><Link to='/dashboard'>Dashboard</Link></li>
+                <li><Link to='/messages'>
+                  <Badge badgeContent={3} color='error'>Messages</Badge>
+                </Link></li>
                 <li><Link to='/' onClick={() => {
                   logoutHandle()
                 }}>Logout</Link></li>
@@ -111,8 +115,8 @@ const Navbar = () => {
       <div className={'menu ' + (menuOpen && 'active')}>
         <ul>
           {isAuth && <li className='full-name'>
-            <Link className="nav-item" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)} style={{display:'flex', alignItems:'center', gap:'1rem'}}>
-              <div className='avatar' style={{ backgroundImage: `url(${avatar ?? defaultAvatar})`, display:'inline-block', justifyContent:'flex-start' }}></div> {fullName}
+            <Link className="nav-item" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <div className='avatar' style={{ backgroundImage: `url(${avatar ?? defaultAvatar})`, display: 'inline-block', justifyContent: 'flex-start' }}></div> {fullName}
             </Link>
           </li>}
           <li>
@@ -120,11 +124,17 @@ const Navbar = () => {
               Home
             </Link>
           </li>
-          {isAuth && <li>
-            <Link className="nav-item" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)}>
-              Dashboard
-            </Link>
-          </li>}
+          {isAuth && <>
+            <li>
+              <Link className="nav-item" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)}>
+                Dashboard
+              </Link>
+            </li><li>
+              <Link className="nav-item" to="/messages" onClick={() => setMenuOpen(!menuOpen)}>
+                <span><Badge badgeContent={4} color='error'>Messages</Badge></span>
+              </Link>
+            </li>
+          </>}
           <li>
             <Link className="nav-item" to="/search" onClick={() => setMenuOpen(!menuOpen)}>
               Find math tutor

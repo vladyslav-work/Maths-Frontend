@@ -1,20 +1,19 @@
-import React from "react";
 import { styled } from '@mui/material/styles';
 import TextField from '@mui/material/TextField';
 
-const CssTextField = styled(TextField)(({ theme }) => ({
+const CssTextField = styled(TextField)(() => ({
     '& label.Mui-focused': {
-        color: '#0099FF',
+        color: '#0262C2',
     },
     '& .MuiInput-underline:after': {
-        borderBottomColor: '#0099FF',
+        borderBottomColor: '#0262C2',
     },
     '& .MuiOutlinedInput-root': {
         '& fieldset': {
-            borderColor: '#0099FF',
+            borderColor: '#0262C2',
         },
         '&.Mui-focused fieldset': {
-            borderColor: '#0099FF',
+            borderColor: '#0262C2',
         },
     },
     '& .MuiOutlinedInput-root:hover': {

@@ -101,7 +101,6 @@ const SignIn = () => {
             sx={{
               '& .MuiTextField-root': { m: 1, maxWidth: '100%' },
               '& .captcha': { m: 1, mt: 2 },
-              // '& .submitbtn': { m: 1 },
               '& .heading': { m: 1, textAlign: 'center' },
             }}
             noValidate
@@ -113,8 +112,8 @@ const SignIn = () => {
                 <CssTextField
                   required
                   id="custom-css-outlined-input"
-                  label="email"
-                  type="text"
+                  label="Email"
+                  type="email"
                   style={{ flex: 1 }}
                   value={user?.email}
                   onChange={(e) => setUser({ ...user, email: e.target.value })}
@@ -123,7 +122,7 @@ const SignIn = () => {
               <div style={{ width: '100%' }} className='name-box'>
                 <CssTextField
                   id="custom-css-outlined-input"
-                  label="password"
+                  label="Password"
                   type='password'
                   style={{ flex: 1 }}
                   className="text-field"
@@ -137,13 +136,13 @@ const SignIn = () => {
                   variant="contained"
                   size="large"
                   style={{ flex: 1 }}
-                  sx={{ backgroundColor: '#0099FF', ':hover': { bgcolor: '#0099FFD4' } }}
+                  className='bg-blue'
                 >
                   Submit
                 </Button>
               </span>
               <p style={{ width: '100%', padding: '0.5rem', textAlign: 'center', margin: '0' }}>
-                New user?  <Link to='/signup'> Create an account </Link>
+                New user?  <Link to='/signup' className='blue'> Create an account </Link>
               </p>
             </div>
           </Box>
