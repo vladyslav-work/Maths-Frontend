@@ -52,9 +52,9 @@ const SuccessPage = () => {
 
     <>
       <div className='thanks-message-wrapper'>
-        <div class="card">
+        <div className="card">
           <div className='div_class'>
-            <i class="checkmark">✓</i>
+            <i className="checkmark">✓</i>
           </div>
           <h1>Thank you for your payment to <a href='https://mathteacher.co.uk'>mathteacher.co.uk.</a> </h1>
           <p>You will also receive an email with regards to the course details.</p>

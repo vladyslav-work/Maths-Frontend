@@ -5,8 +5,8 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
 import { backStep, nextStep, setExam } from '../../../store/setProfile'
-import Radio from '@mui/material/Radio';
-import RadioGroup from '@mui/material/RadioGroup';
+import Checkbox from '@mui/material/Checkbox';
+import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
 
@@ -32,11 +32,6 @@ const Step1 = () => {
     dispatch(backStep())
   }
 
-  const setNewExam = (newExam) => {
-    if (exam === parseInt(newExam)) return;
-    dispatch(setExam(parseInt(newExam)))
-  }
-
   return (
     <Box
       component="form"
@@ -51,29 +46,27 @@ const Step1 = () => {
       autoComplete="off"
     >
       <div className="form">
-        <p className='step-title'>What exam board can you teach?</p>
+        <p className='step-title blue'>What exam board can you teach?</p>
         <hr style={{marginBottom:'2rem'}}/>
         <div style={{display:'flex', justifyContent:'center'}}>
           <FormControl style={{ maxWidth: '400px', width:'100%' }}>
-            <RadioGroup
+            <FormGroup
               aria-labelledby="demo-radio-buttons-group-label"
-              defaultValue="-1"
               name="radio-buttons-group"
-              value={exam}
-              onChange={(e) => setNewExam(e.target.value)}
             >
-              <FormControlLabel value="0" control={<Radio />} label="AQA" />
-              <FormControlLabel value="1" control={<Radio />} label="OCR" />
-              <FormControlLabel value="2" control={<Radio />} label="Edexcel" />
-              <FormControlLabel value="3" control={<Radio />} label="WJEC" />
-              <FormControlLabel value="4" control={<Radio />} label="CCEA)" />
-              <FormControlLabel value="5" control={<Radio />} label="Other" />
-            </RadioGroup>
+              <FormControlLabel value="0" control={<Checkbox checked={exam['AQA']} onChange={e => dispatch(setExam({'AQA' : e.target.checked}))}/>} label="AQA" />
+              <FormControlLabel value="1" control={<Checkbox checked={exam['OCR']} onChange={e => dispatch(setExam({'OCR' : e.target.checked}))}/>} label="OCR" />
+              <FormControlLabel value="2" control={<Checkbox checked={exam['Edexcel']} onChange={e => dispatch(setExam({'Edexcel' : e.target.checked}))}/>} label="Edexcel" />
+              <FormControlLabel value="3" control={<Checkbox checked={exam['WJEC']} onChange={e => dispatch(setExam({'WJEC' : e.target.checked}))}/>} label="WJEC" />
+              <FormControlLabel value="4" control={<Checkbox checked={exam['CCEA']} onChange={e => dispatch(setExam({'CCEA' : e.target.checked}))}/>} label="CCEA" />
+              <FormControlLabel value="5" control={<Checkbox checked={exam['Other']} onChange={e => dispatch(setExam({'Other' : e.target.checked}))}/>} label="Other" />
+            </FormGroup>
             <span className='button-box'>
               <Button
                 type="button"
                 variant="outlined"
                 size="large"
+                className='blue bd-blue'
               >
                 Draft
               </Button>
@@ -83,6 +76,7 @@ const Step1 = () => {
                   variant="contained"
                   size="large"
                   onClick={back}
+                  className='bg-blue'
                 >
                   Back
                 </Button>
@@ -91,6 +85,7 @@ const Step1 = () => {
                   variant="contained"
                   size="large"
                   onClick={next}
+                  className='bg-blue'
                 >
                   Next
                 </Button></div>

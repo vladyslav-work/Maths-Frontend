@@ -20,16 +20,17 @@ const ResultBox = () => {
         <div className='search-box'>
           {results.map((tutor, index) => (<TutorBox key={index} tutor={tutor} />))}
         </div>
-        {loadedAll || <div className='pagination-box'>
-          {loading ? <CircularProgress /> : <Button
+        {loadedAll && <div className='pagination-box'>
+           <Button
                 type="button"
                 variant="contained"
-                style={{ borderRadius: '50px', fontSize:'14pt' }}
+                size='small'
+                style={{ borderRadius: '50px', fontSize:'14pt', padding:'0.5rem 2rem' }}
                 onClick={() => dispatch(loadMore())}
                 className='clear'
               >
-                Load more
-              </Button>}
+                {loading ? <CircularProgress style={{color:'white'}} size="2rem"/> : 'Load more'}
+              </Button>
         </div>}
       </div>
   );

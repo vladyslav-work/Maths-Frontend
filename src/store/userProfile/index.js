@@ -3,39 +3,43 @@ import profileAPI from './profileAPI'
 import SweetAlert from 'sweetalert2';
 
 // const initialState = {
-//   firstName:'',
-//   lastName:'',
-//   level: -1, // -1 ~ 7
-//   exam: -1, // AGA, OCR, Edcxcel, WJEC, CCEA, OTHER
+//   firstName: '',
+//   lastName: '',
+//   level: { '7+/11+': false, 'Primary': false, "Secondary": false, "GCSE": false, "A-level": false, 'Degree/Adult': false }, // -1 ~ 7
+//   exam: { 'AQA': false, 'OCR': false, 'Edexcel': false, 'WJEC': false, 'CCEA': false, 'Other': false },
 //   range: [0, 100],
-//   online: -1, // 'Face to face' = 0, 'online' = 1,
-//   faceToFace: -1,
-//   distance:30,
-//   title: '',
+//   online: false, // 'Face to face' = 0, 'online' = 1,
+//   faceToFace: false,
+//   distance: 30,
 //   avatar: null,
 //   about: '',
-//   gender: null, // male, female, other = 0, 1, 2
-//   socialLinks: {},
-//   qualifications: [],
+//   gender: -1, // male, female, other = 0, 1, 2
+//   socialLinks: {
+//     facebook: null,
+//     website: null,
+//     whatsapp: null,
+//     instagram: null,
+//     linkedin: null,
+//   },
+//   qualifications: { 'Degree': false, 'QualifiedTeacher': false, 'Enhanced Teacher': false, 'Examiner': false, 'A-level Student': false },
 //   phone: '',
 //   email: '',
-//   location:''
+//   location: '',
+//   title: ''
 // }
 
 const initialState = {
-  firstName:'Ali',
-  lastName:'Lima',
-  step: 0,
-  level: -1, // -1 ~ 7
-  exam: -1, // AGA, OCR, Edcxcel, WJEC, CCEA, OTHER
+  firstName: 'Ali',
+  lastName: 'Lima',
+  level: { '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true }, // -1 ~ 7
+  exam: { 'AQA': true, 'OCR': true, 'Edexcel': true, 'WJEC': true, 'CCEA': true, 'Other': true },
   range: [0, 100],
   online: 1, // 'Face to face' = 0, 'online' = 1,
   faceToFace: 1,
-  distance:20,
-  title: '',
+  distance: 20,
   avatar: null,
   about: 'This is about user',
-  gender: 'female', // male, female, other = 0, 1, 2
+  gender: 1, // male, female, other = 0, 1, 2
   socialLinks: {
     facebook: 'facebook.com',
     website: 'website.com',
@@ -43,10 +47,11 @@ const initialState = {
     instagram: 'instagram.com',
     linkedin: 'linkedin.com',
   },
-  qualifications: ['Degree', 'QualifiedTeacher', 'Enhanced Teacher', 'Examiner', 'A-level Student'],
+  qualifications: { 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
   phone: '1361236126',
   email: 'user@gmail.com',
-  location:'London, UK'
+  location: 'London, UK',
+  title: 'Experienced Maths Tutor'
 }
 
 export const uploadAvatar = createAsyncThunk('profile/uploadAvatar', async (avatarFile) => {
@@ -80,9 +85,9 @@ const userProfileReducer = createSlice({
     setTutorWay: (state, action) => ({ ...state, tutorWay: action.payload }),
     setTitle: (state, action) => ({ ...state, title: action.payload }),
     setAbout: (state, action) => ({ ...state, about: action.payload }),
-    setLinks: (state, action) => ({ ...state, socialLinks: {...state.socialLinks, ...action.payload} }),
+    setLinks: (state, action) => ({ ...state, socialLinks: { ...state.socialLinks, ...action.payload } }),
     setGender: (state, action) => ({ ...state, gender: action.payload }),
-    setQualifications: (state, action) => ({ ...state, qualifications: {...state.qualifications, ...action.payload} }),
+    setQualifications: (state, action) => ({ ...state, qualifications: { ...state.qualifications, ...action.payload } }),
     setEmail: (state, action) => ({ ...state, email: action.payload }),
     setPhone: (state, action) => ({ ...state, phone: action.payload }),
     initProfile: (state) => initialState
@@ -96,7 +101,7 @@ const userProfileReducer = createSlice({
           imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
           imageHeight: '100px',
           title: 'Oops...',
-          text:action.message ?? 'Failed uploading Avatar.',
+          text: action.message ?? 'Failed uploading Avatar.',
           confirmButtonColor: '#0099FF'
         }
       )

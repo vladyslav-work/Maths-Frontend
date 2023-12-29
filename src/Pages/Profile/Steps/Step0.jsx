@@ -4,23 +4,25 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { nextStep, setLevel } from '../../../store/setProfile'
-import Radio from '@mui/material/Radio';
-import RadioGroup from '@mui/material/RadioGroup';
+import { nextStep, setLevels } from '../../../store/setProfile'
+import Checkbox from '@mui/material/Checkbox';
+import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
 
 const Step0 = () => {
   // const navigate = useNavigate();
-  const level = useSelector(state => state.profile.level)
+  const levels = useSelector(state => state.profile.levels)
+  const countLevels = Object.keys(levels).filter(level => levels[level]).length
+  const isAll = Object.keys(levels).filter(level => !levels[level]).length === 0
   const dispatch = useDispatch()
   const next = () => {
-    if (level < 0) {
+    if (countLevels === 0) {
       SweetAlert.fire({
         imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
         imageHeight: '100px',
         title: 'Oops...',
-        text: 'Please select your level of maths you can teach.',
+        text: 'You should select at least one level of math that you can teach.',
         confirmButtonColor: '#0099FF',
       });
       return;
@@ -28,9 +30,16 @@ const Step0 = () => {
     dispatch(nextStep())
   }
 
-  const setNewLevel = (newLevel) => {
-    if (level === parseInt(newLevel)) return;
-    dispatch(setLevel(parseInt(newLevel)))
+  const setNewLevels = (newLevels) => {
+    dispatch(setLevels(newLevels))
+  }
+
+  const checkAll = () => {
+    if (isAll) {
+      setNewLevels({ '7+/11+': false, 'Primary': false, "Secondary": false, "GCSE": false, "A-level": false, 'Degree/Adult': false })
+    } else {
+      setNewLevels({ '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true })
+    }
   }
 
   return (
@@ -47,30 +56,29 @@ const Step0 = () => {
       autoComplete="off"
     >
       <div className="form">
-        <p className='step-title'>What level of maths can you teach?</p>
+        <p className='step-title blue'>What level of maths can you teach?</p>
         <hr style={{ marginBottom: '2rem' }} />
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <FormControl style={{ maxWidth: '400px', width: '100%' }}>
-            <RadioGroup
+            <FormGroup
               aria-labelledby="demo-radio-buttons-group-label"
               defaultValue="-1"
               name="radio-buttons-group"
-              value={level}
-              onChange={(e) => setNewLevel(e.target.value)}
             >
-              <FormControlLabel value="0" control={<Radio />} label="Maths (All)" />
-              <FormControlLabel value="1" control={<Radio />} label="Maths (7+ / 11+)" />
-              <FormControlLabel value="2" control={<Radio />} label="Maths (Primary)" />
-              <FormControlLabel value="3" control={<Radio />} label="Maths (Secondary)" />
-              <FormControlLabel value="4" control={<Radio />} label="Maths (GCSE)" />
-              <FormControlLabel value="5" control={<Radio />} label="Maths (A-level)" />
-              <FormControlLabel value="6" control={<Radio />} label="Maths (Degree / Adult)" />
-            </RadioGroup>
+              <FormControlLabel control={<Checkbox checked={isAll} onChange={checkAll}/>} label="Maths (All)" />
+              <FormControlLabel control={<Checkbox checked={levels['7+/11+']} onChange={(e) => setNewLevels({'7+/11+':e.target.checked})}/>} label="Maths (7+ / 11+)" />
+              <FormControlLabel control={<Checkbox checked={levels['Primary']} onChange={(e) => setNewLevels({'Primary':e.target.checked})}/>} label="Maths (Primary)" />
+              <FormControlLabel control={<Checkbox checked={levels['Secondary']} onChange={(e) => setNewLevels({'Secondary':e.target.checked})}/>} label="Maths (Secondary)" />
+              <FormControlLabel control={<Checkbox checked={levels['GCSE']} onChange={(e) => setNewLevels({'GCSE':e.target.checked})}/>} label="Maths (GCSE)" />
+              <FormControlLabel control={<Checkbox checked={levels['A-level']} onChange={(e) => setNewLevels({'A-level':e.target.checked})}/>} label="Maths (A-level)" />
+              <FormControlLabel control={<Checkbox checked={levels['Degree/Adult']} onChange={(e) => setNewLevels({'Degree/Adult':e.target.checked})}/>} label="Maths (Degree / Adult)" />
+            </FormGroup>
             <span className='button-box'>
               <Button
                 type="button"
                 variant="outlined"
                 size="large"
+                className='blue bd-blue'
               >
                 Draft
               </Button>
@@ -80,6 +88,7 @@ const Step0 = () => {
                   variant="contained"
                   size="large"
                   onClick={next}
+                  className='bg-blue'
                 >
                   Next
                 </Button></div>

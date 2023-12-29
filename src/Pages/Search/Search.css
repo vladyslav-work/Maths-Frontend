@@ -31,7 +31,7 @@
 .filter-box {
     width: 20%;
     min-width: 300px;
-    margin-top: 3.5rem;
+    margin-top: 3rem;
 }
 
 .result-box {
@@ -134,11 +134,11 @@ input {
         gap: 0;
     }
 
-    .sub-search-box{
+    /* .sub-search-box{
         display: flex;
         gap: 2rem;
         align-items: self-start;
-    }
+    } */
 }
 
 @media screen and (max-width: 899px) {

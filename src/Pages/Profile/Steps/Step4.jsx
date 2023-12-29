@@ -1,18 +1,17 @@
 import React from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { backStep, nextStep, setTutorWay } from '../../../store/setProfile'
+import { backStep, nextStep } from '../../../store/setProfile'
 import { FormLabel,  FormControl, FormControlLabel, RadioGroup, Radio } from '@mui/material';
 
 const Step2 = () => {
-  const tutorWay = useSelector(state => state.profile.tutorWay)
   const studying = -1
   const dispatch = useDispatch()
 
   const next = () => {
-    if (tutorWay < 0) {
+    if (false) {
       SweetAlert.fire({
         imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
         imageHeight: '100px',
@@ -29,10 +28,6 @@ const Step2 = () => {
     dispatch(backStep())
   }
 
-  const setNewTutorWay = (newTutorWay) => {
-    if (tutorWay === parseInt(newTutorWay)) return;
-    dispatch(setTutorWay(parseInt(newTutorWay)))
-  }
 
 
   return (
@@ -49,7 +44,7 @@ const Step2 = () => {
       autoComplete="off"
     >
       <div className="form">
-        <p className='step-title'>Tell us about your qualifications</p>
+        <p className='step-title blue'>Tell us about your qualifications</p>
         <hr style={{ marginBottom: '2rem' }} />
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <div style={{ maxWidth: '800px', width: '100%' }}>
@@ -60,8 +55,8 @@ const Step2 = () => {
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
-                value={tutorWay}
-                onChange={(e) => setNewTutorWay(e.target.value)}
+                value={true}
+                onChange={(e) => console.log(e.target.value)}
                 className='answer-box'
               >
                 <FormControlLabel value="1" control={<Radio />} label="Yes" />
@@ -75,8 +70,8 @@ const Step2 = () => {
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
-                value={tutorWay}
-                onChange={(e) => setNewTutorWay(e.target.value)}
+                value={true}
+                onChange={(e) => console.log(e.target.value)}
                 className='answer-box'
               >
                 <FormControlLabel value="1" control={<Radio />} label="Yes" />
@@ -90,8 +85,8 @@ const Step2 = () => {
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
-                value={tutorWay}
-                onChange={(e) => setNewTutorWay(e.target.value)}
+                value={true}
+                onChange={(e) => console.log(e.target.value)}
                 className='answer-box'
               >
                 <FormControlLabel value="1" control={<Radio />} label="Yes" />
@@ -105,8 +100,8 @@ const Step2 = () => {
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
-                value={tutorWay}
-                onChange={(e) => setNewTutorWay(e.target.value)}
+                value={true}
+                onChange={(e) => console.log(e.target.value)}
                 className='answer-box'
               >
                 <FormControlLabel value="1" control={<Radio />} label="Yes" />
@@ -120,8 +115,8 @@ const Step2 = () => {
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
-                value={tutorWay}
-                onChange={(e) => setNewTutorWay(e.target.value)}
+                value={true}
+                onChange={(e) => console.log(e.target.value)}
                 className='answer-box'
               >
                 <FormControlLabel value="1" control={<Radio />} label="Yes" />
@@ -135,8 +130,8 @@ const Step2 = () => {
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
-                value={tutorWay}
-                onChange={(e) => setNewTutorWay(e.target.value)}
+                value={true}
+                onChange={(e) => console.log(e.target.value)}
                 className='study-answer-box'
               >
                 <FormControlLabel value="1" control={<Radio />} label="A-levels" />
@@ -148,6 +143,7 @@ const Step2 = () => {
                 type="button"
                 variant="outlined"
                 size="large"
+                className='blue bd-blue'
               >
                 Draft
               </Button>
@@ -157,6 +153,7 @@ const Step2 = () => {
                   variant="contained"
                   size="large"
                   onClick={back}
+                  className='bg-blue'
                 >
                   Back
                 </Button>
@@ -165,6 +162,7 @@ const Step2 = () => {
                   variant="contained"
                   size="large"
                   onClick={next}
+                  className='bg-blue'
                 >
                   Next
                 </Button></div>

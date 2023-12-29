@@ -8,7 +8,7 @@ const AboutBox = () => {
 
     <div className="box about">
       <h3>About the Tutor</h3>
-      <p dangerouslySetInnerHTML={{ __html: about.replace(/\n/g, '<br>') }} className='grey'/>
+      <pre className='grey'>{about}</pre>
     </div>
   );
 };

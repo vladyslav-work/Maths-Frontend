@@ -16,7 +16,7 @@ const Classes = ({ ClassesData }) => {
                 ) : (
                     ClassesData.map((c, key) => (
                         <Fragment key={key}>
-                            <CardClass class={c} />
+                            <CardClass className={c} />
                         </Fragment>
                     ))
                 )}

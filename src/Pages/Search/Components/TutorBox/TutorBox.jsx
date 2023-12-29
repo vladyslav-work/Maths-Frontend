@@ -5,8 +5,6 @@ import './TutorBox.css'
 import { useNavigate } from "react-router-dom";
 
 const TutorBox = (props) => {
-
-  const tutoring = ['7+/11+', 'Primary', 'Secondary', 'GCSE', 'A-level', 'Degree/Adult'] 
   const navigate = useNavigate()
   const { tutor } = props;
   const { firstName, lastName, avatar, location, about, range, qualifications, title, online, faceToFace, gender, level } = tutor
@@ -16,6 +14,7 @@ const TutorBox = (props) => {
   const userAvatar = gender === 1 ? femaleAvatar : maleAvatar
   const [readMoreAbout, setReadMoreAbout] = useState(false)
   const cutAbout = about.slice(0, 100)
+  const levels = Object.keys(level).filter(key => level[key])
   const handleReadMore = (e) => {
     e.stopPropagation()
     console.log('true');
@@ -54,10 +53,10 @@ const TutorBox = (props) => {
             </div>
           </div>
           <div className="main-side">
-            {readMoreAbout || about.length <= 100 ? <pre style={{ margin: 0, color: '#5A5A5A' }} >{about}</pre> : <pre style={{ margin: '0', color: '#5A5A5A' }}>{cutAbout}... <span className="read-more a blue" onClick={handleReadMore}>Read more</span></pre>}
-            <pre style={{margin: '0.5rem 0'}}>Tutoring : <strong>{tutoring[level]}</strong></pre>
+            {readMoreAbout || about.length <= 100 ? <pre style={{ margin: 0, color: '#5A5A5A' }} >{about}</pre> : <p style={{ margin: '0', color: '#5A5A5A' }}>{cutAbout}... <span className="read-more a blue" onClick={handleReadMore}>Read more</span></p>}
+            <pre style={{margin: '0.5rem 0'}}>Tutoring : <strong>{levels.map(v => `${v}, `)}</strong></pre>
             <div className="qualifications">
-              {Object.keys(qualifications).filter(qualification => qualifications[qualification]).map(qualification => (<span key={qualification} className="qualification blue bd-blue">{qualifications[qualification]}</span>))}
+              {Object.keys(qualifications).filter(qualification => qualifications[qualification]).map(qualification => (<span key={qualification} className="qualification blue bd-blue">{qualification}</span>))}
             </div>
           </div>
 

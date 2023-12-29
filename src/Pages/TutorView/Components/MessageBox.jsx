@@ -9,7 +9,7 @@ const MessageBox = () => {
   return (
     <div className="box message">
           <h3 style={{ margin: '0 0 0.5rem 0rem' }}>Message</h3>
-          <Textarea minRows={5} style={{ width: '100%' }} placeholder='your message...' onChange={(e) => setMessage(e.target.value)}>{message}</Textarea>
+          <Textarea minRows={5} style={{ width: '100%' }} placeholder='your message...' onChange={(e) => setMessage(e.target.value)} value={message} />
           <div className="message-button-box">
             <Button
               type="button"

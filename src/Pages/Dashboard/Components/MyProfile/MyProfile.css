@@ -30,10 +30,20 @@
   flex-wrap: wrap;
 }
 
-.my-profile .main-text {
+.my-profile .right-side {
+  width: 8.5rem;
+  float: right;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: end;
+}
+
+.my-profile .right-side .price {
+  font-size: 16pt;
+  font-weight: 600;
+}
+
+.my-profile .main-text {
   text-transform: capitalize;
 }
 

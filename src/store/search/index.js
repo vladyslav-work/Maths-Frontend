@@ -12,6 +12,7 @@ const initialState = {
     range: [0, 100],
     postcode: '',
     loadSize: 1,
+    exam: -1
   },
   loading: false,
   resultCount: 100,
@@ -20,81 +21,97 @@ const initialState = {
       firstName: 'Ali',
       lastName: 'Lei',
       title: 'Maths Teacher',
-      about: 'Experienced maths tutor dedicated to helping students excel in mathematics. Passionate about teaching and fostering a deep understanding of mathematical concepts. Patient, adaptable, and committed to student success.',
-      level: 1,
+      about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
       online: true,
       faceToFace: true,
       location: 'London, UK',
       range: [30, 50],
-      qualifications: {
-        degree: 'degree',
-        teaching: 'teaching',
-        enhanced: 'enhanced DBS',
-        examiner: 'examiner',
-        student: 'student',
-        studyingLevel: 'A-level'
+      qualifications:{ 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
+      avatar: null,
+      email: 'user@gmail.com',
+      phone: '12345678',
+      level: { '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true },
+      gender: 'male',
+      socialLinks: {
+        'facebook': '/',
+        'website': '/',
+        'linkedin': '/',
+        'instagram': '/',
+        'twitter': '/',
       },
-      avatar: null
+      exam:{ 'AQA': true, 'OCR': true, 'Edexcel': true, 'WJEC': true, 'CCEA': true, 'Other': true }
     },
     {
       firstName: 'Ali',
       lastName: 'Lei',
       title: 'Maths Teacher',
-      about: 'about soiehfwop wop jweioc jwoefhwpefweo',
+      about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
       online: true,
       faceToFace: true,
       location: 'London, UK',
-      level: 2,
       range: [30, 50],
-      qualifications: {
-        degree: 'degree',
-        teaching: 'teaching',
-        enhanced: 'enhanced DBS',
-        examiner: 'examiner',
-        student: 'student',
-        studyingLevel: 'A-level'
+      qualifications:{ 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
+      avatar: null,
+      email: 'user@gmail.com',
+      phone: '12345678',
+      level: { '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true },
+      gender: 'male',
+      socialLinks: {
+        'facebook': '/',
+        'website': '/',
+        'linkedin': '/',
+        'instagram': '/',
+        'twitter': '/',
       },
-      avatar: null
+      exam:{ 'AQA': true, 'OCR': true, 'Edexcel': true, 'WJEC': true, 'CCEA': true, 'Other': true }
     },
     {
       firstName: 'Ali',
       lastName: 'Lei',
       title: 'Maths Teacher',
-      about: 'about soiehfwop wop jweioc jwoefhwpefweo',
+      about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
       online: true,
       faceToFace: true,
       location: 'London, UK',
       range: [30, 50],
-      level: 3,
-      qualifications: {
-        degree: 'degree',
-        teaching: 'teaching',
-        enhanced: 'enhanced DBS',
-        examiner: 'examiner',
-        student: 'student',
-        studyingLevel: 'A-level'
+      qualifications:{ 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
+      avatar: null,
+      email: 'user@gmail.com',
+      phone: '12345678',
+      level: { '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true },
+      gender: 'male',
+      socialLinks: {
+        'facebook': '/',
+        'website': '/',
+        'linkedin': '/',
+        'instagram': '/',
+        'twitter': '/',
       },
-      avatar: null
+      exam:{ 'AQA': true, 'OCR': true, 'Edexcel': true, 'WJEC': true, 'CCEA': true, 'Other': true }
     },
     {
       firstName: 'Ali',
       lastName: 'Lei',
       title: 'Maths Teacher',
-      about: 'about soiehfwop wop jweioc jwoefhwpefweo',
+      about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
       online: true,
       faceToFace: true,
-      level: 4,
       location: 'London, UK',
       range: [30, 50],
-      qualifications: {
-        degree: 'degree',
-        teaching: 'teaching',
-        enhanced: 'enhanced DBS',
-        examiner: 'examiner',
-        student: 'student',
-        studyingLevel: 'A-level'
+      qualifications:{ 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
+      avatar: null,
+      email: 'user@gmail.com',
+      phone: '12345678',
+      level: { '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true },
+      gender: 'male',
+      socialLinks: {
+        'facebook': '/',
+        'website': '/',
+        'linkedin': '/',
+        'instagram': '/',
+        'twitter': '/',
       },
-      avatar: null
+      exam:{ 'AQA': true, 'OCR': true, 'Edexcel': true, 'WJEC': true, 'CCEA': true, 'Other': true }
     }
   ],
 }
@@ -119,6 +136,7 @@ const searchSlice = createSlice({
       return { ...state, filters: newFilters };
     },
     setLevel: (state, action) => ({ ...state, filters: { ...state.filters, level: action.payload } }),
+    setExam: (state, action) => ({ ...state, filters: { ...state.filters, exam: action.payload } }),
     setLocation: (state, action) => ({ ...state, filters: { ...state.filters, location: action.payload } }),
     setRange: (state, action) => ({ ...state, filters: { ...state.filters, range: action.payload } }),
     setOnline: (state, action) => ({ ...state, filters: { ...state.filters, online: action.payload } }),
@@ -164,6 +182,6 @@ const searchSlice = createSlice({
   }
 });
 
-export const { setLevel, setLocation, setRange, setFaceToFace, setOnline, setGender, setPage, setFilters, setDistance, setPostcode, loadMore } = searchSlice.actions;
+export const { setLevel, setLocation, setRange, setFaceToFace, setOnline, setGender, setPage, setFilters, setDistance, setPostcode, loadMore, setExam } = searchSlice.actions;
 
 export default searchSlice.reducer;

@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { backStep, nextStep, setTitle, uploadAvatar, setLinks, setAbout, setGender } from '../../../store/setProfile'
+import { backStep, nextStep, setTitle, uploadAvatar, setLinks, setAbout, setGender, setPublish } from '../../../store/setProfile'
 import { FormLabel, FormControl, FormControlLabel, RadioGroup, Radio, TextField, Select, MenuItem, IconButton } from '@mui/material';
 import SocialLinkInput from '../../../Components/SocialLinkInput';
 import { Check, Delete } from "@mui/icons-material"
@@ -13,24 +13,30 @@ const Step3 = () => {
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
 
-  const SOCIAL_LINKS = ['facebook', 'website', 'whatsapp', 'Instagram', 'Linkedin']
-
-  const title = useSelector(state => state.profile.title)
-  const about = useSelector(state => state.profile.about)
-  const avatar = useSelector(state => state.profile.avatar)
-  const gender = useSelector(state => state.profile.gerder)
-  const links = useSelector(state => state.profile.socialLinks)
-  const [newLink, setNewLink] = useState(false)
+  const {title, about, avatar, gender, links, publish} = useSelector(state => state.profile)
+  const [newLink, setNewLink] = useState(null)
+  const [error, setError] = useState({})
+  const [linkError, setLinkError] = useState({})
 
   const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
   const dispatch = useDispatch()
   const next = () => {
-    if (title.trim().length < 0) {
+    let newError = {}
+    if (title.trim().length === 0) {
+      newError['title'] = true
+    }
+    if (about.trim().length === 0) {
+      newError['about'] = true;
+    }
+    if (gender < 0) newError['gender'] = true
+    if (publish < 0) newError['publish'] = true
+    setError(newError)
+    if (Object.keys(newError).length > 0) {
       SweetAlert.fire({
         imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
         imageHeight: '100px',
         title: 'Oops...',
-        text: 'Please write your title.',
+        text: 'Please fill required fields.',
         confirmButtonColor: '#0099FF',
       });
       return;
@@ -58,16 +64,22 @@ const Step3 = () => {
     dispatch(setGender(newGender))
   }
 
-  const setLink = (newLink) => {
-    if (newLink.linkName < 0) return;
+  const setLink = () => {
+    let newLinkError = {};
+    if (newLink.linkName === '') newLinkError['name'] = true
+    if (newLink.linkValue.trim().length === 0) newLinkError['value'] = true
+    setLinkError(newLinkError)
+    console.log(newLinkError);
+    if (Object.keys(newLinkError).length > 0) return;
     dispatch(setLinks({ [newLink.linkName]: newLink.linkValue }))
     setNewLink(null)
   }
 
   const addNewLink = () => {
     if (newLink) return;
+    setLinkError({})
     setNewLink({
-      linkName: -1,
+      linkName: '',
       linkValue: ''
     })
   }
@@ -123,14 +135,14 @@ const Step3 = () => {
       autoComplete="off"
     >
       <div className="form">
-        <p className='step-title'>Create your tutor profile</p>
+        <p className='step-title blue'>Create your tutor profile</p>
         <hr style={{ marginBottom: '2rem' }} />
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <div style={{ maxWidth: '800px', width: '100%' }} className='name-box'>
 
             <FormControl className='name-box'>
               <FormLabel id="price-range" className='mb-1'>Write a title of your profile</FormLabel>
-              <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ margin: '0' }} onChange={(e) => setNewTitle(e.target.value)} placeholder='E.g. Experienced and committed maths tutor' />
+              <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ margin: '0' }} onChange={(e) => setNewTitle(e.target.value)} placeholder='E.g. Experienced and committed maths tutor' error={error['title']}/>
             </FormControl>
             <FormControl style={{ marginTop: '1rem' }} className='name-box'>
               <FormLabel id="demo-row-radio-buttons-group-label" className='mb-1'>Upload a professional profile of yourself</FormLabel>
@@ -152,7 +164,7 @@ const Step3 = () => {
             </FormControl>
             <FormControl className='name-box' style={{ marginTop: '1rem' }}>
               <FormLabel id="price-range" className='mb-1'>About you</FormLabel>
-              <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ margin: '0' }} multiline rows={5} value={about} onChange={e => setNewAbout(e.target.value)} placeholder='Tell us about yourself e.g. experience as a maths tutor, teaching style or approach. Limit: 1000 characters.' />
+              <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ margin: '0' }} multiline rows={5} value={about} onChange={e => setNewAbout(e.target.value)} placeholder='Tell us about yourself e.g. experience as a maths tutor, teaching style or approach. Limit: 1000 characters.' error={error['about']}/>
             </FormControl>
             <FormControl className='name-box' style={{ marginTop: '1rem' }}>
               <FormLabel id="demo-row-radio-buttons-group-label" className='mb-1'>Gender</FormLabel>
@@ -163,10 +175,25 @@ const Step3 = () => {
                 defaultValue={-1}
                 value={gender}
                 onChange={(e) => setNewGender(e.target.value)} className='gender-select'
+                style={{border:error['gender']?'solid red 1px':0, borderRadius:'5px'}}
               >
-                <FormControlLabel value="0" control={<Radio />} label="Female" />
-                <FormControlLabel value="1" control={<Radio />} label="Male" />
-                <FormControlLabel value="2" control={<Radio />} label="Other" />
+                <FormControlLabel value="0" control={<Radio />} label="Female" className='grey'/>
+                <FormControlLabel value="1" control={<Radio />} label="Male"  className='grey'/>
+                <FormControlLabel value="2" control={<Radio />} label="Other"  className='grey'/>
+              </RadioGroup>
+            </FormControl>
+            <FormControl className='name-box' style={{ marginTop: '1rem' }}>
+              <FormLabel id="demo-row-radio-buttons-group-label" className='mb-1'>Allow my profile to be published on search engines (e.g. google, safari)</FormLabel>
+              <RadioGroup
+                row
+                aria-labelledby="demo-row-radio-buttons-group-label"
+                name="row-radio-buttons-group"
+                value={publish}
+                onChange={(e) => dispatch(setPublish(parseInt(e.target.value)))} className='gender-select'
+                style={{border:error['publish']?'solid red 1px':0, borderRadius:'5px'}}
+              >
+                <FormControlLabel value="0" control={<Radio />} label="Yes" className='grey'/>
+                <FormControlLabel value="1" control={<Radio />} label="No"  className='grey'/>
               </RadioGroup>
             </FormControl>
             <FormControl className='name-box' style={{ marginTop: '1rem' }}>
@@ -188,16 +215,17 @@ const Step3 = () => {
                         }}
                         displayEmpty
                         inputProps={{ 'aria-label': 'Without label' }}
+                        error={linkError['name']}
                       >
-                        <MenuItem value="-1">
+                        <MenuItem value="">
                           <em>None</em>
                         </MenuItem>
                         {
-                          SOCIAL_LINKS.map((linkName, index) => <MenuItem key={index} value={index}>{linkName}</MenuItem>)
+                          Object.keys(links).filter(key => !links[key]).map((linkName, index) => <MenuItem key={index} value={linkName}>{linkName}</MenuItem>)
                         }
                       </Select>
                     </FormControl>
-                    <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ flex: '7', margin: '0' }} value={newLink?.linkValue} onChange={e => setNewLink({ ...newLink, linkValue: e.target.value })} />
+                    <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ flex: '7', margin: '0' }} value={newLink?.linkValue} onChange={e => setNewLink({ ...newLink, linkValue: e.target.value })} error={linkError['value']}/>
                     <IconButton aria-label="delete" style={{ flex: '0' }} onClick={setLink}>
                       <Check />
                     </IconButton>
@@ -205,7 +233,7 @@ const Step3 = () => {
                       <Delete />
                     </IconButton>
                   </div>
-                  <div class='second-control'>
+                  <div className='second-control'>
                     <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                       <FormControl style={{ flex: 3 }}>
                         <Select
@@ -218,12 +246,13 @@ const Step3 = () => {
                           }}
                           displayEmpty
                           inputProps={{ 'aria-label': 'Without label' }}
+                          error={linkError['name']}
                         >
-                          <MenuItem value="-1">
+                          <MenuItem value="">
                             <em>None</em>
                           </MenuItem>
                           {
-                            Object.keys(links).filter(key => !links[key]).map((linkName, index) => <MenuItem key={index} value={index}>{linkName}</MenuItem>)
+                            Object.keys(links).filter(key => !links[key]).map((linkName, index) => <MenuItem key={index} value={linkName}>{linkName}</MenuItem>)
                           }
                         </Select>
                       </FormControl>
@@ -234,7 +263,7 @@ const Step3 = () => {
                         <Delete />
                       </IconButton>
                     </div>
-                    <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ flex: '7', margin: '0' }} value={newLink?.value} onChange={e => setNewLink({ ...newLink, linkValue: e.targe.value })} />
+                    <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ flex: '7', margin: '0' }} value={newLink?.value} onChange={e => setNewLink({ ...newLink, linkValue: e.target.value })} error={linkError['value']}/>
                   </div>
                 </>)}
               <div className='name-box' style={{ display: 'flex', justifyContent: 'flex-start', marginTop: '0.5rem' }}>
@@ -242,7 +271,8 @@ const Step3 = () => {
                   type="button"
                   variant="contained"
                   onClick={addNewLink}
-                  disabled={Object.keys(links).filter(key => !links[key]).length === 0 || newLink}
+                  disabled={Object.keys(links).filter(key => !links[key]).length === 0 || !!newLink}
+                  className={Object.keys(links).filter(key => !links[key]).length === 0 || newLink ? '' : 'bg-blue'}
                 >
                   Add Link
                 </Button>
@@ -253,6 +283,7 @@ const Step3 = () => {
                 type="button"
                 variant="outlined"
                 size="large"
+                className='blue bd-blue'
               >
                 Draft
               </Button>
@@ -262,6 +293,7 @@ const Step3 = () => {
                   variant="contained"
                   size="large"
                   onClick={back}
+                  className='bg-blue'
                 >
                   Back
                 </Button>
@@ -270,6 +302,7 @@ const Step3 = () => {
                   variant="contained"
                   size="large"
                   onClick={next}
+                  className='bg-blue'
                 >
                   Next
                 </Button></div>

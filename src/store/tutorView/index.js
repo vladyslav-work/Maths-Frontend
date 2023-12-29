@@ -12,11 +12,11 @@ const initialState = {
   faceToFace: true,
   location: 'London, UK',
   range: [30, 50],
-  qualifications: ['Degree', 'QualifiedTeacher', 'Enhanced Teacher', 'Examiner', 'A-level Student'],
+  qualifications:{ 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
   avatar: null,
   email: 'user@gmail.com',
   phone: '12345678',
-  level: 'A-level',
+  level: { '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true },
   gender: 'male',
   socialLinks: {
     'facebook': '/',
@@ -24,7 +24,8 @@ const initialState = {
     'linkedin': '/',
     'instagram': '/',
     'twitter': '/',
-  }
+  },
+  exam:{ 'AQA': true, 'OCR': true, 'Edexcel': true, 'WJEC': true, 'CCEA': true, 'Other': true }
 }
 
 export const uploadAvatar = createAsyncThunk('search/uploadAvatar', async (avatarFile) => {

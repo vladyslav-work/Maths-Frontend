@@ -3,14 +3,14 @@ import { FormControl, InputLabel, Select, MenuItem, Box, FormGroup, FormControlL
 import Button from '@mui/material/Button';
 
 import { useDispatch, useSelector } from 'react-redux';
-import { setGender, setFaceToFace, setLevel, setPostcode, setDistance, setOnline, setRange, setFilters } from '../../../store/search';
+import { setGender, setFaceToFace, setLevel, setPostcode, setDistance, setOnline, setRange, setFilters, setExam } from '../../../store/search';
 import { useLocation } from 'react-router-dom';
 
 const FilterBox = () => {
   const dispatch = useDispatch();
   const location = useLocation();
   const {filters} = useSelector(state => state.search)
-  const { level, gender, online, faceToFace, range, distance, postcode } = filters
+  const { level, gender, online, faceToFace, range, distance, postcode, exam } = filters
 
   const defaultFilters = useMemo(() => ({
     level: -1,
@@ -73,7 +73,6 @@ const FilterBox = () => {
     }
   }
   const setNewDistance = (_, value) => {
-    console.log(value);
     dispatch(setDistance(value))
   }
 
@@ -113,14 +112,33 @@ const FilterBox = () => {
                     label="Math Level"
                     onChange={(e) => dispatch(setLevel(parseInt(e.target.value)))}
                   >
-                    <MenuItem value={-1}>All Levels</MenuItem>
-                    <MenuItem value={0}>Maths(All)</MenuItem>
-                    <MenuItem value={1}>Maths(7+/11+)</MenuItem>
-                    <MenuItem value={2}>Maths(Primary)</MenuItem>
-                    <MenuItem value={3}>Maths(Secondary)</MenuItem>
-                    <MenuItem value={4}>Maths(GCSE)</MenuItem>
-                    <MenuItem value={5}>Maths(A-level)</MenuItem>
-                    <MenuItem value={6}>Maths(Degree/Adult)</MenuItem>
+                    <MenuItem value={-1}>Maths(All)</MenuItem>
+                    <MenuItem value={0}>Maths(7+/11+)</MenuItem>
+                    <MenuItem value={1}>Maths(Primary)</MenuItem>
+                    <MenuItem value={2}>Maths(Secondary)</MenuItem>
+                    <MenuItem value={3}>Maths(GCSE)</MenuItem>
+                    <MenuItem value={4}>Maths(A-level)</MenuItem>
+                    <MenuItem value={5}>Maths(Degree/Adult)</MenuItem>
+                  </Select>
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="demo-simple-select-label">Exam board</InputLabel>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    defaultValue={-1}
+                    value={exam}
+                    label="Math Level"
+                    onChange={(e) => dispatch(setExam(parseInt(e.target.value)))}
+                  >
+                    <MenuItem value={-1}>ALL Boards</MenuItem>
+                    <MenuItem value={0}>AQA</MenuItem>
+                    <MenuItem value={1}>OCR</MenuItem>
+                    <MenuItem value={2}>Edexcel</MenuItem>
+                    <MenuItem value={3}>WJEC</MenuItem>
+                    <MenuItem value={4}>CCEA</MenuItem>
+                    <MenuItem value={5}>Other</MenuItem>
+                    
                   </Select>
                 </FormControl>
                 <FormControl sx={{ m: 0, mt: 0 }} component="fieldset" variant="standard" style={{ width: '100%' }}>
@@ -208,7 +226,6 @@ const FilterBox = () => {
                 Clear
               </Button>
             </span>
-
           </Box>
         </div>
       </div>
