@@ -30,7 +30,7 @@ const initialState = {
       avatar: null,
       email: 'user@gmail.com',
       phone: '12345678',
-      level: { '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true },
+      level : 5,
       gender: 'male',
       socialLinks: {
         'facebook': '/',
@@ -54,7 +54,7 @@ const initialState = {
       avatar: null,
       email: 'user@gmail.com',
       phone: '12345678',
-      level: { '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true },
+      level : 2,
       gender: 'male',
       socialLinks: {
         'facebook': '/',
@@ -78,7 +78,7 @@ const initialState = {
       avatar: null,
       email: 'user@gmail.com',
       phone: '12345678',
-      level: { '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true },
+      level : 2,
       gender: 'male',
       socialLinks: {
         'facebook': '/',
@@ -102,7 +102,7 @@ const initialState = {
       avatar: null,
       email: 'user@gmail.com',
       phone: '12345678',
-      level: { '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true },
+      level: 3,
       gender: 'male',
       socialLinks: {
         'facebook': '/',

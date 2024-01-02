@@ -138,7 +138,6 @@ const FilterBox = () => {
                     <MenuItem value={3}>WJEC</MenuItem>
                     <MenuItem value={4}>CCEA</MenuItem>
                     <MenuItem value={5}>Other</MenuItem>
-                    
                   </Select>
                 </FormControl>
                 <FormControl sx={{ m: 0, mt: 0 }} component="fieldset" variant="standard" style={{ width: '100%' }}>

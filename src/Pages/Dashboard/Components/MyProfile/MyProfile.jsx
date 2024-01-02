@@ -5,6 +5,7 @@ import './MyProfile.css'
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
+
 const MyProfile = (props) => {
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
@@ -18,7 +19,7 @@ const MyProfile = (props) => {
   }
   const navigate = useNavigate()
   const { firstName, lastName, avatar, location, about, range, qualifications, title, online, faceToFace, gender, socialLinks, email, phone, level } = useSelector(state => state.userProfile)
-  const levels = Object.keys(level).filter(key => level[key])
+  const {levelNames} = useSelector(state => state.main)
   const qualificationArray = Object.keys(qualifications).filter(key => qualifications[key] > 0)
   const costText = value => `\u00A3${value}`;
   console.log(qualifications);
@@ -63,7 +64,7 @@ const MyProfile = (props) => {
           <div className="about">
             <pre style={{ marginTop: '0.5rem', color: 'darkgrey' }}>{about}</pre>
           </div>
-          <pre style={{margin: '0.5rem 0', textWrap: 'pretty'}}>Tutoring : <strong>{levels.map((v) => `${v}, `)}</strong></pre>
+          <pre style={{margin: '0.5rem 0', textWrap: 'pretty'}}>Tutoring : <strong>{levelNames[level]}</strong></pre>
           {qualificationArray.length > 0 && <h3 className="qualification-title"><strong>Qualifications</strong></h3>}
           <div className="qualifications">
             {qualificationArray.map((qualification, index) => (<span key={index} className="qualification blue bd-blue">{qualification}</span>))}

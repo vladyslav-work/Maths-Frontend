@@ -5,7 +5,7 @@ import SweetAlert from 'sweetalert2';
 
 const initialState = {
   step: 0,
-  levels: { '7+/11+': false, 'Primary': false, "Secondary": false, "GCSE": false, "A-level": false, 'Degree/Adult': false }, // -1 ~ 7
+  level: -1, // -1 ~ 7
   exam: { 'AQA': false, 'OCR': false, 'Edexcel': false, 'WJEC': false, 'CCEA': false, 'Other': false }, // AQA, OCR, Edcxcel, WJEC, CCEA, Other
   range: [0, 100],
   online: false, // 'Face to face' = 0, 'online' = 1,
@@ -47,7 +47,7 @@ const setProfileReducer = createSlice({
           step: state.step + 1
         }
       }
-      const needTest = state.levels['A-level'] || state.levels['GCSE'] || state.levels['Secondary']
+      const needTest = state.level === 4 || state.level === 3 || state.level === 2
       return {
         ...state,
         step: needTest ? 1 : 2
@@ -63,13 +63,13 @@ const setProfileReducer = createSlice({
           step: state.step - 1
         }
       }
-      const needTest = state.levels['A-level'] || state.levels['GCSE'] || state.levels['Secondary']
+      const needTest = state.level === 4 || state.level === 3 || state.level === 2
       return {
         ...state,
         step: needTest ? 1 : 0
       }
     },
-    setLevels: (state, action) => ({ ...state, levels: {...state.levels, ...action.payload} }),
+    setLevel: (state, action) => ({ ...state, level: action.payload }),
     setExam: (state, action) => ({ ...state, exam:{...state.exam, ...action.payload} }),
     setRange: (state, action) => ({ ...state, range: action.payload }),
     setOnline: (state, action) => ({ ...state, online: action.payload }),
@@ -102,6 +102,6 @@ const setProfileReducer = createSlice({
   }
 });
 
-export const { nextStep, backStep, setLevels, setExam, setRange, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setOnline, setDistance, setPostcode, setPublish } = setProfileReducer.actions;
+export const { nextStep, backStep, setLevel, setExam, setRange, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setOnline, setDistance, setPostcode, setPublish } = setProfileReducer.actions;
 
 export default setProfileReducer.reducer;

@@ -7,7 +7,8 @@ const initialState = {
   avatar: null,
   firstName: 'vladyslav',
   lastName: 'm',
-  gender: 1
+  gender: 1,
+  levelNames : ['7+/11+', 'Primary', 'Secondary', 'GCSE', 'A-level', 'Degree/Adult']
 }
 
 // const initialState = {

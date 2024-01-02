@@ -7,13 +7,13 @@ const MainBox = () => {
   const [showNumber, setShowNumber] = useState(false)
 
   const { firstName, lastName, avatar, location, range, title, email, phone, level, gender, qualifications, socialLinks } = useSelector(state => state.tutorView)
+  const {levelNames} = useSelector(state => state.main)
   const qualificationsArray = Object.keys(qualifications).filter(qualification => qualifications[qualification] > 0)
   const costText = value => `\u00A3${value}`;
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
   const userAvatar = gender === 1 ? femaleAvatar : maleAvatar
   const countLinks = socialLinks ? Object.keys(socialLinks).filter(key => socialLinks[key]).length : 0
-  const levels = Object.keys(level).filter(key => level[key])
   console.log('socialLinks', socialLinks, countLinks);
   return (
     <div className="box main">
@@ -39,7 +39,7 @@ const MainBox = () => {
             </div>
           </div>
           <div className="info">
-            <div className="info-item">Tutoring: <strong>{levels.map(v => `${v}, `)}</strong></div>
+            <div className="info-item">Tutoring: <strong>{levelNames[level]}</strong></div>
           </div>
           <div className="qualifications">
             {qualificationsArray.map((qualification, index) => (<span key={index} className="qualification blue bd-blue">{qualification}</span>))}

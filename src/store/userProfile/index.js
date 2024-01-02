@@ -31,7 +31,7 @@ import SweetAlert from 'sweetalert2';
 const initialState = {
   firstName: 'Ali',
   lastName: 'Lima',
-  level: { '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true }, // -1 ~ 7
+  level: 1, // -1 ~ 7
   exam: { 'AQA': true, 'OCR': true, 'Edexcel': true, 'WJEC': true, 'CCEA': true, 'Other': true },
   range: [0, 100],
   online: 1, // 'Face to face' = 0, 'online' = 1,
