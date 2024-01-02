@@ -18,7 +18,7 @@ const MyProfile = (props) => {
     'whatsapp': <WhatsApp />
   }
   const navigate = useNavigate()
-  const { firstName, lastName, avatar, location, about, range, qualifications, title, online, faceToFace, gender, socialLinks, email, phone, level } = useSelector(state => state.userProfile)
+  const { firstName, lastName, avatar, location, about, range, qualifications, title, isOnline, gender, socialLinks, email, phone, level } = useSelector(state => state.userProfile)
   const {levelNames} = useSelector(state => state.main)
   const qualificationArray = Object.keys(qualifications).filter(key => qualifications[key] > 0)
   const costText = value => `\u00A3${value}`;
@@ -57,8 +57,7 @@ const MyProfile = (props) => {
               <span className="blue">{costText(range[0])} ~ {range[1]}</span> hr
             </div>
             <div className="available">
-              {online && (<span className="info-item grey"><ComputerOutlined /> Online</span>)}
-              {faceToFace && (<span className="info-item grey"><PersonOutlined /> Face To Face</span>)}
+              {isOnline ? (<span className="info-item grey"><ComputerOutlined /> Online</span>) : (<span className="info-item grey"><PersonOutlined /> Face To Face</span>)}
             </div>
           </div>
           <div className="about">

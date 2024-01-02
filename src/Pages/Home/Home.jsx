@@ -26,8 +26,7 @@ const Home = () => {
       level: -1,
       distance: 30,
       gender: -1,
-      online: false,
-      faceToFace: false,
+      isOnline: true,
       range: [0, 100],
       postcode : '',
       loadSize : 1
@@ -35,9 +34,9 @@ const Home = () => {
     if (level !== '') defaultFilters['level'] = parseInt(level)
     if (location !== '') {
       if (location === 0) {
-        defaultFilters['online'] = true
+        defaultFilters['isOnline'] = true
       } else {
-        defaultFilters['faceToFace'] = true
+        defaultFilters['isOnline'] = false
         defaultFilters['distance'] = 10 * (location - 1)
         if (postcode.trim() === '') {
           setPostcodeError(true)

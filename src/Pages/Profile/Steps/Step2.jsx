@@ -2,12 +2,12 @@ import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import SweetAlert from 'sweetalert2';
-import { backStep, nextStep, setOnline, setFaceToFace, setRange, setDistance, setPostcode } from '../../../store/setProfile'
-import { FormLabel, Slider, FormControl, FormControlLabel, FormGroup, TextField, Checkbox, FormHelperText } from '@mui/material';
+// import SweetAlert from 'sweetalert2';
+import { backStep, nextStep, setIsOnline, setRange, setDistance, setPostcode } from '../../../store/setProfile'
+import { FormLabel, Slider, FormControl, FormControlLabel, TextField, FormHelperText, Radio, RadioGroup } from '@mui/material';
 
 const Step2 = () => {
-  const {range, online, faceToFace, distance, postcode} = useSelector(state => state.profile)
+  const {range, isOnline, distance, postcode} = useSelector(state => state.profile)
   const dispatch = useDispatch()
   //----------- price -------------
   const minDistance = 0;
@@ -37,16 +37,16 @@ const Step2 = () => {
   const valuetext = value => `\u00A3${value}`;
   // ----- control ---------
   const next = () => {
-    if (!online && !faceToFace) {
-      SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Please select your private tutoring options.',
-        confirmButtonColor: '#0099FF',
-      });
-      // return;
-    }
+    // if () {
+    //   SweetAlert.fire({
+    //     imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+    //     imageHeight: '100px',
+    //     title: 'Oops...',
+    //     text: 'Please select your private tutoring options.',
+    //     confirmButtonColor: '#0099FF',
+    //   });
+    //   // return;
+    // }
     dispatch(nextStep())
   }
   const back = () => {
@@ -89,21 +89,22 @@ const Step2 = () => {
                 aria-labelledby="price-range"
               />
             </FormControl>
-
             <FormControl style={{ marginTop: '1rem' }} className='name-box'>
               <FormLabel id="demo-row-radio-buttons-group-label">Your private tutoring options</FormLabel>
-              <FormGroup
+              <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
                 className='name-box'
+                value={isOnline ? 1 : 0}
+                onChange={e => dispatch(setIsOnline(e.target.value > 0))}
               >
-                <FormControlLabel value="1" control={<Checkbox checked={online} onChange={e => dispatch(setOnline(e.target.checked))}/>} label="Online" />
-                <FormControlLabel value="0" control={<Checkbox checked={faceToFace} onChange={e => dispatch(setFaceToFace(e.target.checked))}/>} label="Face to face" />
-              </FormGroup>
+                <FormControlLabel value="1" control={<Radio value={1}/>} label="Online" />
+                <FormControlLabel value="0" control={<Radio value={0}/>} label="Face to face" />
+              </RadioGroup>
             </FormControl>
-            {faceToFace && <><TextField id="outlined-basic" label="Postcode" variant="outlined"
+            {!isOnline && <><TextField id="outlined-basic" label="Postcode" variant="outlined"
               helperText="Your full address will never be shown. Only area e.g. London, Muswell Hill
             " className='name-box' value={postcode} onChange={e => dispatch(setPostcode(e.target.value))}/>
             <FormControl className='name-box'>

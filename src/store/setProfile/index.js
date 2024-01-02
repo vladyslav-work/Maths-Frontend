@@ -8,8 +8,7 @@ const initialState = {
   level: -1, // -1 ~ 7
   exam: { 'AQA': false, 'OCR': false, 'Edexcel': false, 'WJEC': false, 'CCEA': false, 'Other': false }, // AQA, OCR, Edcxcel, WJEC, CCEA, Other
   range: [0, 100],
-  online: false, // 'Face to face' = 0, 'online' = 1,
-  faceToFace: false,
+  isOnline: false,
   title: '',
   avatar: null,
   about: '',
@@ -72,8 +71,7 @@ const setProfileReducer = createSlice({
     setLevel: (state, action) => ({ ...state, level: action.payload }),
     setExam: (state, action) => ({ ...state, exam:{...state.exam, ...action.payload} }),
     setRange: (state, action) => ({ ...state, range: action.payload }),
-    setOnline: (state, action) => ({ ...state, online: action.payload }),
-    setFaceToFace: (state, action) => ({ ...state, faceToFace: action.payload }),
+    setIsOnline: (state, action) => ({ ...state, isOnline: action.payload }),
     setTitle: (state, action) => ({ ...state, title: action.payload }),
     setAbout: (state, action) => ({ ...state, about: action.payload.slice(0, 1000) }),
     setLinks: (state, action) => ({ ...state, links: {...state.links, ...action.payload} }),
@@ -102,6 +100,6 @@ const setProfileReducer = createSlice({
   }
 });
 
-export const { nextStep, backStep, setLevel, setExam, setRange, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setOnline, setDistance, setPostcode, setPublish } = setProfileReducer.actions;
+export const { nextStep, backStep, setLevel, setExam, setRange, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setIsOnline, setDistance, setPostcode, setPublish } = setProfileReducer.actions;
 
 export default setProfileReducer.reducer;

@@ -1,22 +1,22 @@
 import React, { useEffect, useMemo } from 'react';
-import { FormControl, InputLabel, Select, MenuItem, Box, FormGroup, FormControlLabel, Checkbox, Slider, FormLabel, TextField } from '@mui/material';
+import { FormControl, InputLabel, Select, MenuItem, Box, FormControlLabel, Slider, FormLabel, TextField, Radio, RadioGroup } from '@mui/material';
 import Button from '@mui/material/Button';
 
 import { useDispatch, useSelector } from 'react-redux';
-import { setGender, setFaceToFace, setLevel, setPostcode, setDistance, setOnline, setRange, setFilters, setExam } from '../../../store/search';
+import { setGender, setLevel, setPostcode, setDistance, setIsOnline, setRange, setFilters, setExam } from '../../../store/search';
 import { useLocation } from 'react-router-dom';
 
 const FilterBox = () => {
   const dispatch = useDispatch();
   const location = useLocation();
   const {filters} = useSelector(state => state.search)
-  const { level, gender, online, faceToFace, range, distance, postcode, exam } = filters
+  const { level, gender, isOnline, range, distance, postcode, exam } = filters
 
   const defaultFilters = useMemo(() => ({
     level: -1,
     distance: 30,
     gender: -1,
-    online: false,
+    isOnline: false,
     faceToFace: false,
     range: [0, 100],
     postcode: '',
@@ -77,11 +77,8 @@ const FilterBox = () => {
   }
 
   // ---------- location -----------
-  const handleOnlineChange = (e) => {
-    dispatch(setOnline(e.target.checked))
-  }
-  const handleFaceToFaceChange = (e) => {
-    dispatch(setFaceToFace(e.target.checked))
+  const handleIsOnlineChange = (e) => {
+    dispatch(setIsOnline(e.target.value > 0))
   }
 
   return (
@@ -142,21 +139,19 @@ const FilterBox = () => {
                 </FormControl>
                 <FormControl sx={{ m: 0, mt: 0 }} component="fieldset" variant="standard" style={{ width: '100%' }}>
                   {/* <FormLabel component="label" sx={{ mb: 1 }} style={{ fontWeight: 600 }}>Lesson Location</FormLabel> */}
-                  <FormGroup>
+                  <RadioGroup value={isOnline ? 1 : 0} onChange={handleIsOnlineChange} defaultValue={1} row className='name-box'>
                     <FormControlLabel
                       control={
-                        <Checkbox checked={online} onChange={handleOnlineChange} name="online" />
+                        <Radio value={1} />
                       }
                       label="Online"
                     />
                     <FormControlLabel
-                      control={
-                        <Checkbox checked={faceToFace} onChange={handleFaceToFaceChange} name="face to face" />
-                      }
+                      control={ <Radio value={0} /> }
                       label="Face To Face"
                     />
-                  </FormGroup>
-                  {faceToFace && <><TextField id="outlined-basic" label="Postcode" variant="outlined"
+                  </RadioGroup>
+                  {!isOnline && <><TextField id="outlined-basic" label="Postcode" variant="outlined"
                     placeholder="your postcode" className='name-box' style={{ width: '100%' }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))}/>
                     <p id="distance" style={{ margin: 0 }}>Distance : Within {distance} Miles</p>
                     <Slider

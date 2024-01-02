@@ -7,7 +7,7 @@ const MainBox = () => {
   const [showNumber, setShowNumber] = useState(false)
 
   const { firstName, lastName, avatar, location, range, title, email, phone, level, gender, qualifications, socialLinks } = useSelector(state => state.tutorView)
-  const {levelNames} = useSelector(state => state.main)
+  const { levelNames } = useSelector(state => state.main)
   const qualificationsArray = Object.keys(qualifications).filter(qualification => qualifications[qualification] > 0)
   const costText = value => `\u00A3${value}`;
   const maleAvatar = '/assets/image/user/male.png'
@@ -22,13 +22,14 @@ const MainBox = () => {
       </div>
       <div className="description">
         <div className="text">
-          <div className="text-header blue"><div className="names">
-            <span className="name blue">{firstName}</span>
-            <span className="name blue">{lastName[0]}.</span>
-          </div>
+          <div className="text-header blue">
+            <div className="names">
+              <span className="name blue">{firstName}</span>
+              <span className="name blue">{lastName[0]}.</span>
+            </div>
             <div className='price'> {costText(range[0])} ~ {costText(range[1])} </div>
           </div>
-
+          <div className='price'> {costText(range[0])} ~ {costText(range[1])} </div>
           <div className="title">{title}</div>
           <div className="info">
             <div className="info-item grey"><LocationOnOutlined /> {location}</div>

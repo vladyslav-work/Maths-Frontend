@@ -8,8 +8,7 @@ import SweetAlert from 'sweetalert2';
 //   level: { '7+/11+': false, 'Primary': false, "Secondary": false, "GCSE": false, "A-level": false, 'Degree/Adult': false }, // -1 ~ 7
 //   exam: { 'AQA': false, 'OCR': false, 'Edexcel': false, 'WJEC': false, 'CCEA': false, 'Other': false },
 //   range: [0, 100],
-//   online: false, // 'Face to face' = 0, 'online' = 1,
-//   faceToFace: false,
+//   isOnline: true, // 'Face to face' = 0, 'online' = 1,
 //   distance: 30,
 //   avatar: null,
 //   about: '',
@@ -34,7 +33,7 @@ const initialState = {
   level: 1, // -1 ~ 7
   exam: { 'AQA': true, 'OCR': true, 'Edexcel': true, 'WJEC': true, 'CCEA': true, 'Other': true },
   range: [0, 100],
-  online: 1, // 'Face to face' = 0, 'online' = 1,
+  isOnline: true, // 'Face to face' = 0, 'online' = 1,
   faceToFace: 1,
   distance: 20,
   avatar: null,

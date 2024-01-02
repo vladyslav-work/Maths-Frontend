@@ -8,15 +8,14 @@ const initialState = {
   lastName: 'Lei',
   title: 'Maths Teacher',
   about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
-  online: true,
-  faceToFace: true,
+  isOnline: true,
   location: 'London, UK',
   range: [30, 50],
   qualifications:{ 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
   avatar: null,
   email: 'user@gmail.com',
   phone: '12345678',
-  level: { '7+/11+': true, 'Primary': true, "Secondary": true, "GCSE": true, "A-level": true, 'Degree/Adult': true },
+  level: 1,
   gender: 'male',
   socialLinks: {
     'facebook': '/',
@@ -40,7 +39,7 @@ const tutorViewSlice = createSlice({
     setLevel: (state, action) => ({ ...state, filters: { ...state.filters, level: action.payload } }),
     setLocation: (state, action) => ({ ...state, filters: { ...state.filters, location: action.payload } }),
     setRange: (state, action) => ({ ...state, filters: { ...state.filters, range: action.payload } }),
-    setOnLine: (state, action) => ({ ...state, filters: { ...state.filters, online: action.payload } }),
+    setIsOnLine: (state, action) => ({ ...state, filters: { ...state.filters, isOnline: action.payload } }),
     setTitle: (state, action) => ({ ...state, filters: { ...state.filters, title: action.payload } }),
     setInPerson: (state, action) => ({ ...state, filters: { ...state.filters, inPerson: action.payload } }),
     setGender: (state, action) => ({ ...state, filters: { ...state.filters, gender: action.payload } }),
@@ -63,6 +62,6 @@ const tutorViewSlice = createSlice({
   }
 });
 
-export const { setLevel, setLocation, setRange, setInPerson, setOnLine, setGender, setPage } = tutorViewSlice.actions;
+export const { setLevel, setLocation, setRange, setInPerson, setIsOnLine, setGender, setPage } = tutorViewSlice.actions;
 
 export default tutorViewSlice.reducer;
