@@ -63,3 +63,7 @@ label {
 .grey {
     color: #5A5A5A ! important;
 }
+
+span {
+    overflow-wrap: anywhere;
+}

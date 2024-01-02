@@ -63,7 +63,7 @@ p {
     font-size: 22pt;
     font-weight: 800;
     text-transform: capitalize;
-    margin-bottom: 1rem;
+    margin-bottom: 0;
 }
 
 .tutor-view-container .avatar img {
@@ -77,16 +77,22 @@ p {
 
 .tutor-view-container .text-header {
     display: flex;
-    align-items: center;
+    align-items: start;
     justify-content: space-between;
     flex-wrap: wrap;
-    margin: 0.25rem 0;
+    margin: 0.5rem 0;
 }
 
 .tutor-view-container .text-header .price {
     font-size: 25pt;
     font-weight: 700;
     text-wrap: nowrap;
+}
+
+.tutor-view-container .text-header .price-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
 }
 
 .tutor-view-container .text {
@@ -302,5 +308,13 @@ p {
 
     .tutor-view-box .box:not(:last-child) {
         margin-bottom: 0.5rem;
+    }
+
+    .tutor-view-container .text-header {
+       flex-direction: column;
+    }
+
+    .tutor-view-container .text-header .price-option {
+        align-items: flex-start;
     }
 }

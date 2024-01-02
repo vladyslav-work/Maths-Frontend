@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { LocationOnOutlined, EmailOutlined, PhoneOutlined } from '@mui/icons-material';
+import { LocationOnOutlined, EmailOutlined, PhoneOutlined, ComputerOutlined, PersonOutlined } from '@mui/icons-material';
 import { useSelector } from 'react-redux';
 // import { LinkedIn, Twitter, Web, Instagram, Facebook } from '@mui/icons-material';
 
 const MainBox = () => {
   const [showNumber, setShowNumber] = useState(false)
 
-  const { firstName, lastName, avatar, location, range, title, email, phone, level, gender, qualifications, socialLinks } = useSelector(state => state.tutorView)
+  const { firstName, lastName, avatar, location, range, title, email, phone, level, gender, qualifications, socialLinks, isOnline } = useSelector(state => state.tutorView)
   const { levelNames } = useSelector(state => state.main)
   const qualificationsArray = Object.keys(qualifications).filter(qualification => qualifications[qualification] > 0)
   const costText = value => `\u00A3${value}`;
@@ -22,15 +22,22 @@ const MainBox = () => {
       </div>
       <div className="description">
         <div className="text">
-          <div className="text-header blue">
-            <div className="names">
-              <span className="name blue">{firstName}</span>
-              <span className="name blue">{lastName[0]}.</span>
+          <div className="text-header">
+            <div>
+              <div className="names">
+                <span className="name blue">{firstName}</span>
+                <span className="name blue">{lastName[0]}.</span>
+              </div>
+              <div className="title">{title}</div>
             </div>
-            <div className='price'> {costText(range[0])} ~ {costText(range[1])} </div>
+            <div className='price-option'>
+              <div className='price blue'> {costText(range[0])} ~ {range[1]} </div>
+              <div className='grey'>{isOnline ? (<span className="info-item grey"><ComputerOutlined /> Online</span>) : (<span className="info-item grey"><PersonOutlined /> Face To Face</span>)}</div>
+            </div>
           </div>
-          <div className='price'> {costText(range[0])} ~ {costText(range[1])} </div>
-          <div className="title">{title}</div>
+
+
+
           <div className="info">
             <div className="info-item grey"><LocationOnOutlined /> {location}</div>
             <div className="info-item grey"><EmailOutlined /> {email}</div>
