@@ -18,10 +18,10 @@ const CssTextField = styled(TextField)(() => ({
     },
     '& .MuiOutlinedInput-root:hover': {
         '& fieldset': {
-            borderColor: '#FAECF5',
+            borderColor: '#5A5A5A',
         },
         '&.Mui-focused fieldset': {
-            borderColor: '#FAECF5',
+            borderColor: '#5A5A5A',
         },
     },
 }));
