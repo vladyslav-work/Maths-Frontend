@@ -9,17 +9,17 @@ const TutorBox = (props) => {
   const navigate = useNavigate()
   const { tutor } = props;
   const { firstName, lastName, avatar, location, about, range, qualifications, title, isOnline, gender, level } = tutor
-  const {levelNames} = useSelector(state => state.main)
+  const { levelNames } = useSelector(state => state.main)
   const costText = value => `\u00A3${value}`;
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
   const userAvatar = gender === 1 ? femaleAvatar : maleAvatar
   const [readMoreAbout, setReadMoreAbout] = useState(false)
   const cutAbout = about.slice(0, 100)
-  const handleReadMore = (e) => {
+  const handleReadMore = (e, value) => {
     e.stopPropagation()
     console.log('true');
-    setReadMoreAbout(true)
+    setReadMoreAbout(value)
   }
   return (
     <div className="tutor-box">
@@ -53,8 +53,9 @@ const TutorBox = (props) => {
             </div>
           </div>
           <div className="main-side">
-            {readMoreAbout || about.length <= 100 ? <pre style={{ margin: 0, color: '#5A5A5A' }} >{about}</pre> : <p style={{ margin: '0', color: '#5A5A5A' }}>{cutAbout}... <span className="read-more a blue" onClick={handleReadMore}>Read more</span></p>}
-            <pre style={{margin: '0.5rem 0'}}>Tutoring : <strong>{levelNames[level]}</strong></pre>
+            {about.length <= 100 ?
+              <pre style={{ margin: 0, color: '#5A5A5A' }} >{about}</pre> : !readMoreAbout ? <p style={{ margin: '0', color: '#5A5A5A' }}>{cutAbout}... <span className="read-more a blue" onClick={(e) => handleReadMore(e, true)}>Read more</span></p> : <pre style={{ margin: 0, color: '#5A5A5A' }} >{about}<br/><span className="read-more a blue" onClick={(e) => handleReadMore(e, false)}>Read less</span></pre>}
+            <pre style={{ margin: '0.5rem 0' }}>Tutoring : <strong>{levelNames[level]}</strong></pre>
             <div className="qualifications">
               {Object.keys(qualifications).filter(qualification => qualifications[qualification]).map(qualification => (<span key={qualification} className="qualification blue bd-blue">{qualification}</span>))}
             </div>
