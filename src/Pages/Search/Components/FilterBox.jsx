@@ -135,7 +135,7 @@ const FilterBox = () => {
                   </RadioGroup>
                   {!isOnline && <><TextField id="outlined-basic" label="Postcode" variant="outlined"
                     placeholder="your postcode" className='name-box' style={{ width: '100%', margin: 0 }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))}/>
-                    <p id="distance" style={{ margin: 0 }}>Distance : Within {distance} Miles</p>
+                    <p id="distance" style={{ margin: "0.5rem 0 0 0" }}>Distance : Within {distance} Miles</p>
                     <div style={{padding:'0 0.5rem', width:'100%'}}>
                       <Slider
                       aria-label="distance"
