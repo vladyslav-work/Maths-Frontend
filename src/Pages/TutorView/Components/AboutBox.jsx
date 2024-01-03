@@ -6,7 +6,7 @@ const AboutBox = () => {
 
   return (
 
-    <div className="box about">
+    <div className="box about bd-grey">
       <h3>About the Tutor</h3>
       <pre className='grey'>{about}</pre>
     </div>

@@ -119,7 +119,7 @@ const SignUp = () => {
 
   return (
     <div className='sign-up-container'>
-      <div className="child-profile">
+      <div className="child-profile bd-grey">
         <div className="child-profile-container">
           <h1 style={{textAlign:'center'}}>Join the Directory of Maths Tutors</h1>
           <Box

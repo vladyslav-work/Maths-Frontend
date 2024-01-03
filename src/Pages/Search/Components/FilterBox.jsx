@@ -83,7 +83,7 @@ const FilterBox = () => {
 
   return (
     <div className='filter-box'>
-      <div className="box">
+      <div className="box bd-grey">
         <div className="search-box">
           <h2>Filter Options</h2>
           <Box
@@ -109,7 +109,7 @@ const FilterBox = () => {
                     label="Math Level"
                     onChange={(e) => dispatch(setLevel(parseInt(e.target.value)))}
                   >
-                    <MenuItem value={-1}>Maths(All)</MenuItem>
+                    <MenuItem value={-1}>Any Level</MenuItem>
                     <MenuItem value={0}>Maths(7+/11+)</MenuItem>
                     <MenuItem value={1}>Maths(Primary)</MenuItem>
                     <MenuItem value={2}>Maths(Secondary)</MenuItem>
@@ -172,7 +172,7 @@ const FilterBox = () => {
                     label="Math Level"
                     onChange={(e) => dispatch(setExam(parseInt(e.target.value)))}
                   >
-                    <MenuItem value={-1}>ALL Boards</MenuItem>
+                    <MenuItem value={-1}>Any Exam Board</MenuItem>
                     <MenuItem value={0}>AQA</MenuItem>
                     <MenuItem value={1}>OCR</MenuItem>
                     <MenuItem value={2}>Edexcel</MenuItem>

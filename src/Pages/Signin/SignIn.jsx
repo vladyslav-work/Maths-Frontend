@@ -91,7 +91,7 @@ const SignIn = () => {
 
   return (
     <div className='sign-up-container'>
-      <div className="child-profile">
+      <div className="child-profile bd-grey">
         <div className="child-profile-container">
           <h1>Sign In</h1>
           <Box

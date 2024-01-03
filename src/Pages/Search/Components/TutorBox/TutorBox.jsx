@@ -22,7 +22,7 @@ const TutorBox = (props) => {
     setReadMoreAbout(value)
   }
   return (
-    <div className="tutor-box">
+    <div className="tutor-box bd-grey">
       <div className="avatar">
         <img src={avatar ?? userAvatar} alt="" />
       </div>

@@ -16,7 +16,7 @@ const MainBox = () => {
   const countLinks = socialLinks ? Object.keys(socialLinks).filter(key => socialLinks[key]).length : 0
   console.log('socialLinks', socialLinks, countLinks);
   return (
-    <div className="box main">
+    <div className="box main bd-grey">
       <div className="avatar">
         <img src={avatar ?? userAvatar} alt="" />
       </div>

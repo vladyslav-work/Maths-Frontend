@@ -25,7 +25,7 @@ const MyProfile = (props) => {
   console.log(qualifications);
   const userAvatar = gender === 1 ? femaleAvatar : maleAvatar
   return (
-    <div className="my-profile">
+    <div className="my-profile bd-grey">
       <div className="avatar">
         <div className="image"><img src={avatar ?? userAvatar} alt="" /></div>
         <div className="button"><Button variant="contained" style={{ textWrap: 'nowrap' }} onClick={() => navigate('/profile')} className="bg-blue">Edit</Button></div>

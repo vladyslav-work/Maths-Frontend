@@ -9,7 +9,7 @@
     max-width: 600px;
     margin: 2rem;
     width: 100%;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);;
+    /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); */
 }
 .child-profile-container {
     width: 100%;

@@ -67,7 +67,7 @@ const Contact = () => {
 
   return (
     <div className='contact-container'>
-      <div className="contact">
+      <div className="contact bd-grey">
         <div className="page-heading">
           <h1>We're here to help!</h1>
         </div>

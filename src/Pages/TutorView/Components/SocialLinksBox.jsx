@@ -7,7 +7,7 @@ const SocialLinksBox = () => {
   const count = socialLinks ? Object.keys(socialLinks).filter(key => socialLinks[key]).length : 0
 
   return (
-    <div className="box links">
+    <div className="box links bd-grey">
       <h3 style={{ margin: '0 0 0.5rem 0rem' }}>Social Links</h3>
       {count > 0 ? (<>{socialLinks?.facebook && <a href="/" target='_blank' rel='noreferrer' className='social-link'> <Facebook style={{ marginRight: '0.75rem' }} /> Facebook</a>}
         {socialLinks?.instagram && <a href="/" target='_blank' rel='noreferrer' className='social-link'> <Instagram style={{ marginRight: '0.75rem', color: '#7700ff' }} /> Instagram</a>}
