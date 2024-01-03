@@ -17,7 +17,7 @@ const initialState = {
   links: {
     facebook: null,
     website: null,
-    whatsapp: null,
+    twitter: null,
     instagram: null,
     linkedin: null,
   },
@@ -83,7 +83,8 @@ const setProfileReducer = createSlice({
     setPostcode: (state, action) => ({...state, postcode: action.payload.slice(0, 10)}),
     setDistance: (state, action) => ({...state, distance: action.payload}),
     setPublish: (state, action) => ({...state, publish: action.payload}),
-    setIsAgency: (state, action) => ({...state, isAgency: parseInt(action.payload)})
+    setIsAgency: (state, action) => ({...state, isAgency: parseInt(action.payload)}),
+    setAvatar: (state, action) => ({...state, avatar: action.payload})
   },
   extraReducers: (builder) => {
     builder.addCase(uploadAvatar.fulfilled, (state, action) => {
@@ -102,6 +103,6 @@ const setProfileReducer = createSlice({
   }
 });
 
-export const { nextStep, backStep, setLevel, setExam, setRange, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setIsOnline, setDistance, setPostcode, setPublish, setIsAgency } = setProfileReducer.actions;
+export const { nextStep, backStep, setLevel, setExam, setRange, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setIsOnline, setDistance, setPostcode, setPublish, setIsAgency, setAvatar } = setProfileReducer.actions;
 
 export default setProfileReducer.reducer;

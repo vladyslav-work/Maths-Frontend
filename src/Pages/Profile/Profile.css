@@ -111,6 +111,12 @@ input {
     color: rgb(105, 105, 105) ! important;
 }
 
+.profile-container .avatar-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
 @media screen and (max-width: 1200px) {}
 
 @media screen and (max-width: 1050px) {}

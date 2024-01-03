@@ -3,10 +3,11 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { backStep, nextStep, setTitle, uploadAvatar, setLinks, setAbout, setGender, setPublish, setIsAgency } from '../../../store/setProfile'
+import { backStep, nextStep, setTitle, setLinks, setAbout, setGender, setPublish, setIsAgency } from '../../../store/setProfile'
 import { FormLabel, FormControl, FormControlLabel, RadioGroup, Radio, TextField, Select, MenuItem, IconButton } from '@mui/material';
 import SocialLinkInput from '../../../Components/SocialLinkInput';
 import { Check, Delete } from "@mui/icons-material"
+import UploadAvatar from '../Components/UploadAvatar';
 
 
 const Step3 = () => {
@@ -84,43 +85,6 @@ const Step3 = () => {
     })
   }
 
-  // const handleChangeNewLinkName = (e) => {
-  //   if (!newLink) return
-  //   const newLinkName = e.target.value;
-  //   setNewLink({
-  //     ...newLink,
-  //     linkName: newLinkName,
-  //   })
-  // }
-
-  const uploadNewAvatar = (fileList) => {
-    if (fileList.length === 0) return;
-    const avatarFile = fileList[0];
-    // Method 1: Using File.type property
-    if (avatarFile.type.startsWith('image/')) {
-      uploadAvatar(avatarFile)
-    } else {
-      // Not an image file
-      SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Please select Image file!',
-        confirmButtonColor: '#0099FF'
-      })
-    }
-  }
-
-  // const handleChangeNewLinkValue = (e) => {
-  //   if (!newLink) return
-  //   const newLinkValue = e.target.value;
-  //   setNewLink({
-  //     ...newLink,
-  //     linkValue: newLinkValue,
-  //   })
-  // }
-
-
   return (
     <Box
       component="form"
@@ -162,18 +126,14 @@ const Step3 = () => {
               <FormControl style={{ marginTop: '1rem' }} className='name-box'>
                 <FormLabel id="demo-row-radio-buttons-group-label" className='mb-1'>Upload a professional profile of yourself or your company's logo</FormLabel>
                 <div style={{ display: 'flex', justifyContent: 'center' }}>
-                  <Button variant="contained" component="span" className='image-input'>
-                    <label htmlFor="contained-button-file"><img
+                  <div className='image-input'>
+                    <img
                       width="100%"
                       alt='avatar'
                       src={avatar ?? defaultAvatar}
-                    /></label>
-                    <input
-                      id="contained-button-file"
-                      type="file"
-                      onChange={(e) => uploadNewAvatar(e.target.value)}
                     />
-                  </Button>
+                    <UploadAvatar/>
+                  </div>
                 </div>
               </FormControl>
               <FormControl className='name-box' style={{ marginTop: '1rem' }}>
@@ -210,7 +170,7 @@ const Step3 = () => {
                   <FormControlLabel value="1" control={<Radio />} label="No" className='grey' />
                 </RadioGroup>
               </FormControl>
-              <FormControl className='name-box' style={{ marginTop: '1rem' }}>
+              <FormControl className='name-box' style={{ marginTop: '1rem', gap: '0.5rem' }}>
                 <FormLabel id="demo-row-radio-buttons-group-label" className='mb-1'>Social Links</FormLabel>
                 {Object.keys(links).filter(key => links[key]).map((key, index) => (
                   <SocialLinkInput key={index} linkName={key} linkValue={links[key]} />
