@@ -38,6 +38,7 @@ textarea {
 
 label {
     color : black ! important;
+    /* font-weight: 500 ! important; */
 }
 
 .css-u4tvz2-MuiFormLabel-root{
@@ -66,4 +67,8 @@ label {
 
 span {
     overflow-wrap: anywhere;
+}
+
+button {
+    text-wrap: nowrap;
 }

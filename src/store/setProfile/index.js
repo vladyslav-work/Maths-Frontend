@@ -5,6 +5,7 @@ import SweetAlert from 'sweetalert2';
 
 const initialState = {
   step: 0,
+  isAgency: -1,
   level: -1, // -1 ~ 7
   exam: { 'AQA': false, 'OCR': false, 'Edexcel': false, 'WJEC': false, 'CCEA': false, 'Other': false }, // AQA, OCR, Edcxcel, WJEC, CCEA, Other
   range: [0, 100],
@@ -68,11 +69,11 @@ const setProfileReducer = createSlice({
         step: needTest ? 1 : 0
       }
     },
-    setLevel: (state, action) => ({ ...state, level: action.payload }),
+    setLevel: (state, action) => ({ ...state, level: parseInt(action.payload) }),
     setExam: (state, action) => ({ ...state, exam:{...state.exam, ...action.payload} }),
     setRange: (state, action) => ({ ...state, range: action.payload }),
     setIsOnline: (state, action) => ({ ...state, isOnline: action.payload }),
-    setTitle: (state, action) => ({ ...state, title: action.payload }),
+    setTitle: (state, action) => ({ ...state, title: action.payload.slice(0,35) }),
     setAbout: (state, action) => ({ ...state, about: action.payload.slice(0, 1000) }),
     setLinks: (state, action) => ({ ...state, links: {...state.links, ...action.payload} }),
     setGender: (state, action) => ({ ...state, gender: action.payload }),
@@ -81,7 +82,8 @@ const setProfileReducer = createSlice({
     setPhone: (state, action) => ({ ...state, phone: action.payload }),
     setPostcode: (state, action) => ({...state, postcode: action.payload.slice(0, 10)}),
     setDistance: (state, action) => ({...state, distance: action.payload}),
-    setPublish: (state, action) => ({...state, publish: action.payload})
+    setPublish: (state, action) => ({...state, publish: action.payload}),
+    setIsAgency: (state, action) => ({...state, isAgency: parseInt(action.payload)})
   },
   extraReducers: (builder) => {
     builder.addCase(uploadAvatar.fulfilled, (state, action) => {
@@ -100,6 +102,6 @@ const setProfileReducer = createSlice({
   }
 });
 
-export const { nextStep, backStep, setLevel, setExam, setRange, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setIsOnline, setDistance, setPostcode, setPublish } = setProfileReducer.actions;
+export const { nextStep, backStep, setLevel, setExam, setRange, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setIsOnline, setDistance, setPostcode, setPublish, setIsAgency } = setProfileReducer.actions;
 
 export default setProfileReducer.reducer;
