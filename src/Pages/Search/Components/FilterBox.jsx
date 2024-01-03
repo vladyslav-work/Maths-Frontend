@@ -118,25 +118,7 @@ const FilterBox = () => {
                     <MenuItem value={5}>Maths(Degree/Adult)</MenuItem>
                   </Select>
                 </FormControl>
-                <FormControl fullWidth>
-                  <InputLabel id="demo-simple-select-label">Exam board</InputLabel>
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    defaultValue={-1}
-                    value={exam}
-                    label="Math Level"
-                    onChange={(e) => dispatch(setExam(parseInt(e.target.value)))}
-                  >
-                    <MenuItem value={-1}>ALL Boards</MenuItem>
-                    <MenuItem value={0}>AQA</MenuItem>
-                    <MenuItem value={1}>OCR</MenuItem>
-                    <MenuItem value={2}>Edexcel</MenuItem>
-                    <MenuItem value={3}>WJEC</MenuItem>
-                    <MenuItem value={4}>CCEA</MenuItem>
-                    <MenuItem value={5}>Other</MenuItem>
-                  </Select>
-                </FormControl>
+                
                 <FormControl sx={{ m: 0, mt: 0 }} component="fieldset" variant="standard" style={{ width: '100%' }}>
                   {/* <FormLabel component="label" sx={{ mb: 1 }} style={{ fontWeight: 600 }}>Lesson Location</FormLabel> */}
                   <RadioGroup value={isOnline ? 1 : 0} onChange={handleIsOnlineChange} defaultValue={1} row className='name-box'>
@@ -179,6 +161,25 @@ const FilterBox = () => {
                     disableSwap
                     aria-labelledby="price-range"
                   />
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="demo-simple-select-label">Exam board</InputLabel>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    defaultValue={-1}
+                    value={exam}
+                    label="Math Level"
+                    onChange={(e) => dispatch(setExam(parseInt(e.target.value)))}
+                  >
+                    <MenuItem value={-1}>ALL Boards</MenuItem>
+                    <MenuItem value={0}>AQA</MenuItem>
+                    <MenuItem value={1}>OCR</MenuItem>
+                    <MenuItem value={2}>Edexcel</MenuItem>
+                    <MenuItem value={3}>WJEC</MenuItem>
+                    <MenuItem value={4}>CCEA</MenuItem>
+                    <MenuItem value={5}>Other</MenuItem>
+                  </Select>
                 </FormControl>
                 <FormControl fullWidth>
                   <InputLabel id="demo-simple-select-label">Gender</InputLabel>
