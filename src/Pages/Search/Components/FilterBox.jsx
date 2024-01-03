@@ -136,7 +136,8 @@ const FilterBox = () => {
                   {!isOnline && <><TextField id="outlined-basic" label="Postcode" variant="outlined"
                     placeholder="your postcode" className='name-box' style={{ width: '100%', margin: 0 }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))}/>
                     <p id="distance" style={{ margin: 0 }}>Distance : Within {distance} Miles</p>
-                    <Slider
+                    <div style={{padding:'0 0.5rem', width:'100%'}}>
+                      <Slider
                       aria-label="distance"
                       valueLabelDisplay="auto"
                       step={1}
@@ -145,13 +146,14 @@ const FilterBox = () => {
                       max={30}
                       value={distance}
                       onChange={setNewDistance}
-                    /></>}
+                    /></div>
+                    </>}
                 </FormControl>
               </div>
               <div style={{ width: '100%', marginTop:0 }} className='name-box'>
                 <FormControl className='name-box'>
                   <FormLabel id="price-range">Pricing Range : {valuetext(range[0])} ~ {valuetext(range[1])}</FormLabel>
-                  <Slider
+                  <div style={{padding:'0 0.5rem', width:'100%'}}><Slider
                     getAriaLabel={() => 'Minimum distance'}
                     value={range}
                     onChange={setNewRange}
@@ -160,7 +162,8 @@ const FilterBox = () => {
                     marks={marks}
                     disableSwap
                     aria-labelledby="price-range"
-                  />
+                  /></div>
+                  
                 </FormControl>
                 <FormControl fullWidth>
                   <InputLabel id="demo-simple-select-label">Exam board</InputLabel>
