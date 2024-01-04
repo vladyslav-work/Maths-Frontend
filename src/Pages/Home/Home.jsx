@@ -58,7 +58,6 @@ const Home = () => {
       <div className="header-image">
         <img src={headerImg} alt='' />
       </div>
-
       <div className="header-container">
         <div className="header-content">
           <h1>Looking for a Maths Tutors</h1>

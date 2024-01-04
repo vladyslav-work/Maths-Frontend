@@ -21,7 +21,7 @@ const initialState = {
     instagram: null,
     linkedin: null,
   },
-  qualifications: { 'Degree': -1, 'QualifiedTeacher': -1, 'Enhanced Teacher': -1, 'Examiner': -1, 'Student':-1, 'A-level Student': -1 },
+  qualifications: { 'Degree': -1, 'Qualified Teacher': -1, 'Enhanced Teacher': -1, 'Examiner': -1, 'Student':-1, 'A-level Student': -1 },
   phone: '',
   postcode: '',
   distance: 30,

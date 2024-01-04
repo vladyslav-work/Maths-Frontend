@@ -11,7 +11,7 @@ import { Badge } from '@mui/material';
 const Navbar = () => {
   const isAuth = useSelector(state => !!state.main.userId)
   const { firstName, lastName, avatar, gender } = useSelector(state => state.main)
-  const fullName = `${firstName.charAt(0).toUpperCase() + firstName.slice(1)} ${lastName.length > 0 ? lastName.charAt(0).toUpperCase() + '.' : ''}`;
+  const fullName = isAuth ? `${firstName.charAt(0).toUpperCase() + firstName.slice(1)} ${lastName.length > 0 ? lastName.charAt(0).toUpperCase() + '.' : ''}` : '';
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
   const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar

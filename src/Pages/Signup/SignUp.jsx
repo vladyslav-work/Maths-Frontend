@@ -1,18 +1,48 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import './SignUp.css';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import axios from 'axios';
-import { API_URL } from '../../api';
 import { Link, useNavigate } from 'react-router-dom';
 import SweetAlert from 'sweetalert2';
 
 import CssTextField from '../../Components/CssTextField';
-
-const recaptchaRef = React.createRef();
+import { useDispatch, useSelector } from 'react-redux';
+import { signup, initSignup } from '../../store/main';
 
 const SignUp = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { waiting, success, message } = useSelector(state => state.main.signup)
+
+  useEffect(() => {
+    if (success > 0) {
+      SweetAlert.fire({
+        // position: 'top-end',
+        imageUrl: 'https://pixlok.com/wp-content/uploads/2021/12/Green-Tick-Icon-SVG-03vd.png',
+        imageHeight: '100px',
+        title: 'Thank you for your signup.',
+        html: 'I will send you an email for verification',
+        width: 600,
+        confirmButtonColor: '#0099FF',
+        customClass: {
+          icon: 'no-before-icon',
+        },
+      });
+      navigate('/signin');
+    }
+    if (success < 0) {
+      SweetAlert.fire({
+        imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageHeight: '100px',
+        title: 'Oops...',
+        // text: 'Your message could not be sent!',
+        text: message || 'Can\'t connect with server. Please try again.',
+        confirmButtonColor: '#0099FF',
+      });
+    }
+    dispatch(initSignup());
+  }, [success, navigate, dispatch, message])
 
   const [user, setUser] = React.useState({
     firstName: '',
@@ -22,6 +52,7 @@ const SignUp = () => {
   });
 
   const createUser = async (user) => {
+    if(waiting) return;
     if (user.firstName.trim().length <= 0) {
       return SweetAlert.fire({
         imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
@@ -37,6 +68,24 @@ const SignUp = () => {
         imageHeight: '100px',
         title: 'Oops...',
         text: 'Last Name is Required',
+        confirmButtonColor: '#0099FF',
+      });
+    }
+    if (user.email.trim() === '') {
+      return SweetAlert.fire({
+        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageHeight: '100px',
+        title: 'Oops...',
+        text: 'Email is Required',
+        confirmButtonColor: '#0099FF',
+      });
+    }
+    if ((!/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(user?.email.trim()))) {
+      return SweetAlert.fire({
+        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageHeight: '100px',
+        title: 'Oops...',
+        text: 'You are writing invalid email address!',
         confirmButtonColor: '#0099FF',
       });
     }
@@ -58,62 +107,12 @@ const SignUp = () => {
         confirmButtonColor: '#0099FF',
       });
     }
-    if (user.email.trim() === '') {
-      return SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Email is Required',
-        confirmButtonColor: '#0099FF',
-      });
-    }
-    if (/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(user?.email.trim())) {
-      await axios
-        .post(API_URL + '/api/join-team', user)
-        .then((res) => {
-          // alert('Your message has been sent');
-          SweetAlert.fire({
-            // position: 'top-end',
-            imageUrl: 'https://pixlok.com/wp-content/uploads/2021/12/Green-Tick-Icon-SVG-03vd.png',
-            imageHeight: '100px',
-            title: 'Thank you for your message.',
-            html: 'I will respond to you as soon as I can.<br/>---Meera Vasudeva---',
-            width: 600,
-            confirmButtonColor: '#0099FF',
-            customClass: {
-              icon: 'no-before-icon',
-            },
-          });
-          navigate('/');
-        })
-        // .catch((err) => alert('Your message could not be sent'));
-        .catch((err) => {
-          console.log(err.response.data.message);
-          SweetAlert.fire({
-            imageUrl:
-              'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
-            imageHeight: '100px',
-            title: 'Oops...',
-            // text: 'Your message could not be sent!',
-            text: err?.response?.data?.message || 'Your message could not be sent!',
-            confirmButtonColor: '#0099FF',
-          });
-        });
-    } else {
-      SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'You are writing invalid email address!',
-        confirmButtonColor: '#0099FF',
-      });
-      return false;
-    }
+    
+    dispatch(signup(user))
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    recaptchaRef.current.execute();
     createUser(user);
   };
 
@@ -121,7 +120,7 @@ const SignUp = () => {
     <div className='sign-up-container'>
       <div className="child-profile bd-grey">
         <div className="child-profile-container">
-          <h1 style={{textAlign:'center'}}>Join the Directory of Maths Tutors</h1>
+          <h1 style={{ textAlign: 'center' }}>Join the Directory of Maths Tutors</h1>
           <Box
             component="form"
             className="box"
