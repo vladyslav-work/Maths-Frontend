@@ -8,7 +8,8 @@ import Step3 from './Steps/Step3';
 import Step4 from './Steps/Step4';
 import Step5 from './Steps/Step5';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { getMyProfile, saveProfile, submitProfile, setSuccess, initInformation } from '../../store/setProfile';
+import { saveProfile, submitProfile, setSuccess, initInformation } from '../../store/setProfile';
+import SweetAlert from "sweetalert2"
 
 const Profile = () => {
   const location = useLocation();
@@ -48,12 +49,20 @@ const Profile = () => {
   const submit = () => dispatch(submitProfile(information))
 
   useEffect(() => {
+    console.log('success', success);
     if(success > 0){
       dispatch(setSuccess({success:0, message:''}))
       navigate('/dashboard')
       return
     }
     if(success < 0){
+      SweetAlert.fire({
+        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageHeight: '100px',
+        title: 'Oops...',
+        text: message.length > 0 ? message : 'Can\'t connect with server, Please try again',
+        confirmButtonColor: '#0099FF',
+      });
       dispatch(setSuccess({success:0, message:''}))
     }
   }, [success, message, navigate, dispatch])

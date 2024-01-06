@@ -89,7 +89,8 @@ const initialState = {
     longitude: -1
   },
   message: '',
-  success: 0
+  success: 0,
+  messages: ['webqnerqvr\naegawehaweh\naweghweh\nwehwehjwehjwejwehj\nwehjwejwej\nwehwehweh\nwehwejwejejwejwejqhqhewbqrneth', 'webqnerqvr\naegawehaweh\naweghweh\nwehwehjwehjwejwehj\nwehjwejwej\nwehwehweh\nwehwejwejejwejwejqhqhewbqrneth', 'webqnerqvr\naegawehaweh\naweghweh\nwehwehjwehjwejwehj\nwehjwejwej\nwehwehweh\nwehwejwejejwejwejqhqhewbqrneth']
 }
 
 const setProfileReducer = createSlice({
@@ -147,7 +148,10 @@ const setProfileReducer = createSlice({
       .addCase(saveProfile.fulfilled, (state, action) => ({ ...state, user: { ...state.user, ...action.payload }, success: 1, message: "Your profile is saved successfully. Please submit to make live." }))
       .addCase(saveProfile.rejected, (state, action) => ({ ...state, success: -1, message: action.payload?.message || "Your profile save failed. Please try again." }))
       .addCase(submitProfile.pending, (state, action) => ({ ...state, success: 0, message: '' }))
-      .addCase(submitProfile.fulfilled, (state, action) => ({ ...state, user: { ...state.user, ...action.payload }, success: 1, message: "Your profile is submitted successfully. Your account is live now." }))
+      .addCase(submitProfile.fulfilled, (state, action) => {
+        console.log('fulfilled', action.payload);
+        return { ...state, user: { ...state.user, ...action.payload }, success: 1, message: "Your profile is submitted successfully. Your account is live now." }
+      })
       .addCase(submitProfile.rejected, (state, action) => ({ ...state, success: -1, message: action.payload?.message || "Your profile submit failed. Please try again." }))
   }
 });

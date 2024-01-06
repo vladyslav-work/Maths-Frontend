@@ -90,10 +90,7 @@ const Navbar = () => {
               <ul>
                 <li><Link to="/dashboard">{fullName}</Link></li>
                 <hr />
-                <li><Link to='/dashboard'>Dashboard</Link></li>
-                <li><Link to='/messages'>
-                  <Badge badgeContent={3} color='error'>Messages</Badge>
-                </Link></li>
+                <li><Link to='/dashboard'><Badge badgeContent={3} color='error'>Dashboard</Badge></Link></li>
                 <li><Link to='/' onClick={() => {
                   logoutHandle()
                 }}>Logout</Link></li>
@@ -127,11 +124,7 @@ const Navbar = () => {
           {isAuth && <>
             <li>
               <Link className="nav-item" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)}>
-                Dashboard
-              </Link>
-            </li><li>
-              <Link className="nav-item" to="/messages" onClick={() => setMenuOpen(!menuOpen)}>
-                <span><Badge badgeContent={4} color='error'>Messages</Badge></span>
+              <span><Badge badgeContent={4} color='error'>Dashboard</Badge></span>
               </Link>
             </li>
           </>}
