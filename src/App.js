@@ -3,27 +3,35 @@ import React, { useEffect } from 'react';
 import Footer from './Pages/Footer/Footer';
 import Navbar from './Pages/Navbar/Navbar';
 import Routing from './Pages/Routes';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { getCurrentUser } from './store/main';
+import { getMyProfile } from './store/setProfile';
 
 function App() {
-    const dispatch = useDispatch()
-    useEffect(() => {
-        dispatch(getCurrentUser())
-    }, [dispatch])
-    return (
-        <div className="App">
-            <nav>
-                <Navbar />
-            </nav>
-            <main className="header-component">
-                <Routing />
-            </main>
-            <footer>
-                <Footer />
-            </footer>
-        </div>
-    );
+  const isAuth = useSelector(state => !!state.main.userId)
+
+  const dispatch = useDispatch()
+  useEffect(() => {
+    dispatch(getCurrentUser())
+  }, [dispatch])
+  useEffect(() => {
+    if (isAuth) {
+      dispatch(getMyProfile())
+    }
+  }, [dispatch, isAuth])
+  return (
+    <div className="App">
+      <nav>
+        <Navbar />
+      </nav>
+      <main className="header-component">
+        <Routing />
+      </main>
+      <footer>
+        <Footer />
+      </footer>
+    </div>
+  );
 }
 
 export default App;

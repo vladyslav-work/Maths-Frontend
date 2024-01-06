@@ -8,7 +8,7 @@ const initialState = {
     distance: 30,
     gender: -1,
     isOnline: false,
-    range: [0, 100],
+    price: [0, 100],
     postcode: '',
     loadSize: 1,
     exam: -1
@@ -23,7 +23,7 @@ const initialState = {
       about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
       isOnline: true,
       location: 'London, UK',
-      range: [30, 50],
+      price: [30, 50],
       qualifications:{ 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
       avatar: null,
       email: 'user@gmail.com',
@@ -46,7 +46,7 @@ const initialState = {
       about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
       isOnline: true,
       location: 'London, UK',
-      range: [30, 50],
+      price: [30, 50],
       qualifications:{ 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
       avatar: null,
       email: 'user@gmail.com',
@@ -69,7 +69,7 @@ const initialState = {
       about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
       isOnline: true,
       location: 'London, UK',
-      range: [30, 50],
+      price: [30, 50],
       qualifications:{ 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
       avatar: null,
       email: 'user@gmail.com',
@@ -92,7 +92,7 @@ const initialState = {
       about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
       isOnline: true,
       location: 'London, UK',
-      range: [30, 50],
+      price: [30, 50],
       qualifications:{ 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
       avatar: null,
       email: 'user@gmail.com',
@@ -133,7 +133,7 @@ const searchSlice = createSlice({
     setLevel: (state, action) => ({ ...state, filters: { ...state.filters, level: action.payload } }),
     setExam: (state, action) => ({ ...state, filters: { ...state.filters, exam: action.payload } }),
     setLocation: (state, action) => ({ ...state, filters: { ...state.filters, location: action.payload } }),
-    setRange: (state, action) => ({ ...state, filters: { ...state.filters, range: action.payload } }),
+    setPrice: (state, action) => ({ ...state, filters: { ...state.filters, price: action.payload } }),
     setIsOnline: (state, action) => ({ ...state, filters: { ...state.filters, isOnline: action.payload } }),
     setPostcode: (state, action) => ({ ...state, filters: { ...state.filters, postcode: action.payload } }),
     setGender: (state, action) => ({ ...state, filters: { ...state.filters, gender: action.payload } }),
@@ -176,6 +176,6 @@ const searchSlice = createSlice({
   }
 });
 
-export const { setLevel, setLocation, setRange, setFaceToFace, setIsOnline, setGender, setPage, setFilters, setDistance, setPostcode, loadMore, setExam } = searchSlice.actions;
+export const { setLevel, setLocation, setPrice, setFaceToFace, setIsOnline, setGender, setPage, setFilters, setDistance, setPostcode, loadMore, setExam } = searchSlice.actions;
 
 export default searchSlice.reducer;

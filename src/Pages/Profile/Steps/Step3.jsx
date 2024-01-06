@@ -3,34 +3,39 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { backStep, nextStep, setTitle, setLinks, setAbout, setGender, setPublish, setIsAgency } from '../../../store/setProfile'
+import { setTitle, setLinks, setAbout, setGender, setPublish, setIsAgency } from '../../../store/setProfile'
 import { FormLabel, FormControl, FormControlLabel, RadioGroup, Radio, TextField, Select, MenuItem, IconButton } from '@mui/material';
 import SocialLinkInput from '../../../Components/SocialLinkInput';
 import { Check, Delete } from "@mui/icons-material"
 import UploadAvatar from '../Components/UploadAvatar';
+import { API_URL } from '../../../api';
 
 
-const Step3 = () => {
+const Step3 = (props) => {
+  const {goBack, goNext, save} = props
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
 
-  const { title, about, avatar, gender, links, publish, isAgency } = useSelector(state => state.profile)
+  const { title, about, avatar, gender, links, publish, isAgency } = useSelector(state => state.profile.information)
   const [newLink, setNewLink] = useState(null)
   const [error, setError] = useState({})
   const [linkError, setLinkError] = useState({})
 
   const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
+  const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
+  console.log('userAvatar', userAvatar);
   const dispatch = useDispatch()
   const next = () => {
     let newError = {}
-    if (title.trim().length === 0) {
-      newError['title'] = true
+    if (isAgency < 0) {
+      newError['agency'] = true
+    } else {
+      if (title.trim().length === 0) newError['title'] = true
+      if (about.trim().length === 0) newError['about'] = true;
+      if (isAgency === 0 && gender < 0) newError['gender'] = true
+      if (publish < 0) newError['publish'] = true
     }
-    if (about.trim().length === 0) {
-      newError['about'] = true;
-    }
-    if (gender < 0) newError['gender'] = true
-    if (publish < 0) newError['publish'] = true
+    
     setError(newError)
     if (Object.keys(newError).length > 0) {
       SweetAlert.fire({
@@ -42,20 +47,18 @@ const Step3 = () => {
       });
       return;
     }
-    dispatch(nextStep())
+    goNext()
   }
 
   const back = () => {
-    dispatch(backStep())
+    goBack()
   }
 
   const setNewTitle = (newTitle) => {
-    if (title === newTitle) return;
     dispatch(setTitle(newTitle))
   }
 
   const setNewAbout = (newAbout) => {
-    if (about === newAbout) return;
     dispatch(setAbout(newAbout))
   }
 
@@ -112,7 +115,7 @@ const Step3 = () => {
                 defaultValue={-1}
                 value={isAgency}
                 onChange={(e) => dispatch(setIsAgency(e.target.value))} className='gender-select'
-                style={{ border: error['gender'] ? 'solid red 1px' : 0, borderRadius: '5px' }}
+                style={{ border: error['agency'] ? 'solid red 1px' : 0, borderRadius: '5px' }}
               >
                 <FormControlLabel value={0} control={<Radio />} label="Private tutor" className='grey' />
                 <FormControlLabel value={1} control={<Radio />} label="Own a tutoring agency" className='grey' />
@@ -120,25 +123,22 @@ const Step3 = () => {
             </FormControl>
             {isAgency > -1 && <>
               <FormControl className='name-box'>
-                <FormLabel id="price-range" className='mb-1'>{isAgency ? 'Write a title for you tutoring agency' : 'Write a title of your profile'}</FormLabel>
-                <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ margin: '0' }} onChange={(e) => setNewTitle(e.target.value)} placeholder='E.g. Experienced and committed maths tutor. Limit: 35 characters' error={error['title']} />
+                <FormLabel id="price-price" className='mb-1'>{isAgency ? 'Write a title for you tutoring agency' : 'Write a title of your profile'}</FormLabel>
+                <TextField variant="outlined" hiddenLabel style={{ margin: '0' }} onChange={(e) => setNewTitle(e.target.value)} placeholder='E.g. Experienced and committed maths tutor. Limit: 35 characters' error={error['title']} value={title}/>
               </FormControl>
               <FormControl style={{ marginTop: '1rem' }} className='name-box'>
                 <FormLabel id="demo-row-radio-buttons-group-label" className='mb-1'>Upload a professional profile of yourself or your company's logo</FormLabel>
                 <div style={{ display: 'flex', justifyContent: 'center' }}>
                   <div className='image-input'>
-                    <img
-                      width="100%"
-                      alt='avatar'
-                      src={avatar ?? defaultAvatar}
-                    />
+                    <div className='avatar' style={{backgroundImage: `url("${userAvatar}")`}}>
+                    </div>
                     <UploadAvatar/>
                   </div>
                 </div>
               </FormControl>
               <FormControl className='name-box' style={{ marginTop: '1rem' }}>
-                <FormLabel id="price-range" className='mb-1'>{isAgency ? 'About your agency' : 'About you'}</FormLabel>
-                <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ margin: '0' }} multiline rows={5} value={about} onChange={e => setNewAbout(e.target.value)} placeholder={isAgency ? 'Tell us about your tutoring agency e.g. experience, how long it has been established, what makes you different from other companies etc. Limit 1000 characters.' : 'Tell us about yourself e.g. experience as a maths tutor, teaching style or approach. Limit: 1000 characters.'} error={error['about']} />
+                <FormLabel id="price-price" className='mb-1'>{isAgency ? 'About your agency' : 'About you'}</FormLabel>
+                <TextField variant="outlined" hiddenLabel style={{ margin: '0' }} multiline rows={5} value={about} onChange={e => setNewAbout(e.target.value)} placeholder={isAgency ? 'Tell us about your tutoring agency e.g. experience, how long it has been established, what makes you different from other companies etc. Limit 1000 characters.' : 'Tell us about yourself e.g. experience as a maths tutor, teaching style or approach. Limit: 1000 characters.'} error={error['about']} />
               </FormControl>
               {isAgency > 0 || <FormControl className='name-box' style={{ marginTop: '1rem' }}>
                 <FormLabel id="demo-row-radio-buttons-group-label" className='mb-1'>Gender</FormLabel>
@@ -199,7 +199,7 @@ const Step3 = () => {
                           }
                         </Select>
                       </FormControl>
-                      <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ flex: '7', margin: '0' }} value={newLink?.linkValue} onChange={e => setNewLink({ ...newLink, linkValue: e.target.value })} error={linkError['value']} />
+                      <TextField variant="outlined" hiddenLabel style={{ flex: '7', margin: '0' }} value={newLink?.linkValue} onChange={e => setNewLink({ ...newLink, linkValue: e.target.value })} error={linkError['value']} />
                       <IconButton aria-label="delete" style={{ flex: '0' }} onClick={setLink}>
                         <Check />
                       </IconButton>
@@ -237,7 +237,7 @@ const Step3 = () => {
                           <Delete />
                         </IconButton>
                       </div>
-                      <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ flex: '7', margin: '0' }} value={newLink?.value} onChange={e => setNewLink({ ...newLink, linkValue: e.target.value })} error={linkError['value']} />
+                      <TextField variant="outlined" hiddenLabel style={{ flex: '7', margin: '0' }} value={newLink?.value} onChange={e => setNewLink({ ...newLink, linkValue: e.target.value })} error={linkError['value']} />
                     </div>
                   </>)}
                 <div className='name-box' style={{ display: 'flex', justifyContent: 'flex-start', marginTop: '0.5rem' }}>
@@ -260,6 +260,7 @@ const Step3 = () => {
                 variant="outlined"
                 size="large"
                 className='blue bd-blue'
+                onClick={save}
               >
                 Draft
               </Button>

@@ -4,14 +4,15 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { nextStep, setLevel } from '../../../store/setProfile'
+import { setLevel } from '../../../store/setProfile'
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
 import { RadioGroup, Radio } from '@mui/material';
 
-const Step0 = () => {
+const Step0 = (props) => {
+  const { goNext, save } = props
   // const navigate = useNavigate();
-  const level = useSelector(state => state.profile.level)
+  const level = useSelector(state => state.profile.information?.level)
   const dispatch = useDispatch()
   const next = () => {
     if (level < 0) {
@@ -24,7 +25,7 @@ const Step0 = () => {
       });
       return;
     }
-    dispatch(nextStep())
+    goNext()
   }
 
   return (
@@ -65,6 +66,7 @@ const Step0 = () => {
                 variant="outlined"
                 size="large"
                 className='blue bd-blue'
+                onClick={save}
               >
                 Draft
               </Button>

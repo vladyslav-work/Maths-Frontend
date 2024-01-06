@@ -3,14 +3,14 @@ import { FormControl, InputLabel, Select, MenuItem, Box, FormControlLabel, Slide
 import Button from '@mui/material/Button';
 
 import { useDispatch, useSelector } from 'react-redux';
-import { setGender, setLevel, setPostcode, setDistance, setIsOnline, setRange, setFilters, setExam } from '../../../store/search';
+import { setGender, setLevel, setPostcode, setDistance, setIsOnline, setPrice, setFilters, setExam } from '../../../store/search';
 import { useLocation } from 'react-router-dom';
 
 const FilterBox = () => {
   const dispatch = useDispatch();
   const location = useLocation();
   const {filters} = useSelector(state => state.search)
-  const { level, gender, isOnline, range, distance, postcode, exam } = filters
+  const { level, gender, isOnline, price, distance, postcode, exam } = filters
 
   const defaultFilters = useMemo(() => ({
     level: -1,
@@ -18,7 +18,7 @@ const FilterBox = () => {
     gender: -1,
     isOnline: false,
     faceToFace: false,
-    range: [0, 100],
+    price: [0, 100],
     postcode: '',
     loadSize: 1
   }), [])
@@ -45,31 +45,31 @@ const FilterBox = () => {
       label: '\u00A30',
     },
     {
-      value: range[0],
-      label: '\u00A3' + range[0],
+      value: price[0],
+      label: '\u00A3' + price[0],
     },
     {
-      value: range[1],
-      label: '\u00A3' + range[1],
+      value: price[1],
+      label: '\u00A3' + price[1],
     },
     {
       value: 100,
       label: '\u00A3100',
     },
   ];
-  if (range[0] < 10) marks.shift()
-  if (range[1] > 90) marks.pop()
+  if (price[0] < 10) marks.shift()
+  if (price[1] > 90) marks.pop()
   const valuetext = value => `\u00A3${value}`
   const minDistance = 0
-  const setNewRange = (_, newRange, activeThumb) => {
-    if (!Array.isArray(newRange)) {
+  const setNewPrice = (_, newPrice, activeThumb) => {
+    if (!Array.isArray(newPrice)) {
       return;
     }
 
     if (activeThumb === 0) {
-      dispatch(setRange([Math.min(newRange[0], range[1] - minDistance), range[1]]));
+      dispatch(setPrice([Math.min(newPrice[0], price[1] - minDistance), price[1]]));
     } else {
-      dispatch(setRange([range[0], Math.max(newRange[1], range[0] + minDistance)]));
+      dispatch(setPrice([price[0], Math.max(newPrice[1], price[0] + minDistance)]));
     }
   }
   const setNewDistance = (_, value) => {
@@ -133,7 +133,7 @@ const FilterBox = () => {
                       label="Face To Face"
                     />
                   </RadioGroup>
-                  {!isOnline && <><TextField id="outlined-basic" label="Postcode" variant="outlined"
+                  {!isOnline && <><TextField label="Postcode" variant="outlined"
                     placeholder="your postcode" className='name-box' style={{ width: '100%', margin: 0 }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))}/>
                     <p id="distance" style={{ margin: "0.5rem 0 0 0" }}>Distance : Within {distance} Miles</p>
                     <div style={{padding:'0 0.5rem', width:'100%'}}>
@@ -152,16 +152,16 @@ const FilterBox = () => {
               </div>
               <div style={{ width: '100%', marginTop:0 }} className='name-box'>
                 <FormControl className='name-box'>
-                  <FormLabel id="price-range">Pricing Range : {valuetext(range[0])} ~ {valuetext(range[1])}</FormLabel>
+                  <FormLabel id="price-price">Pricing Price : {valuetext(price[0])} ~ {valuetext(price[1])}</FormLabel>
                   <div style={{padding:'0 0.5rem', width:'100%'}}><Slider
                     getAriaLabel={() => 'Minimum distance'}
-                    value={range}
-                    onChange={setNewRange}
+                    value={price}
+                    onChange={setNewPrice}
                     valueLabelDisplay="auto"
                     getAriaValueText={valuetext}
                     marks={marks}
                     disableSwap
-                    aria-labelledby="price-range"
+                    aria-labelledby="price-price"
                   /></div>
                   
                 </FormControl>

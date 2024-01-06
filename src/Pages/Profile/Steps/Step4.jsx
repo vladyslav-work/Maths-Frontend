@@ -1,31 +1,35 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { backStep, nextStep } from '../../../store/setProfile'
+import { setQualifications } from '../../../store/setProfile'
 import { FormLabel,  FormControl, FormControlLabel, RadioGroup, Radio } from '@mui/material';
 
-const Step2 = () => {
-  const studying = -1
+const Step2 = (props) => {
+  const {goBack, goNext, save} = props
   const dispatch = useDispatch()
-
+  const { qualifications } = useSelector(state => state.profile.information)
+  let answersCount = Object.keys(qualifications).filter(qualification => qualifications[qualification] > -1).length
+  if (qualifications['Student'] > -1) {
+    answersCount -= 1
+  }
   const next = () => {
-    if (false) {
+    if (answersCount < 5) {
       SweetAlert.fire({
         imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
         imageHeight: '100px',
         title: 'Oops...',
-        text: 'Please select your private tutoring options available.',
+        text: 'Please answer all questions.',
         confirmButtonColor: '#0099FF',
       });
       return;
     }
-    dispatch(nextStep())
+    goNext()
   }
 
   const back = () => {
-    dispatch(backStep())
+    goBack()
   }
 
 
@@ -55,8 +59,8 @@ const Step2 = () => {
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
-                value={true}
-                onChange={(e) => console.log(e.target.value)}
+                value={qualifications['Degree']}
+                onChange={(e) => dispatch(setQualifications({'Degree': parseInt(e.target.value)}))}
                 className='answer-box'
               >
                 <FormControlLabel value="1" control={<Radio />} label="Yes" />
@@ -70,8 +74,8 @@ const Step2 = () => {
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
-                value={true}
-                onChange={(e) => console.log(e.target.value)}
+                value={qualifications['Qualified Teacher']}
+                onChange={(e) => dispatch(setQualifications({'Qualified Teacher': parseInt(e.target.value)}))}
                 className='answer-box'
               >
                 <FormControlLabel value="1" control={<Radio />} label="Yes" />
@@ -85,8 +89,8 @@ const Step2 = () => {
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
-                value={true}
-                onChange={(e) => console.log(e.target.value)}
+                value={qualifications['Examiner']}
+                onChange={(e) => dispatch(setQualifications({'Examiner': parseInt(e.target.value)}))}
                 className='answer-box'
               >
                 <FormControlLabel value="1" control={<Radio />} label="Yes" />
@@ -100,8 +104,8 @@ const Step2 = () => {
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
-                value={true}
-                onChange={(e) => console.log(e.target.value)}
+                value={qualifications['Enhanced DBS']}
+                onChange={(e) => dispatch(setQualifications({'Enhanced DBS': parseInt(e.target.value)}))}
                 className='answer-box'
               >
                 <FormControlLabel value="1" control={<Radio />} label="Yes" />
@@ -115,27 +119,27 @@ const Step2 = () => {
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
-                value={true}
-                onChange={(e) => console.log(e.target.value)}
+                value={qualifications['Student']}
+                onChange={(e) => dispatch(setQualifications({'Student': parseInt(e.target.value)}))}
                 className='answer-box'
               >
                 <FormControlLabel value="1" control={<Radio />} label="Yes" />
                 <FormControlLabel value="0" control={<Radio />} label="No" />
               </RadioGroup>
             </FormControl>
-            <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center', display:(studying > 0 ? 'flex' : 'none')}}  className='name-box qualification'>
+            <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center', display:(qualifications['Student'] > 0 ? 'flex' : 'none')}}  className='name-box qualification'>
               <FormLabel id="demo-row-radio-buttons-group-label">A-level student or University student</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
                 defaultValue='-1'
-                value={true}
-                onChange={(e) => console.log(e.target.value)}
+                value={qualifications['A-level Student']}
+                onChange={(e) => dispatch(setQualifications({'A-level Student': parseInt(e.target.value)}))}
                 className='study-answer-box'
               >
                 <FormControlLabel value="1" control={<Radio />} label="A-levels" />
-                <FormControlLabel value="0" control={<Radio />} label="for degree" />
+                <FormControlLabel value="0" control={<Radio />} label="University" />
               </RadioGroup>
             </FormControl>
             <span className='button-box'  style={{ maxWidth: '800px' }}>
@@ -144,6 +148,7 @@ const Step2 = () => {
                 variant="outlined"
                 size="large"
                 className='blue bd-blue'
+                onClick={save}
               >
                 Draft
               </Button>

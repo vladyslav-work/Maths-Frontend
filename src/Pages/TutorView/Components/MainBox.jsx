@@ -6,7 +6,7 @@ import { useSelector } from 'react-redux';
 const MainBox = () => {
   const [showNumber, setShowNumber] = useState(false)
 
-  const { firstName, lastName, avatar, location, range, title, email, phone, level, gender, qualifications, socialLinks, isOnline } = useSelector(state => state.tutorView)
+  const { firstName, lastName, avatar, location, price, title, email, phone, level, gender, qualifications, socialLinks, isOnline } = useSelector(state => state.tutorView)
   const { levelNames } = useSelector(state => state.main)
   const qualificationsArray = Object.keys(qualifications).filter(qualification => qualifications[qualification] > 0)
   const costText = value => `\u00A3${value}`;
@@ -31,7 +31,7 @@ const MainBox = () => {
               <div className="title">{title}</div>
             </div>
             <div className='price-option'>
-              <div className='price blue'> {costText(range[0])} ~ {range[1]} </div>
+              <div className='price blue'> {costText(price[0])} ~ {price[1]} </div>
               <div className='grey'>{isOnline ? (<span className="info-item grey"><ComputerOutlined /> Online</span>) : (<span className="info-item grey"><PersonOutlined /> Face To Face</span>)}</div>
             </div>
           </div>

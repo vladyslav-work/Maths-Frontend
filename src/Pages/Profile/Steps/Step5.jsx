@@ -1,30 +1,17 @@
 import React from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import SweetAlert from 'sweetalert2';
-import { backStep, nextStep } from '../../../store/setProfile'
+import { setEmail, setPhone } from '../../../store/setProfile'
 import { FormLabel, FormControl, TextField } from '@mui/material';
 
-const Step2 = () => {
-  const tutorWay = useSelector(state => state.profile.tutorWay)
+const Step2 = (props) => {
+  const {goBack, save, submit} = props
+  const {email, phone} = useSelector(state => state.profile.information)
   const dispatch = useDispatch()
-  const next = () => {
-    if (tutorWay < 0) {
-      SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Please select your private tutoring options available.',
-        confirmButtonColor: '#0099FF',
-      });
-      return;
-    }
-    dispatch(nextStep())
-  }
 
   const back = () => {
-    dispatch(backStep())
+    goBack()
   }
 
 
@@ -48,12 +35,12 @@ const Step2 = () => {
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <div style={{ maxWidth: '400px', width: '100%' }}>
             <FormControl className='name-box'>
-              <FormLabel id="price-range" className='mb-1'>Your Email</FormLabel>
-              <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ margin: '0' }} helperText="Your email will be shown in your profile" />
+              <FormLabel id="price-price" className='mb-1'>Your Email</FormLabel>
+              <TextField variant="outlined" hiddenLabel style={{ margin: '0' }} helperText="Your email will be shown in your profile" value={email} onChange={(e) => dispatch(setEmail(e.target.value))}/>
             </FormControl>
             <FormControl className='name-box' style={{ marginTop: '1rem' }}>
-              <FormLabel id="price-range" className='mb-1'>Your Telephone</FormLabel>
-              <TextField id="outlined-basic" variant="outlined" hiddenLabel style={{ margin: '0' }} helperText="Your telephone number will be shown on your profile" />
+              <FormLabel id="price-price" className='mb-1'>Your Telephone</FormLabel>
+              <TextField variant="outlined" hiddenLabel style={{ margin: '0' }} helperText="Your telephone number will be shown on your profile" value={phone} onChange={(e) => dispatch(setPhone(e.target.value))}/>
 
             </FormControl>
             <span className='button-box' style={{ maxWidth: '800px' }}>
@@ -62,6 +49,7 @@ const Step2 = () => {
                 variant="outlined"
                 size="large"
                 className='blue bd-blue'
+                onClick={save}
               >
                 Draft
               </Button>
@@ -79,7 +67,7 @@ const Step2 = () => {
                   type="button"
                   variant="contained"
                   size="large"
-                  onClick={next}
+                  onClick={submit}
                   className='bg-blue'
                 >
                   Submit

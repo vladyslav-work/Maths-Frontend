@@ -15,6 +15,8 @@
   height: 100%;
   width: auto;
   position: relative;
+  display: flex;
+  justify-content: center;
 }
 
 .my-profile .avatar .button{
@@ -54,9 +56,12 @@
 }
 
 .my-profile .avatar .image{
-  display: flex;
-  justify-content: center;
-  
+  height: 150px;
+  width: 150px;
+  border-radius: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .my-profile .avatar img{

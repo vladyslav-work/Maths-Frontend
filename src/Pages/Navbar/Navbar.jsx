@@ -1,10 +1,10 @@
 import React, { useEffect, useState, useRef } from 'react';
-import Logo from '../../assets/mathsteacherLogo.svg';
+import {ReactComponent as Logo} from '../../assets/logo.svg';
 import { Link } from 'react-router-dom';
 import './navbar.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../../store/main';
-import { initProfile } from '../../store/userProfile';
+import { initProfile } from '../../store/setProfile';
 import { Badge } from '@mui/material';
 // import userAvatar from '../../assets/User-avatar.svg.png'
 
@@ -50,7 +50,7 @@ const Navbar = () => {
     <div className="navbar" id="navbar">
       <div className="logo" id="logo">
         <Link to="/">
-          <img src={Logo} alt="Logo" height={70} />
+          <Logo style={{height: '50px'}}/>
         </Link>
       </div>
 

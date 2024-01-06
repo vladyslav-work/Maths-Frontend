@@ -1,108 +1,150 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import profileAPI from './profileAPI'
-import SweetAlert from 'sweetalert2';
+
+export const getMyProfile = createAsyncThunk('profile/getMyProfile', async () => {
+  try {
+    const response = await profileAPI.getProfile()
+    return response.data
+  } catch (error) {
+    console.log(error);
+  }
+})
+
+export const saveProfile = createAsyncThunk('profile/save', async (profile, { rejectWithValue }) => {
+  try {
+    const response = await profileAPI.saveProfile(profile)
+    return response.data
+  } catch (error) {
+    console.log(error);
+    rejectWithValue(error.response?.data)
+  }
+})
+
+export const submitProfile = createAsyncThunk('profile/submit', async (profile, { rejectWithValue }) => {
+  try {
+    const response = await profileAPI.submitProfile(profile)
+    return response.data
+  } catch (error) {
+    console.log(error);
+    rejectWithValue(error.response?.data)
+  }
+})
 
 
 const initialState = {
-  step: 0,
-  isAgency: -1,
-  level: -1, // -1 ~ 7
-  exam: { 'AQA': false, 'OCR': false, 'Edexcel': false, 'WJEC': false, 'CCEA': false, 'Other': false }, // AQA, OCR, Edcxcel, WJEC, CCEA, Other
-  range: [0, 100],
-  isOnline: false,
-  title: '',
-  avatar: null,
-  about: '',
-  gender: -1, // male, female, other = 0, 1, 2
-  links: {
-    facebook: null,
-    website: null,
-    twitter: null,
-    instagram: null,
-    linkedin: null,
+  information: {
+    _id: null,
+    isAgency: -1,
+    level: -1, // -1 ~ 7
+    exam: { 'AQA': false, 'OCR': false, 'Edexcel': false, 'WJEC': false, 'CCEA': false, 'Other': false }, // AQA, OCR, Edcxcel, WJEC, CCEA, Other
+    price: [0, 100],
+    isOnline: -1,
+    title: '',
+    avatar: null,
+    about: '',
+    gender: -1, // male, female, other = 0, 1, 2
+    links: {
+      facebook: null,
+      website: null,
+      twitter: null,
+      instagram: null,
+      linkedin: null,
+    },
+    qualifications: { 'Degree': -1, 'Qualified Teacher': -1, 'Enhanced DBS': -1, 'Examiner': -1, 'Student': -1, 'A-level Student': -1 },
+    phone: '',
+    email: '',
+    postcode: '',
+    distance: 30,
+    publish: -1,
+    status: -1
   },
-  qualifications: { 'Degree': -1, 'Qualified Teacher': -1, 'Enhanced Teacher': -1, 'Examiner': -1, 'Student':-1, 'A-level Student': -1 },
-  phone: '',
-  postcode: '',
-  distance: 30,
-  publish: -1
+  user: {
+    _id: null,
+    isAgency: -1,
+    level: -1, // -1 ~ 7
+    exam: { 'AQA': false, 'OCR': false, 'Edexcel': false, 'WJEC': false, 'CCEA': false, 'Other': false }, // AQA, OCR, Edcxcel, WJEC, CCEA, Other
+    price: [0, 100],
+    isOnline: -1,
+    title: '',
+    avatar: null,
+    about: '',
+    gender: -1, // male, female, other = 0, 1, 2
+    links: {
+      facebook: null,
+      website: null,
+      twitter: null,
+      instagram: null,
+      linkedin: null,
+    },
+    qualifications: { 'Degree': -1, 'Qualified Teacher': -1, 'Enhanced DBS': -1, 'Examiner': -1, 'Student': -1, 'A-level Student': -1 },
+    phone: '',
+    email: '',
+    postcode: '',
+    distance: 30,
+    publish: -1,
+    status: -1
+  },
+  message: '',
+  success: 0
 }
-
-export const uploadAvatar = createAsyncThunk('profile/uploadAvatar', async (avatarFile) => {
-  const response = await profileAPI.uploadAvatar(avatarFile)
-  return response.data
-})
 
 const setProfileReducer = createSlice({
   name: 'profile',
   initialState,
   reducers: {
-    nextStep: state => {
-      if (state.step === 5) {
-        return
-      }
-      if (state.step !== 0 ) {
-        return {
-          ...state,
-          step: state.step + 1
-        }
-      }
-      const needTest = state.level === 4 || state.level === 3 || state.level === 2
-      return {
-        ...state,
-        step: needTest ? 1 : 2
-      }
+    setLevel: (state, action) => { state.information.level = parseInt(action.payload) },
+    setExam: (state, action) => { state.information.exam = { ...state.information.exam, ...action.payload } },
+    setPrice: (state, action) => { state.information.price = action.payload },
+    setIsOnline: (state, action) => { state.information.isOnline = action.payload },
+    setTitle: (state, action) => {
+      state.information.title = action.payload.length > 35
+        ? state.information.title
+        : action.payload
     },
-    backStep: state => {
-      if (state.step === 0) {
-        return
-      }
-      if (state.step !== 2 ) {
-        return {
-          ...state,
-          step: state.step - 1
-        }
-      }
-      const needTest = state.level === 4 || state.level === 3 || state.level === 2
-      return {
-        ...state,
-        step: needTest ? 1 : 0
-      }
+    setAbout: (state, action) => {
+      state.information.about = action.payload.length > 1000
+        ? state.information.about
+        : action.payload
     },
-    setLevel: (state, action) => ({ ...state, level: parseInt(action.payload) }),
-    setExam: (state, action) => ({ ...state, exam:{...state.exam, ...action.payload} }),
-    setRange: (state, action) => ({ ...state, range: action.payload }),
-    setIsOnline: (state, action) => ({ ...state, isOnline: action.payload }),
-    setTitle: (state, action) => ({ ...state, title: action.payload.slice(0,35) }),
-    setAbout: (state, action) => ({ ...state, about: action.payload.slice(0, 1000) }),
-    setLinks: (state, action) => ({ ...state, links: {...state.links, ...action.payload} }),
-    setGender: (state, action) => ({ ...state, gender: action.payload }),
-    setQualifications: (state, action) => ({ ...state, qualifications: {...state.qualifications, ...action.payload} }),
-    setEmail: (state, action) => ({ ...state, email: action.payload }),
-    setPhone: (state, action) => ({ ...state, phone: action.payload }),
-    setPostcode: (state, action) => ({...state, postcode: action.payload.slice(0, 10)}),
-    setDistance: (state, action) => ({...state, distance: action.payload}),
-    setPublish: (state, action) => ({...state, publish: action.payload}),
-    setIsAgency: (state, action) => ({...state, isAgency: parseInt(action.payload)}),
-    setAvatar: (state, action) => ({...state, avatar: action.payload})
+    setLinks: (state, action) => { state.information.links = { ...state.information.links, ...action.payload } },
+    setGender: (state, action) => { state.information.gender = action.payload },
+    setQualifications: (state, action) => { state.information.qualifications = { ...state.information.qualifications, ...action.payload } },
+    setEmail: (state, action) => { state.information.email = action.payload },
+    setPhone: (state, action) => { state.information.phone = action.payload },
+    setPostcode: (state, action) => {
+      state.information.postcode =
+        action.payload.length > 0
+          ? action.payload.slice(0, 10)
+          : action.payload
+    },
+    setDistance: (state, action) => { state.information.distance = action.payload },
+    setPublish: (state, action) => { state.information.publish = action.payload },
+    setIsAgency: (state, action) => { state.information.isAgency = parseInt(action.payload) },
+    setAvatar: (state, action) => { state.information.avatar = action.payload },
+    initProfile: () => initialState,
+    setSuccess: (state, action) => {
+      state.success = action.payload.success
+      state.message = action.payload.message
+      console.log(action.payload, state.success);
+    },
+    initInformation: (state) => {
+      state.information = state.user
+    }
   },
   extraReducers: (builder) => {
-    builder.addCase(uploadAvatar.fulfilled, (state, action) => {
-      return { ...state, avatar: action.payload }
-    }).addCase(uploadAvatar.rejected, (_, action) => {
-      SweetAlert.fire(
-        {
-          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
-          imageHeight: '100px',
-          title: 'Oops...',
-          text:action.message ?? 'Failed uploading Avatar.',
-          confirmButtonColor: '#0099FF'
-        }
-      )
+    builder.addCase(getMyProfile.fulfilled, (state, action) => {
+      state.user = action.payload ? { ...state.user, ...action.payload } : initialState.user;
+      state.information = state.user
     })
+      .addCase(saveProfile.pending, (state) => ({ ...state, success: 0, message: '' }))
+      .addCase(saveProfile.fulfilled, (state, action) => ({ ...state, user: { ...state.user, ...action.payload }, success: 1, message: "Your profile is saved successfully. Please submit to make live." }))
+      .addCase(saveProfile.rejected, (state, action) => ({ ...state, success: -1, message: action.payload?.message || "Your profile save failed. Please try again." }))
+      .addCase(submitProfile.pending, (state, action) => ({ ...state, success: 0, message: '' }))
+      .addCase(submitProfile.fulfilled, (state, action) => ({ ...state, user: { ...state.user, ...action.payload }, success: 1, message: "Your profile is submitted successfully. Your account is live now." }))
+      .addCase(submitProfile.rejected, (state, action) => ({ ...state, success: -1, message: action.payload?.message || "Your profile submit failed. Please try again." }))
   }
 });
 
-export const { nextStep, backStep, setLevel, setExam, setRange, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setIsOnline, setDistance, setPostcode, setPublish, setIsAgency, setAvatar } = setProfileReducer.actions;
+export const { nextStep, backStep, setLevel, setExam, setPrice, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setIsOnline, setDistance, setPostcode, setPublish, setIsAgency, setAvatar, initProfile, setSuccess, initInformation } = setProfileReducer.actions;
 
 export default setProfileReducer.reducer;

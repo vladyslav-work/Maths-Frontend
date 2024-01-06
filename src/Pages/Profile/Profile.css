@@ -53,6 +53,17 @@
     background-color: #00000000!important;
     width: fit-content;
     padding : 0!important;
+    /* max-height: 50px;
+    max-width: 50px; */
+}
+
+.profile-container .avatar {
+    width: 200px; height: 200px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin-bottom: 0.5rem;
+    border-radius: 50%;
 }
 
 

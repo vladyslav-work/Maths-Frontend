@@ -10,7 +10,7 @@ const initialState = {
   about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
   isOnline: true,
   location: 'London, UK',
-  range: [30, 50],
+  price: [30, 50],
   qualifications:{ 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
   avatar: null,
   email: 'user@gmail.com',
@@ -38,7 +38,7 @@ const tutorViewSlice = createSlice({
   reducers: {
     setLevel: (state, action) => ({ ...state, filters: { ...state.filters, level: action.payload } }),
     setLocation: (state, action) => ({ ...state, filters: { ...state.filters, location: action.payload } }),
-    setRange: (state, action) => ({ ...state, filters: { ...state.filters, range: action.payload } }),
+    setPrice: (state, action) => ({ ...state, filters: { ...state.filters, price: action.payload } }),
     setIsOnLine: (state, action) => ({ ...state, filters: { ...state.filters, isOnline: action.payload } }),
     setTitle: (state, action) => ({ ...state, filters: { ...state.filters, title: action.payload } }),
     setInPerson: (state, action) => ({ ...state, filters: { ...state.filters, inPerson: action.payload } }),
@@ -62,6 +62,6 @@ const tutorViewSlice = createSlice({
   }
 });
 
-export const { setLevel, setLocation, setRange, setInPerson, setIsOnLine, setGender, setPage } = tutorViewSlice.actions;
+export const { setLevel, setLocation, setPrice, setInPerson, setIsOnLine, setGender, setPage } = tutorViewSlice.actions;
 
 export default tutorViewSlice.reducer;

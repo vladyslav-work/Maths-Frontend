@@ -27,7 +27,7 @@ const Home = () => {
       distance: 30,
       gender: -1,
       isOnline: true,
-      range: [0, 100],
+      price: [0, 100],
       postcode : '',
       loadSize : 1
     }
@@ -99,7 +99,7 @@ const Home = () => {
               </Select>
             </FormControl>
             {parseInt(location) > 0 && <FormControl className='select'>
-              <TextField id="outlined-basic" label="Postcode" variant="outlined" placeholder='Your postcode' value={postcode} onChange={(e) => setPostcode(e.target.value)} error={postcodeError}/>
+              <TextField label="Postcode" variant="outlined" placeholder='Your postcode' value={postcode} onChange={(e) => setPostcode(e.target.value)} error={postcodeError}/>
             </FormControl>}
             <Button variant="contained" className='button' onClick={search}><SearchOutlined /></Button>
           </div>

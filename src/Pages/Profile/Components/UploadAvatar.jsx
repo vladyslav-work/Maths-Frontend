@@ -1,24 +1,27 @@
 import React from "react";
 import { Button, LinearProgress } from "@mui/material";
 import axios from "axios";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { setAvatar } from "../../../store/setProfile";
+import { API_URL } from "../../../api";
 
 export default function UploadAvatar() {
+  const {avatar} = useSelector(state => state.profile.information)
   const dispatch = useDispatch()
   const [uploadProgress, setUploadProgress] = React.useState(0);
   const handleFileUpload = (event) => {
     const file = event.target.files[0];
     const formData = new FormData();
     formData.append('file', file);
-    axios.post('/upload', formData, {
+    formData.append('avatar', avatar)
+    axios.post(`${API_URL}/api/teachers/upload`, formData, {
       onUploadProgress: (progressEvent) => {
         const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
         setUploadProgress(percentCompleted);
       }
     })
       .then(response => {
-        dispatch(setAvatar(response.data))
+        dispatch(setAvatar(response.data?.avatar))
       })
       .catch(error => {
         console.error(error);

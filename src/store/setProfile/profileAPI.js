@@ -1,25 +1,22 @@
 import { API_URL } from "../../api";
 import axios from "axios";
 
-export const uploadAvatar = async (avatarFile) => {
-  let formData = new FormData()
-  formData.append('avatarFile', avatarFile)
-  // return null
-  return await axios.put(`${API_URL}/api/profile/uploadAvatar`, formData)
-}
-
 export const getProfile = async () => {
-  return axios.get(`${API_URL}/api/profile`)
+  return axios.get(`${API_URL}/api/teachers/`)
 }
 
-export const updateProfile = async (profile) => {
-  return axios.post(`${API_URL}/api/profile`, profile)
+export const saveProfile = async (profile) => {
+  return axios.post(`${API_URL}/api/teachers/draft`, profile)
+}
+
+export const submitProfile = async (profile) => {
+  return axios.post(`${API_URL}/api/teachers/`, profile)
 }
 
 const profileAPI = {
   getProfile,
-  updateProfile,
-  uploadAvatar
+  saveProfile,
+  submitProfile
 }
 
 export default profileAPI

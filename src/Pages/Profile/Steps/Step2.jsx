@@ -2,12 +2,41 @@ import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-// import SweetAlert from 'sweetalert2';
-import { backStep, nextStep, setIsOnline, setRange, setDistance, setPostcode } from '../../../store/setProfile'
+import SweetAlert from 'sweetalert2';
+import { setIsOnline, setPrice, setDistance, setPostcode } from '../../../store/setProfile'
 import { FormLabel, Slider, FormControl, FormControlLabel, TextField, FormHelperText, Radio, RadioGroup } from '@mui/material';
+import axios from 'axios';
 
-const Step2 = () => {
-  const {range, isOnline, distance, postcode} = useSelector(state => state.profile)
+const getPositionFromPostcode = async (postcode) => {
+  try {
+    // Construct the URL for Postcodes.io API
+    const apiUrl = `https://api.postcodes.io/postcodes/${encodeURIComponent(postcode)}`;
+
+    // Perform the API request
+    const response = await axios.get(apiUrl);
+
+    if (response.status === 200 && response.data.result) {
+      return {
+        ok: 1,
+        position: {
+          latitude: response.data.result.latitude,
+          longitude: response.data.result.longitude
+        }
+      };
+    } else {
+      // Return an error message if the postcode was not found
+      return { ok: 0 };
+    }
+  } catch (error) {
+    // Handle network errors or other fetch issues
+    return { ok: -1 };
+  }
+}
+
+
+const Step2 = (props) => {
+  const { goBack, goNext, save } = props
+  const { price, isOnline, distance, postcode } = useSelector(state => state.profile.information)
   const dispatch = useDispatch()
   //----------- price -------------
   const minDistance = 0;
@@ -21,36 +50,69 @@ const Step2 = () => {
       label: '\u00A3100',
     },
   ];
-  
-  const setNewRange = (event, newRange, activeThumb) => {
-    if (!Array.isArray(newRange)) {
+
+  const setNewPrice = (event, newPrice, activeThumb) => {
+    if (!Array.isArray(newPrice)) {
       return;
     }
 
     if (activeThumb === 0) {
-      dispatch(setRange([Math.min(newRange[0], range[1] - minDistance), range[1]]));
+      dispatch(setPrice([Math.min(newPrice[0], price[1] - minDistance), price[1]]));
     } else {
-      dispatch(setRange([range[0], Math.max(newRange[1], range[0] + minDistance)]));
+      dispatch(setPrice([price[0], Math.max(newPrice[1], price[0] + minDistance)]));
     }
   }
 
   const valuetext = value => `\u00A3${value}`;
   // ----- control ---------
   const next = () => {
-    // if () {
-    //   SweetAlert.fire({
-    //     imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
-    //     imageHeight: '100px',
-    //     title: 'Oops...',
-    //     text: 'Please select your private tutoring options.',
-    //     confirmButtonColor: '#0099FF',
-    //   });
-    //   // return;
-    // }
-    dispatch(nextStep())
+    if (isOnline < 0) {
+      SweetAlert.fire({
+        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageHeight: '100px',
+        title: 'Oops...',
+        text: 'Please select your private tutoring options.',
+        confirmButtonColor: '#0099FF',
+      });
+      return;
+    }
+    if (isOnline === 0) {
+      if (postcode.trim().length === 0) {
+        SweetAlert.fire({
+          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+          imageHeight: '100px',
+          title: 'Oops...',
+          text: 'Please input your postcode.',
+          confirmButtonColor: '#0099FF',
+        });
+        return;
+      }
+      const result = getPositionFromPostcode(postcode)
+      if (result.ok === -1) {
+        SweetAlert.fire({
+          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+          imageHeight: '100px',
+          title: 'Oops...',
+          text: 'Can\'t check your postcode. Please try again!',
+          confirmButtonColor: '#0099FF',
+        });
+        return 
+      }
+      if (result.ok === 0) {
+        SweetAlert.fire({
+          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+          imageHeight: '100px',
+          title: 'Oops...',
+          text: 'Your postcode is not valid. Please input correct postcode!',
+          confirmButtonColor: '#0099FF',
+        });
+        return 
+      }
+    }
+    goNext()
   }
   const back = () => {
-    dispatch(backStep())
+    goBack()
   }
 
   // ----------- distance -----------
@@ -72,21 +134,21 @@ const Step2 = () => {
       autoComplete="off"
     >
       <div className="form">
-        <p className='step-title blue'>Select your price range and tutoring options</p>
+        <p className='step-title blue'>Select your price price and tutoring options</p>
         <hr style={{ marginBottom: '2rem' }} />
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <div style={{ maxWidth: '400px', width: '100%' }}>
             <FormControl className='name-box'>
-              <FormLabel id="price-range">Your pricing range : {valuetext(range[0])} ~ {range[1]}</FormLabel>
+              <FormLabel id="price-price">Your pricing price : {valuetext(price[0])} ~ {price[1]}</FormLabel>
               <Slider
                 getAriaLabel={() => 'Minimum distance'}
-                value={range}
-                onChange={setNewRange}
+                value={price}
+                onChange={setNewPrice}
                 valueLabelDisplay="auto"
                 getAriaValueText={valuetext}
                 marks={priceMarks}
                 disableSwap
-                aria-labelledby="price-range"
+                aria-labelledby="price-price"
               />
             </FormControl>
             <FormControl style={{ marginTop: '1rem' }} className='name-box'>
@@ -97,31 +159,30 @@ const Step2 = () => {
                 name="row-radio-buttons-group"
                 defaultValue='-1'
                 className='name-box'
-                value={isOnline ? 1 : 0}
-                onChange={e => dispatch(setIsOnline(e.target.value > 0))}
+                value={isOnline}
+                onChange={e => dispatch(setIsOnline(parseInt(e.target.value)))}
               >
-                <FormControlLabel value="1" control={<Radio value={1}/>} label="Online" />
-                <FormControlLabel value="0" control={<Radio value={0}/>} label="Face to face" />
+                <FormControlLabel value="1" control={<Radio value={1} />} label="Online" />
+                <FormControlLabel value="0" control={<Radio value={0} />} label="Face to face" />
               </RadioGroup>
             </FormControl>
-            {!isOnline && <><TextField id="outlined-basic" label="Postcode" variant="outlined"
-              helperText="Your full address will never be shown. Only area e.g. London, Muswell Hill
-            " className='name-box' value={postcode} onChange={e => dispatch(setPostcode(e.target.value))}/>
-            <FormControl className='name-box'>
-              <FormLabel id="distance">Distance : Within {distance} Miles</FormLabel>
-              <Slider
-                aria-label="distance"
-                valueLabelDisplay="auto"
-                step={1}
-                marks
-                min={0}
-                max={30}
-                value={distance}
-                onChange={setNewDistance}
-              />
-              <FormHelperText  id="distance" style={{fontSize:'10pt!important'}}>Select how far you are willing to travel.
-              </FormHelperText>
-            </FormControl></>}
+            {!isOnline && <><TextField label="Postcode" variant="outlined"
+              helperText="Your full address will never be shown. Only area e.g. London, Muswell Hill" className='name-box' value={postcode} onChange={e => dispatch(setPostcode(e.target.value))} />
+              <FormControl className='name-box'>
+                <FormLabel id="distance">Distance : Within {distance} Miles</FormLabel>
+                <Slider
+                  aria-label="distance"
+                  valueLabelDisplay="auto"
+                  step={1}
+                  marks
+                  min={0}
+                  max={30}
+                  value={distance}
+                  onChange={setNewDistance}
+                />
+                <FormHelperText id="distance" style={{ fontSize: '10pt!important' }}>Select how far you are willing to travel.
+                </FormHelperText>
+              </FormControl></>}
 
             <span className='button-box'>
               <Button
@@ -129,6 +190,7 @@ const Step2 = () => {
                 variant="outlined"
                 size="large"
                 className='blue bd-blue'
+                onClick={save}
               >
                 Draft
               </Button>
@@ -139,7 +201,7 @@ const Step2 = () => {
                   size="large"
                   onClick={back}
                   className='bg-blue'
-                  >
+                >
                   Back
                 </Button>
                 <Button

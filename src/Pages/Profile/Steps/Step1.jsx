@@ -4,15 +4,16 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { backStep, nextStep, setExam } from '../../../store/setProfile'
+import { setExam } from '../../../store/setProfile'
 import Checkbox from '@mui/material/Checkbox';
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
 
-const Step1 = () => {
+const Step1 = (props) => {
+  const {goBack, goNext, save} = props
   // const navigate = useNavigate();
-  const exam = useSelector(state => state.profile.exam)
+  const exam = useSelector(state => state.profile.information.exam)
   const dispatch = useDispatch()
   const next = () => {
     if (exam < 0) {
@@ -25,11 +26,11 @@ const Step1 = () => {
       });
       return;
     }
-    dispatch(nextStep())
+    goNext()
   }
 
   const back = () => {
-    dispatch(backStep())
+    goBack()
   }
 
   return (
@@ -67,6 +68,7 @@ const Step1 = () => {
                 variant="outlined"
                 size="large"
                 className='blue bd-blue'
+                onClick={save}
               >
                 Draft
               </Button>

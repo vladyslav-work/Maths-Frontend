@@ -8,7 +8,7 @@ import { useSelector } from "react-redux";
 const TutorBox = (props) => {
   const navigate = useNavigate()
   const { tutor } = props;
-  const { firstName, lastName, avatar, location, about, range, qualifications, title, isOnline, gender, level } = tutor
+  const { firstName, lastName, avatar, location, about, price, qualifications, title, isOnline, gender, level } = tutor
   const { levelNames } = useSelector(state => state.main)
   const costText = value => `\u00A3${value}`;
   const maleAvatar = '/assets/image/user/male.png'
@@ -46,7 +46,7 @@ const TutorBox = (props) => {
         <div className="tutor-body">
           <div className="right-side">
             <div className="price">
-              <span className="blue">{costText(range[0])} ~ {range[1]}</span> hr
+              <span className="blue">{costText(price[0])} ~ {price[1]}</span> hr
             </div>
             <div className="available">
               {isOnline ? (<span className="info-item grey"><ComputerOutlined /> Online</span>) : (<span className="info-item grey"><PersonOutlined /> Face To Face</span>)}
