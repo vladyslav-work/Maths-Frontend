@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import axios from 'axios';
@@ -9,29 +9,20 @@ import CssTextField from '../../Components/CssTextField';
 
 import './contact.css';
 
-const recaptchaRef = React.createRef();
-
-
-
 const Contact = () => {
   const navigate = useNavigate();
-
-  const [child, setChild] = React.useState({
-    parentName: '',
+  const [error, setError] = useState({})
+  const [contact, setContact] = React.useState({
+    fullName: '',
     email: '',
-    childName: '',
-    school: '',
-    group: '',
-    information: '',
-    reference: '',
+    message: ''
   });
 
 
-  const createChild = (child) => {
+  const createContact = (contact) => {
     axios
-      .post(`${API_URL}/api/child`, child)
+      .post(`${API_URL}/api/contact`, contact)
       .then((res) => {
-        // alert('Your message has been sent');
         Swal.fire({
           // position: 'top-end',
           imageUrl: 'https://pixlok.com/wp-content/uploads/2021/12/Green-Tick-Icon-SVG-03vd.png',
@@ -47,22 +38,29 @@ const Contact = () => {
         });
         navigate('/');
       })
-      // .catch((err) => alert('Your message could not be sent'));
       .catch((err) => {
         Swal.fire({
           imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
           imageHeight: '100px',
           title: 'Oops...',
-          text: 'Your message could not be sent!',
+          text: err.response?.message || 'Your message could not be sent, please try again!',
           confirmButtonColor: '#0099FF',
         });
       });
   };
 
   const handleSubmit = (e) => {
+    let newError = {}
     e.preventDefault();
-    recaptchaRef.current.execute();
-    createChild(child);
+    if(!(/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(contact?.email.trim()))) newError.email = 'Please input a valid email.'
+    if(contact.fullName.length > 100) newError.fullName = `Length limit : 100 characters. Current : ${contact.fullName.length}`
+    if(contact.message.length > 1000) newError.message = `Length limit : 1000 characters. Current : ${contact.message.length}`
+    if(contact.email.trim().length === 0) newError.email = 'Please input your email.'
+    if(contact.fullName.trim().length === 0) newError.fullName = 'Please input your fullName.'
+    if(contact.message.trim().length === 0) newError.message = 'Please input your message.'
+    setError(newError)
+    if(Object.keys(newError).length > 0) return
+    createContact(contact);
   };
 
   return (
@@ -101,20 +99,24 @@ const Contact = () => {
                   id="custom-css-outlined-input"
                   label="Your Full Name"
                   type="text"
-                  value={child?.parentName}
-                  onChange={(e) => setChild({ ...child, parentName: e.target.value })}
+                  value={contact?.fullName}
+                  onChange={(e) => setContact({ ...contact, fullName: e.target.value })}
                   className='mx-0'
                   style={{ width: '100%' }}
+                  error={error.fullName}
+                  helperText={error.fullName}
                 />
                 <CssTextField
                   required
                   id="custom-css-outlined-input"
-                  label="Your Email "
+                  label="Your Email"
                   type="text"
-                  value={child?.email}
-                  onChange={(e) => setChild({ ...child, email: e.target.value })}
+                  value={contact?.email}
+                  onChange={(e) => setContact({ ...contact, email: e.target.value })}
                   className='mx-0'
                   style={{ width: '100%' }}
+                  error={error.email}
+                  helperText={error.email}
                 />
               </div>
 
@@ -128,9 +130,11 @@ const Contact = () => {
                   maxRows={12}
                   minRows={6}
                   className="text-field mx-0"
-                  value={child?.information}
+                  value={contact?.message}
                   style={{ width: '100%' }}
-                  onChange={(e) => setChild({ ...child, information: e.target.value })}
+                  onChange={(e) => setContact({ ...contact, message: e.target.value })}
+                  error={error.message}
+                  helperText={error.message}
                 />
 
               </div>
