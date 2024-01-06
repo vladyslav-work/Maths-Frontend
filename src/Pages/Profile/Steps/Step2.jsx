@@ -6,31 +6,13 @@ import SweetAlert from 'sweetalert2';
 import { setIsOnline, setPrice, setDistance, setPostcode, setPosition } from '../../../store/setProfile'
 import { FormLabel, Slider, FormControl, FormControlLabel, TextField, FormHelperText, Radio, RadioGroup } from '@mui/material';
 import axios from 'axios';
+import { API_URL } from '../../../api';
 
 const getPositionFromPostcode = async (postcode) => {
   try {
-    // Construct the URL for Postcodes.io API
-    axios.defaults.withCredentials = true;
-    const apiUrl = `https://api.postcodes.io/postcodes/${encodeURIComponent(postcode)}`;
-
-    // Perform the API request
-    const response = await axios.get(apiUrl);
-
-    if (response.status === 200 && response.data.result) {
-      return {
-        ok: 1,
-        position: {
-          latitude: response.data.result.latitude,
-          longitude: response.data.result.longitude
-        }
-      };
-    } else {
-      // Return an error message if the postcode was not found
-      return { ok: 0 };
-    }
+    return (await axios.post(`${API_URL}/api/teachers/postcode`, { postcode })).data
   } catch (error) {
-    // Handle network errors or other fetch issues
-    return { ok: -1 };
+    return { ok: -1 }
   }
 }
 
@@ -89,17 +71,7 @@ const Step2 = (props) => {
         return;
       }
       const result = await getPositionFromPostcode(postcode)
-      if (result.ok === -1) {
-        SweetAlert.fire({
-          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
-          imageHeight: '100px',
-          title: 'Oops...',
-          text: 'Can\'t check your postcode. Please try again!',
-          confirmButtonColor: '#0099FF',
-        });
-        return 
-      }
-      if (result.ok === 0) {
+      if (result.ok <= 0) {
         SweetAlert.fire({
           imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
           imageHeight: '100px',
@@ -107,7 +79,7 @@ const Step2 = (props) => {
           text: 'Your postcode is not valid. Please input correct postcode!',
           confirmButtonColor: '#0099FF',
         });
-        return 
+        return
       }
       dispatch(setPosition(result.position))
     }
