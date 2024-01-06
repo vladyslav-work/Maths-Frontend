@@ -56,7 +56,9 @@ const initialState = {
     postcode: '',
     distance: 30,
     publish: -1,
-    status: -1
+    status: -1,
+    latitude: -1,
+    longitude: -1
   },
   user: {
     _id: null,
@@ -82,7 +84,9 @@ const initialState = {
     postcode: '',
     distance: 30,
     publish: -1,
-    status: -1
+    status: -1,
+    latitude: -1,
+    longitude: -1
   },
   message: '',
   success: 0
@@ -94,7 +98,7 @@ const setProfileReducer = createSlice({
   reducers: {
     setLevel: (state, action) => { state.information.level = parseInt(action.payload) },
     setExam: (state, action) => { state.information.exam = { ...state.information.exam, ...action.payload } },
-    setPrice: (state, action) => { state.information.price = action.payload },
+    setPrice: (state, action) => { state.information.price = [parseInt(action.payload[0]), parseInt(action.payload[1])] },
     setIsOnline: (state, action) => { state.information.isOnline = action.payload },
     setTitle: (state, action) => {
       state.information.title = action.payload.length > 35
@@ -129,6 +133,9 @@ const setProfileReducer = createSlice({
     },
     initInformation: (state) => {
       state.information = state.user
+    },
+    setPosition: (state, action) => {
+      state.information = { ...state.information, ...action.payload }
     }
   },
   extraReducers: (builder) => {
@@ -145,6 +152,6 @@ const setProfileReducer = createSlice({
   }
 });
 
-export const { nextStep, backStep, setLevel, setExam, setPrice, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setIsOnline, setDistance, setPostcode, setPublish, setIsAgency, setAvatar, initProfile, setSuccess, initInformation } = setProfileReducer.actions;
+export const { nextStep, backStep, setLevel, setExam, setPrice, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setIsOnline, setDistance, setPostcode, setPublish, setIsAgency, setAvatar, initProfile, setSuccess, initInformation, setPosition } = setProfileReducer.actions;
 
 export default setProfileReducer.reducer;

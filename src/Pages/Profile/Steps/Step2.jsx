@@ -3,13 +3,14 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
-import { setIsOnline, setPrice, setDistance, setPostcode } from '../../../store/setProfile'
+import { setIsOnline, setPrice, setDistance, setPostcode, setPosition } from '../../../store/setProfile'
 import { FormLabel, Slider, FormControl, FormControlLabel, TextField, FormHelperText, Radio, RadioGroup } from '@mui/material';
 import axios from 'axios';
 
 const getPositionFromPostcode = async (postcode) => {
   try {
     // Construct the URL for Postcodes.io API
+    axios.defaults.withCredentials = true;
     const apiUrl = `https://api.postcodes.io/postcodes/${encodeURIComponent(postcode)}`;
 
     // Perform the API request
@@ -65,7 +66,7 @@ const Step2 = (props) => {
 
   const valuetext = value => `\u00A3${value}`;
   // ----- control ---------
-  const next = () => {
+  const next = async () => {
     if (isOnline < 0) {
       SweetAlert.fire({
         imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
@@ -87,7 +88,7 @@ const Step2 = (props) => {
         });
         return;
       }
-      const result = getPositionFromPostcode(postcode)
+      const result = await getPositionFromPostcode(postcode)
       if (result.ok === -1) {
         SweetAlert.fire({
           imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
@@ -108,6 +109,7 @@ const Step2 = (props) => {
         });
         return 
       }
+      dispatch(setPosition(result.position))
     }
     goNext()
   }
@@ -208,7 +210,7 @@ const Step2 = (props) => {
                   type="button"
                   variant="contained"
                   size="large"
-                  onClick={next}
+                  onClick={async (e) => await next(e)}
                   className='bg-blue'
                 >
                   Next
