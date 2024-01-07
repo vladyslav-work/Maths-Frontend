@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import {ReactComponent as Logo} from '../../assets/logo.svg';
+import { ReactComponent as Logo } from '../../assets/logo.svg';
 import { Link } from 'react-router-dom';
 import './navbar.css';
 import { useDispatch, useSelector } from 'react-redux';
@@ -50,24 +50,11 @@ const Navbar = () => {
     <div className="navbar" id="navbar">
       <div className="logo" id="logo">
         <Link to="/">
-          <Logo style={{height: '50px'}}/>
+          <Logo style={{ height: '50px' }} />
         </Link>
       </div>
 
-      <div className="nav-container">
-        <ul className="top-nav-container" style={{ display: isAuth ? 'none' : 'flex' }}>
-          <li>
-            <Link className="nav-item" to="/signup">
-              Join Directory
-            </Link>
-          </li>
-          <li>
-            <Link className="nav-item" to="/signin">
-              Sign in
-            </Link>
-          </li>
-        </ul>
-        <ul className="bottom-nav-container">
+        <ul className="nav-container">
           <li>
             <Link className="nav-item" to="/">
               Home
@@ -83,22 +70,35 @@ const Navbar = () => {
               Contact us
             </Link>
           </li>
-          {isAuth && <li className='profile' onClick={handleClick} ref={profileMenuRef}>
-            <span className='name'><strong>Nicholas teacher</strong></span>
-            <div className='avatar' style={{ backgroundImage: `url(${avatar ?? defaultAvatar})` }}></div>
-            {showProfileMenu && (<div className="profile-menu" >
-              <ul>
-                <li><Link to="/dashboard">{fullName}</Link></li>
-                <hr />
-                <li><Link to='/dashboard'><Badge badgeContent={3} color='error'>Dashboard</Badge></Link></li>
-                <li><Link to='/' onClick={() => {
-                  logoutHandle()
-                }}>Logout</Link></li>
-              </ul>
-            </div>)}
-          </li>}
+          {isAuth
+            ? <li className='profile' onClick={handleClick} ref={profileMenuRef}>
+              <span className='name'><strong>Nicholas teacher</strong></span>
+              <div className='avatar' style={{ backgroundImage: `url(${avatar ?? defaultAvatar})` }}></div>
+              {showProfileMenu && (<div className="profile-menu" >
+                <ul>
+                  <li><Link to="/dashboard">{fullName}</Link></li>
+                  <hr />
+                  <li><Link to='/dashboard'><Badge badgeContent={3} color='error'>Dashboard</Badge></Link></li>
+                  <li><Link to='/' onClick={() => {
+                    logoutHandle()
+                  }}>Logout</Link></li>
+                </ul>
+              </div>)}
+            </li>
+            : (<>
+            <li>
+                <Link className="nav-item blue" to="/signin">
+                  Sign in
+                </Link>
+              </li>
+              <li>
+                <Link className="nav-item blue bd-blue join" to="/signup">
+                  Join maths directory
+                </Link>
+              </li>
+              
+            </>)}
         </ul>
-      </div>
 
       {/* Mobile menu  */}
       <div className={'right ' + (menuOpen && 'active')}>
@@ -124,7 +124,7 @@ const Navbar = () => {
           {isAuth && <>
             <li>
               <Link className="nav-item" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)}>
-              <span><Badge badgeContent={4} color='error'>Dashboard</Badge></span>
+                <span><Badge badgeContent={4} color='error'>Dashboard</Badge></span>
               </Link>
             </li>
           </>}
