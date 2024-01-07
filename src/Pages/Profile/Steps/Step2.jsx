@@ -5,17 +5,7 @@ import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2';
 import { setIsOnline, setPrice, setDistance, setPostcode, setPosition } from '../../../store/setProfile'
 import { FormLabel, Slider, FormControl, FormControlLabel, TextField, FormHelperText, Radio, RadioGroup } from '@mui/material';
-import axios from 'axios';
-import { API_URL } from '../../../api';
-
-const getPositionFromPostcode = async (postcode) => {
-  try {
-    return (await axios.post(`${API_URL}/api/teachers/postcode`, { postcode })).data
-  } catch (error) {
-    return { ok: -1 }
-  }
-}
-
+import { getPositionFromPostcode } from '../../../utils';
 
 const Step2 = (props) => {
   const { goBack, goNext, save } = props

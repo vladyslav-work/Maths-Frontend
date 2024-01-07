@@ -20,7 +20,7 @@ const ResultBox = () => {
         <div className='search-box'>
           {results.map((tutor, index) => (<TutorBox key={index} tutor={tutor} />))}
         </div>
-        {loadedAll && <div className='pagination-box'>
+        {!loadedAll && <div className='pagination-box'>
            <Button
                 type="button"
                 variant="contained"

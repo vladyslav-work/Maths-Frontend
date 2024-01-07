@@ -1,39 +1,135 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect } from 'react';
 import { FormControl, InputLabel, Select, MenuItem, Box, FormControlLabel, Slider, FormLabel, TextField, Radio, RadioGroup } from '@mui/material';
 import Button from '@mui/material/Button';
-
+import SweetAlert from 'sweetalert2'
 import { useDispatch, useSelector } from 'react-redux';
-import { setGender, setLevel, setPostcode, setDistance, setIsOnline, setPrice, setFilters, setExam } from '../../../store/search';
-import { useLocation } from 'react-router-dom';
+import { setGender, setLevel, setPostcode, setDistance, setIsOnline, setPrice, setFilters, setExam, fetchTutors } from '../../../store/search';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { getPositionFromPostcode } from '../../../utils';
 
 const FilterBox = () => {
   const dispatch = useDispatch();
   const location = useLocation();
-  const {filters} = useSelector(state => state.search)
+  const navigate = useNavigate();
+  const { filters } = useSelector(state => state.search)
   const { level, gender, isOnline, price, distance, postcode, exam } = filters
 
-  const defaultFilters = useMemo(() => ({
-    level: -1,
-    distance: 30,
-    gender: -1,
-    isOnline: false,
-    faceToFace: false,
-    price: [0, 100],
-    postcode: '',
-    loadSize: 1
-  }), [])
+
   // --------- set params of url -----------
   useEffect(() => {
     const params = new URLSearchParams(location.search)
-    const paramsSearching = params.get('searching')
-    if (!paramsSearching) dispatch(setFilters(defaultFilters))
-  }, [location, dispatch, defaultFilters])
+    const paramsLevel = params.get('level'),
+      paramsIsOnline = params.get('option'),
+      paramsDistance = params.get('distance'),
+      paramsPrice = params.get('price'),
+      paramsPostcode = params.get('postcode'),
+      paramsGender = params.get('gender'),
+      paramsExam = params.get('exam')
+    let filterParams = {}
+    if (paramsLevel && parseInt(paramsLevel) && parseInt(paramsLevel) > -1 && parseInt(paramsLevel) < 7)
+      filterParams.level = parseInt(paramsLevel)
+    if (paramsGender && parseInt(paramsGender) && parseInt(paramsGender) > -1 && parseInt(paramsGender) < 7)
+      filterParams.gender = parseInt(paramsGender)
+    if (paramsExam) {
+      const exams = ['AQA', 'OCR', 'Edexcel', 'WJEC', 'CCEA', 'Other']
+      if (exams.findIndex(paramsExam) > -1) filterParams.exam = paramsExam
+    }
+    if (paramsIsOnline && parseInt(paramsIsOnline) && parseInt(paramsIsOnline) > -1 && parseInt(paramsIsOnline) < 2)
+      filterParams.isOnline = parseInt(paramsIsOnline)
+    if (paramsDistance && parseInt(paramsDistance) && parseInt(paramsDistance) >= 0 && parseInt(paramsDistance) <= 30)
+      filterParams.distance = parseInt(paramsDistance)
+    if (paramsPrice) {
+      let priceStringArray = paramsPrice.split(',').map(v => parseInt(v))
+      let priceFilter = []
+      priceFilter.push(
+        (priceStringArray[0]
+          && parseInt(priceStringArray[0])
+          && parseInt(priceStringArray[0]) >= 0
+          && parseInt(priceStringArray[0]) <= 30)
+          ? parseInt(priceStringArray[0]) : 0
+      )
+      priceFilter.push(
+        (priceStringArray[1]
+          && parseInt(priceStringArray[1])
+          && parseInt(priceStringArray[1]) >= 0
+          && parseInt(priceStringArray[1]) <= 30)
+          ? parseInt(priceStringArray[1]) : 0
+      )
+      if (priceFilter[0] > priceFilter[1]) {
+        priceFilter = [priceFilter[1], priceFilter[0]]
+      }
+    }
+    if (paramsPostcode) {
+      try {
+        let result = getPositionFromPostcode(paramsPostcode)
+        if (result < 1) {
+          SweetAlert.fire({
+            imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+            imageHeight: '100px',
+            title: 'Oops...',
+            text: 'Your postcode is not valid, please use valid postcode.',
+            confirmButtonColor: '#0099FF',
+          });
+          return
+        }
+        filterParams.latitude = result.position.latitude
+        filterParams.longitude = result.position.longitude
+      } catch (error) {
+        SweetAlert.fire({
+          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+          imageHeight: '100px',
+          title: 'Oops...',
+          text: 'Your postcode is not valid, please use valid postcode.',
+          confirmButtonColor: '#0099FF',
+        });
+        return
+      }
+      filterParams.level = parseInt(paramsLevel) || -1
+      if (filterParams.level < -1 || filterParams.level > 6) filterParams.level = -1
+    }
+    if (filterParams.isOnline === 0 && !filterParams.latitude) {
+      SweetAlert.fire({
+        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageHeight: '100px',
+        title: 'Oops...',
+        text: 'Please input your postcode',
+        confirmButtonColor: '#0099FF',
+      });
+      return
+    }
+    dispatch(setFilters(filterParams))
+    dispatch(fetchTutors(filterParams))
+  }, [location, dispatch])
 
   const search = () => {
-    dispatch(setFilters({}))
-  }
+    let filterParams = {};
+    if (level > -1) filterParams.level = level;
+    if (isOnline > -1) filterParams.option = isOnline;
+    if (isOnline === 0) {
+      filterParams.distance = distance;
+      filterParams.postcode = postcode;
+    }
+    if (gender > -1) filterParams.gender = gender;
+    filterParams.price = price.join(',');
+    if (exam) filterParams.exam = exam;
+
+    const params = new URLSearchParams(filterParams);
+    const url = '/search?' + params.toString();
+    navigate(url);
+  };
+  
 
   const clear = () => {
+    const defaultFilters = {
+      level: -1,
+      distance: 30,
+      gender: -1,
+      isOnline: false,
+      faceToFace: false,
+      price: [0, 100],
+      postcode: '',
+      loadSize: 1
+    }
     dispatch(setFilters(defaultFilters))
   }
 
@@ -118,7 +214,7 @@ const FilterBox = () => {
                     <MenuItem value={5}>Maths(Degree/Adult)</MenuItem>
                   </Select>
                 </FormControl>
-                
+
                 <FormControl sx={{ m: 0, mt: 0 }} component="fieldset" variant="standard" style={{ width: '100%' }}>
                   {/* <FormLabel component="label" sx={{ mb: 1 }} style={{ fontWeight: 600 }}>Lesson Location</FormLabel> */}
                   <RadioGroup value={isOnline ? 1 : 0} onChange={handleIsOnlineChange} defaultValue={1} row className='name-box'>
@@ -129,31 +225,31 @@ const FilterBox = () => {
                       label="Online"
                     />
                     <FormControlLabel
-                      control={ <Radio value={0} /> }
+                      control={<Radio value={0} />}
                       label="Face To Face"
                     />
                   </RadioGroup>
                   {!isOnline && <><TextField label="Postcode" variant="outlined"
-                    placeholder="your postcode" className='name-box' style={{ width: '100%', margin: 0 }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))}/>
+                    placeholder="your postcode" className='name-box' style={{ width: '100%', margin: 0 }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))} />
                     <p id="distance" style={{ margin: "0.5rem 0 0 0" }}>Distance : Within {distance} Miles</p>
-                    <div style={{padding:'0 0.5rem', width:'100%'}}>
+                    <div style={{ padding: '0 0.5rem', width: '100%' }}>
                       <Slider
-                      aria-label="distance"
-                      valueLabelDisplay="auto"
-                      step={1}
-                      marks
-                      min={0}
-                      max={30}
-                      value={distance}
-                      onChange={setNewDistance}
-                    /></div>
-                    </>}
+                        aria-label="distance"
+                        valueLabelDisplay="auto"
+                        step={1}
+                        marks
+                        min={0}
+                        max={30}
+                        value={distance}
+                        onChange={setNewDistance}
+                      /></div>
+                  </>}
                 </FormControl>
               </div>
-              <div style={{ width: '100%', marginTop:0 }} className='name-box'>
+              <div style={{ width: '100%', marginTop: 0 }} className='name-box'>
                 <FormControl className='name-box'>
                   <FormLabel id="price-price">Pricing Price : {valuetext(price[0])} ~ {valuetext(price[1])}</FormLabel>
-                  <div style={{padding:'0 0.5rem', width:'100%'}}><Slider
+                  <div style={{ padding: '0 0.5rem', width: '100%' }}><Slider
                     getAriaLabel={() => 'Minimum distance'}
                     value={price}
                     onChange={setNewPrice}
@@ -163,25 +259,25 @@ const FilterBox = () => {
                     disableSwap
                     aria-labelledby="price-price"
                   /></div>
-                  
+
                 </FormControl>
                 <FormControl fullWidth>
                   <InputLabel id="demo-simple-select-label">Exam board</InputLabel>
                   <Select
                     labelId="demo-simple-select-label"
                     id="demo-simple-select"
-                    defaultValue={-1}
+                    defaultValue={''}
                     value={exam}
                     label="Math Level"
                     onChange={(e) => dispatch(setExam(parseInt(e.target.value)))}
                   >
-                    <MenuItem value={-1}>Any Exam Board</MenuItem>
-                    <MenuItem value={0}>AQA</MenuItem>
-                    <MenuItem value={1}>OCR</MenuItem>
-                    <MenuItem value={2}>Edexcel</MenuItem>
-                    <MenuItem value={3}>WJEC</MenuItem>
-                    <MenuItem value={4}>CCEA</MenuItem>
-                    <MenuItem value={5}>Other</MenuItem>
+                    <MenuItem value=''>Any Exam Board</MenuItem>
+                    <MenuItem value='AQA'>AQA</MenuItem>
+                    <MenuItem value='OCR'>OCR</MenuItem>
+                    <MenuItem value='Edexcel'>Edexcel</MenuItem>
+                    <MenuItem value='WJEC'>WJEC</MenuItem>
+                    <MenuItem value='CCEA'>CCEA</MenuItem>
+                    <MenuItem value='Other'>Other</MenuItem>
                   </Select>
                 </FormControl>
                 <FormControl fullWidth>

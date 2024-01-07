@@ -6,12 +6,14 @@ import { SearchOutlined } from '@mui/icons-material'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
 import {setFilters} from '../../store/search'
+import { getPositionFromPostcode } from '../../utils'
+import SweetAlert from "sweetalert2"
 
 const Home = () => {
   const dispatch = useDispatch()
 
-  const [level, setLevel] = useState('');
-  const [location, setLocation] = useState('');
+  const [level, setLevel] = useState(-1);
+  const [location, setLocation] = useState(-1);
   const [postcode, setPostcode] = useState('');
   const [postcodeError, setPostcodeError] = useState(false)
   const handleLevelChange = (e) => {
@@ -21,22 +23,24 @@ const Home = () => {
     setLocation(e.target.value)
   }
   const navigate = useNavigate();
-  const search = () => {
+  const search = async () => {
     const defaultFilters = {
       level: -1,
       distance: 30,
       gender: -1,
-      isOnline: true,
+      isOnline: -1,
       price: [0, 100],
       postcode : '',
+      latitude: -1,
+      longitude: -1,
       loadSize : 1
     }
-    if (level !== '') defaultFilters['level'] = parseInt(level)
-    if (location !== '') {
+    if (level > -1) defaultFilters['level'] = parseInt(level)
+    if (location > -1) {
       if (location === 0) {
-        defaultFilters['isOnline'] = true
+        defaultFilters['isOnline'] = 1
       } else {
-        defaultFilters['isOnline'] = false
+        defaultFilters['isOnline'] = 0
         defaultFilters['distance'] = 10 * (location - 1)
         if (postcode.trim() === '') {
           setPostcodeError(true)
@@ -44,13 +48,37 @@ const Home = () => {
         } else {
           setPostcodeError(false)
           defaultFilters["postcode"] = postcode.trim()
+          const isPostcodeValid = await getPositionFromPostcode(defaultFilters["postcode"])
+          if (isPostcodeValid.ok < 1) {
+            setPostcodeError(true)
+            SweetAlert.fire({
+              imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+              imageHeight: '100px',
+              title: 'Oops...',
+              text: 'Your postcode is not valid, please input valid postcode.',
+              confirmButtonColor: '#0099FF',
+            });
+            return
+          } else {
+            defaultFilters['latitude'] = isPostcodeValid.position.latitude
+            defaultFilters['longitude'] = isPostcodeValid.position.longitude
+          }
         }
       }
     }
     dispatch(setFilters(defaultFilters))
-    let params = new URLSearchParams();
-    params.append('searching', true)
-    navigate('/search?' + params.toString());
+    let filterParams = {};
+    if (defaultFilters.level > -1) filterParams.level = level;
+    if (defaultFilters.isOnline > -1) filterParams.option = defaultFilters.isOnline;
+    if (defaultFilters.isOnline === 0) {
+      filterParams.distance = defaultFilters.distance;
+      filterParams.postcode = defaultFilters.postcode;
+    }
+    
+    const params = new URLSearchParams(filterParams);
+    const url = '/search?' + params.toString();
+    console.log(url);
+    navigate(url);
   };
 
   return (
@@ -69,7 +97,7 @@ const Home = () => {
               <Select
                 labelId="demo-simple-select-label"
                 id="demo-simple-select"
-                value={level}
+                value={level < 0 ? '' : level}
                 label="Maths Level"
                 onChange={handleLevelChange}
               >
@@ -87,7 +115,7 @@ const Home = () => {
               <Select
                 labelId="demo-simple-select-label"
                 id="demo-simple-select"
-                value={location}
+                value={location < 0 ? '' : location}
                 label="Location"
                 onChange={handleLocationChange}
               >

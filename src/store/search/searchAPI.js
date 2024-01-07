@@ -2,8 +2,8 @@ import { API_URL } from "../../api";
 import axios from "axios";
 
 export const fetchTutors = async (params) => {
-  return null
-  // return await axios.put(`${API_URL}/api/profile/uploadAvatar`, formData)
+  // return null
+  return await axios.get(`${API_URL}/api/teachers/search`, params)
 }
 
 export const fetchMoreTutors = async () => {
