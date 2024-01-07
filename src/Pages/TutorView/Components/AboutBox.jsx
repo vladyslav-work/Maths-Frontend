@@ -1,8 +1,7 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 
-const AboutBox = () => {
-  const { about } = useSelector(state => state.tutorView)
+const AboutBox = (props) => {
+  const { about } = props.tutor
 
   return (
 

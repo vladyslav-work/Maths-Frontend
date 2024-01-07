@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
+import React, {  useState } from 'react';
 import { LocationOnOutlined, EmailOutlined, PhoneOutlined, ComputerOutlined, PersonOutlined } from '@mui/icons-material';
 import { useSelector } from 'react-redux';
 // import { LinkedIn, Twitter, Web, Instagram, Facebook } from '@mui/icons-material';
 
-const MainBox = () => {
+const MainBox = (props) => {
+  const { tutor } = props
   const [showNumber, setShowNumber] = useState(false)
-
-  const { firstName, lastName, avatar, location, price, title, email, phone, level, gender, qualifications, socialLinks, isOnline } = useSelector(state => state.tutorView)
+  const { user, avatar, location, price, title, email, phone, level, gender, qualifications, socialLinks, isOnline } = tutor
+  const { firstName, lastName } = user
   const { levelNames } = useSelector(state => state.main)
   const qualificationsArray = Object.keys(qualifications).filter(qualification => qualifications[qualification] > 0)
   const costText = value => `\u00A3${value}`;
@@ -35,16 +36,13 @@ const MainBox = () => {
               <div className='grey'>{isOnline ? (<span className="info-item grey"><ComputerOutlined /> Online</span>) : (<span className="info-item grey"><PersonOutlined /> Face To Face</span>)}</div>
             </div>
           </div>
-
-
-
           <div className="info">
-            <div className="info-item grey"><LocationOnOutlined /> {location}</div>
-            <div className="info-item grey"><EmailOutlined /> {email}</div>
-            <div className="info-item grey">
+            {location && <div className="info-item grey"><LocationOnOutlined /> {location}</div>}
+            {email && email.length > 0 && <div className="info-item grey"><EmailOutlined /> {email}</div>}
+            {phone && phone.length > 0 &&  <div className="info-item grey">
               <PhoneOutlined />
               {showNumber ? <span>{phone}</span> : <span className='click' onClick={() => setShowNumber(true)}>Show number</span>}
-            </div>
+            </div>}
           </div>
           <div className="info">
             <div className="info-item">Tutoring: <strong>{levelNames[level]}</strong></div>

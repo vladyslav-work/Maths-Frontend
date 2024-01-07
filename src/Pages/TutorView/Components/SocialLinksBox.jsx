@@ -1,9 +1,8 @@
 import React from 'react';
 import { Instagram, Twitter, LinkedIn, Web, Facebook } from '@mui/icons-material';
-import { useSelector } from 'react-redux';
 
-const SocialLinksBox = () => {
-  const { socialLinks } = useSelector(state => state.tutorView)
+const SocialLinksBox = (props) => {
+  const { socialLinks } = props.tutor
   const count = socialLinks ? Object.keys(socialLinks).filter(key => socialLinks[key]).length : 0
 
   return (

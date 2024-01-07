@@ -3,7 +3,8 @@ import { SendOutlined } from '@mui/icons-material';
 import Textarea from '../../../Components/TextArea';
 import { Button } from '@mui/material';
 
-const MessageBox = () => {
+const MessageBox = (props) => {
+  const { tutor } = props
   const [message, setMessage] = useState('')
 
   return (

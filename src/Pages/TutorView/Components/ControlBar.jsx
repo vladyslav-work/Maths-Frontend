@@ -3,7 +3,8 @@ import { KeyboardBackspace, NavigateBefore, NavigateNext } from  '@mui/icons-mat
 import './ControlBar.css'
 import { useNavigate } from 'react-router-dom';
 
-const ControlBar = () => {
+const ControlBar = (props) => {
+  const { tutor } = props
   const navigate= useNavigate()
   const backToSearch = () => {
     let params = new URLSearchParams();
