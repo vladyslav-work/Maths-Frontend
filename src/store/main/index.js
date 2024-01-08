@@ -84,7 +84,10 @@ const mainSlice = createSlice({
         success: 0,
         message: ''
       }
-    })
+    }),
+    setUser: (state, action) => {
+      return {...state, ...action.payload}
+    }
   },
   extraReducers: (builder) => builder
     .addCase(signup.pending, (state) => ({ ...state, signup: { success: 0, waiting: true, message: '' } }))
@@ -118,6 +121,6 @@ const mainSlice = createSlice({
     }))
 });
 
-export const { initLogin, initSignup } = mainSlice.actions;
+export const { initLogin, initSignup, setUser } = mainSlice.actions;
 
 export default mainSlice.reducer;
