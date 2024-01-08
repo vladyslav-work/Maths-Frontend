@@ -6,16 +6,18 @@ import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../../store/main';
 import { initProfile } from '../../store/setProfile';
 import { Badge } from '@mui/material';
+import { API_URL } from '../../api';
 // import userAvatar from '../../assets/User-avatar.svg.png'
 
 const Navbar = () => {
   const isAuth = useSelector(state => !!state.main.userId)
-  const { firstName, lastName, avatar, gender } = useSelector(state => state.main)
+  const { firstName, lastName } = useSelector(state => state.main)
+  const { avatar, gender } = useSelector(state => state.profile.user)
+  const unreadMessageCount = useSelector( state => state.profile.messages.filter(message => !message.read).length)
   const fullName = isAuth ? `${firstName.charAt(0).toUpperCase() + firstName.slice(1)} ${lastName.length > 0 ? lastName.charAt(0).toUpperCase() + '.' : ''}` : '';
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
   const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
-
   const [menuOpen, setMenuOpen] = useState(false);
 
   const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -24,7 +26,6 @@ const Navbar = () => {
   useEffect(() => {
     // Attach event listener to document body for clicking outside the profileMenu
     const handleOutsideClick = (event) => {
-      console.log('outside');
       if (profileMenuRef.current && !profileMenuRef.current.contains(event.target)) {
         setShowProfileMenu(false);
       }
@@ -73,12 +74,12 @@ const Navbar = () => {
           {isAuth
             ? <li className='profile' onClick={handleClick} ref={profileMenuRef}>
               <span className='name'><strong>Nicholas teacher</strong></span>
-              <div className='avatar' style={{ backgroundImage: `url(${avatar ?? defaultAvatar})` }}></div>
+              <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${API_URL}${avatar}` : defaultAvatar})` }}></div>
               {showProfileMenu && (<div className="profile-menu" >
                 <ul>
                   <li><Link to="/dashboard">{fullName}</Link></li>
                   <hr />
-                  <li><Link to='/dashboard'><Badge badgeContent={3} color='error'>Dashboard</Badge></Link></li>
+                  <li><Link to='/dashboard'>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</Link></li>
                   <li><Link to='/' onClick={() => {
                     logoutHandle()
                   }}>Logout</Link></li>
@@ -113,7 +114,7 @@ const Navbar = () => {
         <ul>
           {isAuth && <li className='full-name'>
             <Link className="nav-item" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <div className='avatar' style={{ backgroundImage: `url(${avatar ?? defaultAvatar})`, display: 'inline-block', justifyContent: 'flex-start' }}></div> {fullName}
+              <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${API_URL}${avatar}` : defaultAvatar})`, display: 'inline-block', justifyContent: 'flex-start' }}></div> {fullName}
             </Link>
           </li>}
           <li>
@@ -124,7 +125,7 @@ const Navbar = () => {
           {isAuth && <>
             <li>
               <Link className="nav-item" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)}>
-                <span><Badge badgeContent={4} color='error'>Dashboard</Badge></span>
+                <span>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</span>
               </Link>
             </li>
           </>}

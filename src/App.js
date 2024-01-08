@@ -5,7 +5,7 @@ import Navbar from './Pages/Navbar/Navbar';
 import Routing from './Pages/Routes';
 import { useDispatch, useSelector } from 'react-redux';
 import { getCurrentUser } from './store/main';
-import { getMyProfile } from './store/setProfile';
+import { getMyProfile, getMyMessages } from './store/setProfile';
 
 function App() {
   const isAuth = useSelector(state => !!state.main.userId)
@@ -17,6 +17,7 @@ function App() {
   useEffect(() => {
     if (isAuth) {
       dispatch(getMyProfile())
+      dispatch(getMyMessages())
     }
   }, [dispatch, isAuth])
   return (

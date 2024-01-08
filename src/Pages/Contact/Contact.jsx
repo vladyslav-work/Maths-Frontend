@@ -28,7 +28,7 @@ const Contact = () => {
           imageUrl: 'https://pixlok.com/wp-content/uploads/2021/12/Green-Tick-Icon-SVG-03vd.png',
           imageHeight: '100px',
           title: 'Thank you for your message.',
-          html: 'I will respond to you as soon as I can.',
+          html: 'We will respond to you as soon as possible.',
           // text: ' I will respond to you as soon as I can.   ---Meera Vasudeva---',
           width: 600,
           confirmButtonColor: '#0099FF',

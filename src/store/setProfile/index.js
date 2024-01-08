@@ -30,6 +30,25 @@ export const submitProfile = createAsyncThunk('profile/submit', async (profile, 
   }
 })
 
+export const getMyMessages = createAsyncThunk('profile/getMyMessage', async (_, { rejectWithValue }) => {
+  try {
+    const response = await profileAPI.getMyMessages()
+    return response.data
+  } catch (error) {
+    console.log(error);
+    rejectWithValue(error.response?.data)
+  }
+})
+
+export const readMessages = createAsyncThunk('profile/readMessages', async (_, { rejectWithValue }) => {
+  try {
+    const response = await profileAPI.readMessages()
+    return response.data
+  } catch (error) {
+    console.log(error);
+    rejectWithValue(error.response?.data)
+  }
+})
 
 const initialState = {
   information: {
@@ -90,7 +109,7 @@ const initialState = {
   },
   message: '',
   success: 0,
-  messages: ['webqnerqvr\naegawehaweh\naweghweh\nwehwehjwehjwejwehj\nwehjwejwej\nwehwehweh\nwehwejwejejwejwejqhqhewbqrneth', 'webqnerqvr\naegawehaweh\naweghweh\nwehwehjwehjwejwehj\nwehjwejwej\nwehwehweh\nwehwejwejejwejwejqhqhewbqrneth', 'webqnerqvr\naegawehaweh\naweghweh\nwehwehjwehjwejwehj\nwehjwejwej\nwehwehweh\nwehwejwejejwejwejqhqhewbqrneth']
+  messages: []
 }
 
 const setProfileReducer = createSlice({
@@ -137,6 +156,10 @@ const setProfileReducer = createSlice({
     },
     setPosition: (state, action) => {
       state.information = { ...state.information, ...action.payload }
+    },
+    deleteMessages: (state, action) => {
+      console.log(action.payload);
+      state.messages = state.messages.filter(message => action.payload.findIndex( id => id === message._id) < 0)
     }
   },
   extraReducers: (builder) => {
@@ -153,9 +176,18 @@ const setProfileReducer = createSlice({
         return { ...state, user: { ...state.user, ...action.payload }, success: 1, message: "Your profile is submitted successfully. Your account is live now." }
       })
       .addCase(submitProfile.rejected, (state, action) => ({ ...state, success: -1, message: action.payload?.message || "Your profile submit failed. Please try again." }))
+      .addCase(getMyMessages.fulfilled, (state, action) => ({
+        ...state, messages: action.payload
+      }))
+      .addCase(readMessages.fulfilled, (state, action) => {
+        state.messages = state.messages.map(message => {
+          message.read = true;
+          return message
+        })
+      })
   }
 });
 
-export const { nextStep, backStep, setLevel, setExam, setPrice, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setIsOnline, setDistance, setPostcode, setPublish, setIsAgency, setAvatar, initProfile, setSuccess, initInformation, setPosition } = setProfileReducer.actions;
+export const { nextStep, backStep, setLevel, setExam, setPrice, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setIsOnline, setDistance, setPostcode, setPublish, setIsAgency, setAvatar, initProfile, setSuccess, initInformation, setPosition, deleteMessages } = setProfileReducer.actions;
 
 export default setProfileReducer.reducer;
