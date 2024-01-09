@@ -12,6 +12,7 @@ import Contact from './Contact/Contact';
 import TutorView from './TutorView/TutorView';
 import DashBoard from './Dashboard/Dashboard';
 import { useSelector } from 'react-redux';
+import Billing from './Billing/Billing';
 
 // import axios from 'axios';
 
@@ -53,6 +54,14 @@ const Routing = () => {
         element={
           <ProtectedRoute isAuthenticated={isAuth} redirect={currentURL}>
             <DashBoard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/billing"
+        element={
+          <ProtectedRoute isAuthenticated={isAuth} redirect={currentURL}>
+            <Billing />
           </ProtectedRoute>
         }
       />
