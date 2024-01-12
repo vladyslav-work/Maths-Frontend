@@ -4,7 +4,7 @@ import mainAPI from './mainAPI';
 const initialState = {
   userId: null,
   email: null,
-  avatar: null,
+  billedAt: null,
   firstName: null,
   lastName: null,
   gender: null,
@@ -87,6 +87,9 @@ const mainSlice = createSlice({
     }),
     setUser: (state, action) => {
       return {...state, ...action.payload}
+    },
+    setBilledAt : (state, action) => {
+      state.billedAt = action.payload
     }
   },
   extraReducers: (builder) => builder
@@ -121,6 +124,6 @@ const mainSlice = createSlice({
     }))
 });
 
-export const { initLogin, initSignup, setUser } = mainSlice.actions;
+export const { initLogin, initSignup, setUser, setBilledAt } = mainSlice.actions;
 
 export default mainSlice.reducer;

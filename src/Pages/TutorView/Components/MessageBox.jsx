@@ -16,7 +16,7 @@ const MessageBox = (props) => {
     if (message.trim().length === 0) {
       console.log('222');
       SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'Your message is empty, please input your message.',
@@ -32,7 +32,7 @@ const MessageBox = (props) => {
       const userName = `${capitalize(tutor.user.firstName)} ${capitalize(tutor.user.lastName)}`;
       SweetAlert.fire({
         // position: 'top-end',
-        imageUrl: 'https://pixlok.com/wp-content/uploads/2021/12/Green-Tick-Icon-SVG-03vd.png',
+        imageUrl: '/assets/success-icon.png',
         imageHeight: '100px',
         title: 'Success',
         html: `Your message is sent successfully to ${userName}.`,
@@ -46,7 +46,7 @@ const MessageBox = (props) => {
     }).catch(err => {
       console.log(err);
       SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: err?.response?.message || 'Message send failed, please try again.',

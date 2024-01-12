@@ -18,7 +18,7 @@ const Step1 = (props) => {
   const next = () => {
     if (exam < 0) {
       SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'Please select the exam board you can teach.',

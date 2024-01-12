@@ -9,6 +9,8 @@
   margin-bottom: 1rem;
   cursor: pointer;
   gap: 1rem;
+  position: relative;
+  overflow: hidden;
 }
 
 .my-profile .avatar {
@@ -37,7 +39,7 @@
   float: right;
   display: flex;
   flex-direction: column;
-  align-items: end;
+  align-items: flex-end;
 }
 
 .my-profile .right-side .price {
@@ -47,6 +49,21 @@
 
 .my-profile .main-text {
   text-transform: capitalize;
+}
+
+.my-profile .billed {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateX(-38%) translateY(10px) rotateZ(-45deg);
+  width: 300px;
+  padding: 1rem;
+  text-align: center;
+  color: white;
+  font-weight: 500;
+  background-color: #0262C2;
+  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.5);
+  z-index: 99;
 }
 
 .my-profile .main-text .title{

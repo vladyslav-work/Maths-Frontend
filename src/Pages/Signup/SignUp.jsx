@@ -18,7 +18,7 @@ const SignUp = () => {
     if (success > 0) {
       SweetAlert.fire({
         // position: 'top-end',
-        imageUrl: 'https://pixlok.com/wp-content/uploads/2021/12/Green-Tick-Icon-SVG-03vd.png',
+        imageUrl: '/assets/success-icon.png',
         imageHeight: '100px',
         title: 'Thank you for your signup.',
         html: 'I will send you an email for verification',
@@ -33,7 +33,7 @@ const SignUp = () => {
     if (success < 0) {
       SweetAlert.fire({
         imageUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+          '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         // text: 'Your message could not be sent!',
@@ -55,7 +55,7 @@ const SignUp = () => {
     if(waiting) return;
     if (user.firstName.trim().length <= 0) {
       return SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'First Name is Required',
@@ -64,7 +64,7 @@ const SignUp = () => {
     }
     if (user.lastName.trim().length <= 0) {
       return SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'Last Name is Required',
@@ -73,7 +73,7 @@ const SignUp = () => {
     }
     if (user.email.trim() === '') {
       return SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'Email is Required',
@@ -82,7 +82,7 @@ const SignUp = () => {
     }
     if ((!/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(user?.email.trim()))) {
       return SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'You are writing invalid email address!',
@@ -91,7 +91,7 @@ const SignUp = () => {
     }
     if (user.password.trim() === '') {
       return SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'Password is Required',
@@ -100,7 +100,7 @@ const SignUp = () => {
     }
     if (user.password.trim().length < 6) {
       return SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'Password length have to be longer than 6',

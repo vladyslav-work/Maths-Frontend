@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./Billing.css"
 import CircleSvg from '../../assets/images/circle-container.svg'
 import { TextField, InputAdornment, Checkbox } from "@mui/material";
@@ -6,13 +6,19 @@ import { CreditCard } from "@mui/icons-material";
 import { IMaskInput } from 'react-imask';
 import CountrySelect from "../../Components/CountrySelect";
 import { LoadingButton } from '@mui/lab'
+import axios from "axios";
+import { API_URL } from "../../api";
+import SweetAlert from 'sweetalert2';
+import { useDispatch } from "react-redux";
+import { setBilledAt } from "../../store/main";
+import { useNavigate } from "react-router-dom";
 
 const TextMaskCustom0 = React.forwardRef(function TextMaskCustom(props, ref) {
   const { onChange, ...other } = props;
   return (
     <IMaskInput
       {...other}
-      mask="#### #### #### #### ####"
+      mask="#### #### #### ####"
       definitions={{
         '#': /[0-9]/,
       }}
@@ -60,14 +66,121 @@ const Billing = () => {
   const [error, setError] = useState({})
   const [name, setName] = useState('')
   const [card, setCard] = useState('')
-  const [MM_YY, setMM_YY] = useState('')
-  const [CVC, setCVC] = useState('')
+  const [expire, setExpire] = useState('')
+  const [cvc, setCvc] = useState('')
   const [country, setCountry] = useState('GB')
   const [accept, setAccept] = useState(false)
 
-  const handleClick = () => {
+  const handleError = () => {
+    let newError = {}
+    console.log(card);
+    const body = {
+      card : card.replace(/ /g, ''),
+      expire : expire.replace(/\//g, ''),
+      cvc
+    }
+     card.replace(/ /g, '')
+    if (name.trim().length === 0) newError.name = 'Please input your name'
+    if (body.card.trim().length !== 16) newError.card = 'Please input valid card number'
+    if (body.card.trim().length === 0) newError.card = 'Please input your name'
+    if (body.expire.trim().length === 0) newError.expire = 'Please input your name'
+    else if (body.expire.trim().length !== 4) newError.expire = 'Please input valid value'
+    else {
+      // Get the current date
+      const currentDate = new Date();
+      const currentMonth = currentDate.getMonth() + 1; // January is represented by 0, so we add 1 to get the actual month number
+      const currentYear = currentDate.getFullYear();
 
+      // Convert the expire value into month and year
+      const expire_month = parseInt(body.expire.trim().slice(0, 2));
+      const expire_year = 2000 + parseInt(body.expire.trim().slice(2));
+
+      // Check if the expiration date is before the current date
+      const isExpired = (expire_year < currentYear) || (expire_year === currentYear && expire_month < currentMonth);
+
+      if (expire_month < 1 || expire_month > 12 || isExpired) newError.expire = 'Please input valid value'
+
+    }
+    if (body.cvc.trim().length < 3) newError.cvc = 'Please input valid value'
+    if (body.cvc.trim().length === 0) newError.cvc = 'Please input your name'
+    setError(newError)
+    console.log(newError);
+    if (Object.keys(newError).length > 0) return null
+    return body
   }
+
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+
+  const handleClick = () => {
+    const body = handleError()
+    if(!body) return
+    const expire_month = parseInt(body.expire.trim().slice(0, 2));
+    const expire_year = 2000 + parseInt(body.expire.trim().slice(2));
+    window.Stripe.card.createToken(
+      {
+        number: body.card,
+        exp_month: expire_month,
+        exp_year: expire_year,
+        cvc: body.cvc
+      },
+      (status, response) => {
+        if (status === 200) {
+          charge(response);
+        }
+      }
+    );
+  }
+
+  const charge = (cardResponse) => {
+    console.log(cardResponse);
+    axios
+      .post(API_URL + "/api/billings/", { token: cardResponse?.id })
+      .then((res) => {
+        dispatch(setBilledAt(res.data.billedAt))
+        SweetAlert.fire({
+          // position: 'top-end',
+          imageUrl: '/assets/success-icon.png',// https://pixlok.com/wp-content/uploads/2021/12/Green-Tick-Icon-SVG-03vd.png
+          imageHeight: '100px',
+          title: 'Checkout successful!',
+          html: 'Your account will be active for one year!',
+          width: 600,
+          confirmButtonColor: '#0099FF',
+          customClass: {
+            icon: 'no-before-icon',
+          },
+        })
+        navigate('/dashboard')
+      })
+      .catch((err) => {
+        console.log(err);
+        SweetAlert.fire({
+          imageUrl: '/assets/error-icon.png', // https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png
+          imageHeight: '100px',
+          title: 'Checkout failed',
+          text: err.response?.data?.message || 'Please input valid information.',
+          confirmButtonColor: '#0099FF',
+        });
+      });
+  };
+
+  useEffect(() => {
+    loadStripe();
+  }, []);
+
+  const loadStripe = () => {
+    console.log('process.env.REACT_APP_STRIPE_PUBLIC_KEY', process.env.REACT_APP_STRIPE_PUBLIC_KEY);
+    if (!window.document.getElementById("stripe-script")) {
+      var s = window.document.createElement("script");
+      s.id = "stripe-script";
+      s.type = "text/javascript";
+      s.src = "https://js.stripe.com/v2/";
+      s.onload = () => {
+        window["Stripe"].setPublishableKey(process.env.REACT_APP_STRIPE_PUBLIC_KEY);
+      };
+      window.document.body.appendChild(s);
+    }
+  };
 
   return <div className="billing-container">
     <div className="page-title">
@@ -84,7 +197,7 @@ const Billing = () => {
             <div className="description-center">
               <div>
                 <p>For teacher</p>
-                <p className="dollar-28">$28</p>
+                <p className="dollar-28">£19.99</p>
                 <p className="per-year">per year</p></div>
             </div>
           </div>
@@ -94,11 +207,11 @@ const Billing = () => {
         <div className="form">
           <div className="form-control">
             <div className="label">Card holder name</div>
-            <TextField variant="outlined" hiddenLabel style={{ margin: '0' }} onChange={(e) => setName(e.target.value)} placeholder='First and last name' error={error['name']} value={name} fullWidth id="billing-name" />
+            <TextField variant="outlined" hiddenLabel style={{ margin: '0' }} onChange={(e) => setName(e.target.value)} placeholder='First and last name' error={!!error['name']} value={name} fullWidth id="billing-name" />
           </div>
           <div className="form-control">
             <div className="label">Card details</div>
-            <TextField variant="outlined" hiddenLabel style={{ margin: '0' }} onChange={(e) => setCard(e.target.value)} placeholder='Card number' error={error['name']} value={card} fullWidth id="billing-card" InputProps={{
+            <TextField variant="outlined" hiddenLabel style={{ margin: '0' }} onChange={(e) => setCard(e.target.value)} placeholder='Card number' error={!!error['card']} value={card} fullWidth id="billing-card" InputProps={{
               startAdornment: <InputAdornment position="start"><CreditCard /></InputAdornment>,
               inputComponent: TextMaskCustom0,
             }} />
@@ -106,10 +219,10 @@ const Billing = () => {
               display: "flex",
               justifyContent: 'center', width: '100%', gap: '1rem'
             }}>
-              <TextField variant="outlined" hiddenLabel style={{ margin: '0', flex: 1 }} onChange={(e) => setMM_YY(e.target.value)} placeholder='MM/YY' error={error['name']} value={MM_YY} id="billing-card" InputProps={{
+              <TextField variant="outlined" hiddenLabel style={{ margin: '0', flex: 1 }} onChange={(e) => setExpire(e.target.value)} placeholder='MM/YY' error={!!error['expire']} value={expire} id="billing-card" InputProps={{
                 inputComponent: TextMaskCustom,
               }} />
-              <TextField variant="outlined" hiddenLabel style={{ margin: '0', flex: 1 }} onChange={(e) => setCVC(e.target.value)} placeholder='CVC' error={error['name']} value={CVC} id="billing-card" InputProps={{
+              <TextField variant="outlined" hiddenLabel style={{ margin: '0', flex: 1 }} onChange={(e) => setCvc(e.target.value)} placeholder='cvc' error={!!error['cvc']} value={cvc} id="billing-card" InputProps={{
                 inputComponent: TextMaskCustom1,
               }} />
             </div>
@@ -119,7 +232,7 @@ const Billing = () => {
             <CountrySelect value={country} onChange={e => setCountry(e.target.value)} style={{ width: '100%' }} />
           </div>
           <div className="form-control plan">
-            <p className="per-year">28 per year</p>
+            <p className="per-year">£19.99 per year</p>
             <p className="tutor-plan">Tutor Plan</p>
           </div>
           <div className="form-control">

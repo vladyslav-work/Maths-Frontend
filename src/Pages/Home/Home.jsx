@@ -55,7 +55,7 @@ const Home = () => {
           if (isPostcodeValid.ok < 1) {
             setPostcodeError(true)
             SweetAlert.fire({
-              imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+              imageUrl: '/assets/error-icon.png',
               imageHeight: '100px',
               title: 'Oops...',
               text: 'Your postcode is not valid, please input valid postcode.',
@@ -88,7 +88,7 @@ const Home = () => {
     axios.post(`${API_URL}/api/users/verify`, { token }).then((response) => {
       SweetAlert.fire({
         // position: 'top-end',
-        imageUrl: 'https://pixlok.com/wp-content/uploads/2021/12/Green-Tick-Icon-SVG-03vd.png',
+        imageUrl: '/assets/success-icon.png',
         imageHeight: '100px',
         title: 'Success!',
         html: 'Your email verification succeeded.',
@@ -102,7 +102,7 @@ const Home = () => {
       dispatch(setUser(response.data))
     }).catch(err => {
       SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: err.response?.message || 'Your verification code is not valid, please sign up again.',

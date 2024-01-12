@@ -41,7 +41,7 @@ const Step2 = (props) => {
   const next = async () => {
     if (isOnline < 0) {
       SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'Please select your private tutoring options.',
@@ -52,7 +52,7 @@ const Step2 = (props) => {
     if (isOnline === 0) {
       if (postcode.trim().length === 0) {
         SweetAlert.fire({
-          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+          imageUrl: '/assets/error-icon.png',
           imageHeight: '100px',
           title: 'Oops...',
           text: 'Please input your postcode.',
@@ -63,7 +63,7 @@ const Step2 = (props) => {
       const result = await getPositionFromPostcode(postcode)
       if (result.ok <= 0) {
         SweetAlert.fire({
-          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+          imageUrl: '/assets/error-icon.png',
           imageHeight: '100px',
           title: 'Oops...',
           text: 'Your postcode is not valid. Please input correct postcode!',

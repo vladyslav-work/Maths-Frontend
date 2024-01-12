@@ -63,7 +63,7 @@ const TutorView = (props) => {
         let result = getPositionFromPostcode(paramsPostcode)
         if (result < 1) {
           SweetAlert.fire({
-            imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+            imageUrl: '/assets/error-icon.png',
             imageHeight: '100px',
             title: 'Oops...',
             text: 'Your postcode is not valid, please use valid postcode.',
@@ -75,7 +75,7 @@ const TutorView = (props) => {
         filterParams.longitude = result.position.longitude
       } catch (error) {
         SweetAlert.fire({
-          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+          imageUrl: '/assets/error-icon.png',
           imageHeight: '100px',
           title: 'Oops...',
           text: 'Your postcode is not valid, please use valid postcode.',
@@ -88,7 +88,7 @@ const TutorView = (props) => {
     }
     if (filterParams.isOnline === 0 && !filterParams.latitude) {
       SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'Please input your postcode',

@@ -4,6 +4,7 @@ import { Button } from "@mui/material";
 import './TutorBox.css'
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { API_URL } from "../../../../api";
 
 const TutorBox = (props) => {
   const navigate = useNavigate()
@@ -14,7 +15,10 @@ const TutorBox = (props) => {
   const costText = value => `\u00A3${value}`;
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
-  const userAvatar = gender === 1 ? femaleAvatar : maleAvatar
+  const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
+  const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
+
+
   const [readMoreAbout, setReadMoreAbout] = useState(false)
   const cutAbout = about.slice(0, 100)
   const handleReadMore = (e, value) => {
@@ -25,7 +29,7 @@ const TutorBox = (props) => {
   return (
     <div className="tutor-box bd-grey">
       <div className="avatar">
-        <img src={avatar ?? userAvatar} alt="" />
+      <div class="image" style={{backgroundImage: `url(${userAvatar})`}}></div>
       </div>
       <div className="description">
         <div className="tutor-header">

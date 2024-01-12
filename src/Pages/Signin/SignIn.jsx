@@ -31,7 +31,7 @@ const SignIn = () => {
     if(waiting) return;
     if (user.email.trim() === '') {
       return SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'Email is Required',
@@ -41,7 +41,7 @@ const SignIn = () => {
     
     if (!(/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(user?.email.trim()))) {
       return SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'You are writing invalid email address!',
@@ -50,7 +50,7 @@ const SignIn = () => {
       } 
     if (user.password.trim() === '') {
       return SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'Password is Required',
@@ -74,7 +74,7 @@ const SignIn = () => {
     if (success < 0) {
       SweetAlert.fire({
         imageUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+          '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         // text: 'Your message could not be sent!',

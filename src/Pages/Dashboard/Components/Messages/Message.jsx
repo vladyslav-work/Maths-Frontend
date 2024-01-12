@@ -24,7 +24,7 @@ const Message = (props) => {
     }).catch(err => {
       console.log(err);
       SweetAlert.fire({
-        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flat_cross_icon.svg/512px-Flat_cross_icon.svg.png',
+        imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
         text: err.response?.data?.message || 'Message delete failed.',

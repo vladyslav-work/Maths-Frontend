@@ -20,7 +20,7 @@ const MyProfile = (props) => {
   }
   const navigate = useNavigate()
   const { avatar, location, about, price, qualifications, title, isOnline, gender, links, email, phone, level, _id } = useSelector(state => state.profile.user)
-  const { firstName, lastName } = useSelector(state => state.main)
+  const { firstName, lastName, billedAt, createdAt } = useSelector(state => state.main)
   const { levelNames } = useSelector(state => state.main)
   const qualificationArray = Object.keys(qualifications).filter(key => qualifications[key] > 0)
   const availableLinkObject = {}
@@ -28,9 +28,31 @@ const MyProfile = (props) => {
   const costText = value => `\u00A3${value}`;
   const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
   const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
-  console.log('_id', _id);
+
+  let mark = ''
+
+  if (billedAt) {
+    // Convert the billedAt value into a Date object (assuming billedAt is in a valid date format)
+    const billedAtDate = new Date(billedAt);
+    const oneYearAgo = new Date();
+    oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+    // Check if billedAt is before one year ago
+    const isExpired = billedAtDate < oneYearAgo;
+    mark = isExpired ? 'Expired' : 'Paid';
+  } else {
+    // Convert the createdAt value into a Date object (assuming createdAt is in a valid date format)
+    const createdAtDate = new Date(createdAt);
+    const threeMonthsAgo = new Date();
+    threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+    // Check if createdAt is before three months ago
+    const isExpired = createdAtDate < threeMonthsAgo;
+    mark = isExpired ? 'Expired' : 'Trial';
+  }
+
+
   return (
     <div className="my-profile bd-grey">
+      <div className="billed" style={{backgroundColor: mark !== 'Expired' ? '#0262C2' : '#e2ad00'}}>{mark}</div>
       <div className="avatar">
         <div className="image" style={{backgroundImage: `url(${userAvatar})`}}></div>
         <div className="button"><Button variant="contained" style={{ textWrap: 'nowrap' }} onClick={() => navigate('/profile')} className="bg-blue">{_id ? 'Edit' : 'Add'}</Button></div>
