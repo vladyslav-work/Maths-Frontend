@@ -36,7 +36,7 @@ const Home = () => {
       postcode: '',
       latitude: -1,
       longitude: -1,
-      loadSize: 1
+      load: 1
     }
     if (level > -1) defaultFilters['level'] = parseInt(level)
     if (location > -1) {

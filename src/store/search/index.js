@@ -10,7 +10,7 @@ const initialState = {
     isOnline: 1,
     price: [0, 100],
     postcode: '',
-    loadSize: 1,
+    load: 1,
     latitude: -1,
     longitude: -1,
     exam: '',
@@ -58,8 +58,8 @@ const searchSlice = createSlice({
     setGender: (state, action) => ({ ...state, filters: { ...state.filters, gender: action.payload } }),
     setDistance: (state, action) => ({ ...state, filters: { ...state.filters, distance: action.payload } }),
     loadMore: (state) => {
-      const newFilters = { ...state.filters, loadSize: state.filters.loadSize + 1 }
-      fetchMoreTutors({filters: newFilters, tutor_ids: state.results.map(tutor => tutor._id)})
+      const newFilters = { ...state.filters, load: state.filters.load + 1 }
+      fetchMoreTutors({filters: newFilters, tutorIds: state.results.map(tutor => tutor._id)})
       return { ...state, filters: newFilters, loading: true }
     }
   },

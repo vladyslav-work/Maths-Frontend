@@ -25,7 +25,7 @@ const FilterBox = () => {
         isOnline: 1,
         price: [0, 100],
         postcode: '',
-        loadSize: 1,
+        load: 1,
         latitude: -1,
         longitude: -1,
         exam: '',

@@ -7,12 +7,8 @@ export const fetchTutors = async (params) => {
   return await axios.get(`${API_URL}/api/teachers/search`, {params})
 }
 
-export const fetchMoreTutors = async () => {
-  return axios.get(`${API_URL}/api/profile`)
-}
-
-export const updateProfile = async (profile) => {
-  return axios.post(`${API_URL}/api/profile`, profile)
+export const fetchMoreTutors = async (body) => {
+  return axios.post(`${API_URL}/api/profile/more`, body)
 }
 
 const profileAPI = {
