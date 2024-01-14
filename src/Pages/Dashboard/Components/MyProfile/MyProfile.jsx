@@ -22,7 +22,7 @@ const MyProfile = (props) => {
   const { avatar, location, about, price, qualifications, title, isOnline, gender, links, email, phone, level, _id } = useSelector(state => state.profile.user)
   const { firstName, lastName, billedAt, createdAt } = useSelector(state => state.main)
   const { levelNames } = useSelector(state => state.main)
-  const qualificationArray = Object.keys(qualifications).filter(key => qualifications[key] > 0)
+  const qualificationArray = Object.keys(qualifications).filter(key => qualifications[key] > 0 && key!=='Student')
   const availableLinkObject = {}
   Object.keys(links).filter(key => links[key]).forEach(key => availableLinkObject[key] = links[key])
   const costText = value => `\u00A3${value}`;

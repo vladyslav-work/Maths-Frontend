@@ -2,12 +2,13 @@ import React, { useState } from "react";
 import { ComputerOutlined, LocationOnOutlined, PersonOutlined } from "@mui/icons-material";
 import { Button } from "@mui/material";
 import './TutorBox.css'
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { API_URL } from "../../../../api";
 
 const TutorBox = (props) => {
   const navigate = useNavigate()
+  const locationUrl = useLocation()
   const { tutor } = props;
   const { _id, user, avatar, location, about, price, qualifications, title, isOnline, gender, level } = tutor
   const {firstName, lastName} = user
@@ -17,8 +18,6 @@ const TutorBox = (props) => {
   const femaleAvatar = '/assets/image/user/female.png'
   const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
   const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
-
-
   const [readMoreAbout, setReadMoreAbout] = useState(false)
   const cutAbout = about.slice(0, 100)
   const handleReadMore = (e, value) => {
@@ -26,6 +25,10 @@ const TutorBox = (props) => {
     console.log('true');
     setReadMoreAbout(value)
   }
+  const handleClick = () => {
+    navigate(`/tutor/${_id}${locationUrl.search}`)
+  }
+
   return (
     <div className="tutor-box bd-grey">
       <div className="avatar">
@@ -45,7 +48,7 @@ const TutorBox = (props) => {
               <div className="info-item grey"><LocationOnOutlined /> {location}</div>
             </div>}
           </div>
-          <div className="button"><Button variant="contained" style={{ textWrap: 'nowrap' }} onClick={() => navigate(`/tutor/${_id}`)} className="bg-blue">View Profile</Button></div>
+          <div className="button"><Button variant="contained" style={{ textWrap: 'nowrap' }} onClick={handleClick} className="bg-blue">View Profile</Button></div>
         </div>
         <hr />
         <div className="tutor-body">
@@ -62,11 +65,9 @@ const TutorBox = (props) => {
               <pre style={{ margin: 0, color: '#5A5A5A' }} >{about}</pre> : !readMoreAbout ? <p style={{ margin: '0', color: '#5A5A5A' }}>{cutAbout}... <span className="read-more a blue" onClick={(e) => handleReadMore(e, true)}>Read more</span></p> : <pre style={{ margin: 0, color: '#5A5A5A' }} >{about}<br/><span className="read-more a blue" onClick={(e) => handleReadMore(e, false)}>Read less</span></pre>}
             <pre style={{ margin: '0.5rem 0' }}>Tutoring : <strong>{levelNames[level]}</strong></pre>
             <div className="qualifications">
-              {Object.keys(qualifications).filter(qualification => qualifications[qualification]).map(qualification => (<span key={qualification} className="qualification blue bd-blue">{qualification}</span>))}
+              {Object.keys(qualifications).filter(qualification => qualifications[qualification] && qualification!=='Student').map(qualification => (<span key={qualification} className="qualification blue bd-blue">{qualification}</span>))}
             </div>
           </div>
-
-
         </div>
       </div>
     </div>

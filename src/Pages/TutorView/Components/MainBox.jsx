@@ -1,6 +1,7 @@
 import React, {  useState } from 'react';
 import { LocationOnOutlined, EmailOutlined, PhoneOutlined, ComputerOutlined, PersonOutlined } from '@mui/icons-material';
 import { useSelector } from 'react-redux';
+import { API_URL } from '../../../api';
 // import { LinkedIn, Twitter, Web, Instagram, Facebook } from '@mui/icons-material';
 
 const MainBox = (props) => {
@@ -9,17 +10,18 @@ const MainBox = (props) => {
   const { user, avatar, location, price, title, email, phone, level, gender, qualifications, socialLinks, isOnline } = tutor
   const { firstName, lastName } = user
   const { levelNames } = useSelector(state => state.main)
-  const qualificationsArray = Object.keys(qualifications).filter(qualification => qualifications[qualification] > 0)
+  const qualificationsArray = Object.keys(qualifications).filter(qualification => qualifications[qualification] > 0 && qualification !== 'Student')
   const costText = value => `\u00A3${value}`;
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
-  const userAvatar = gender === 1 ? femaleAvatar : maleAvatar
+  const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
+  const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
   const countLinks = socialLinks ? Object.keys(socialLinks).filter(key => socialLinks[key]).length : 0
   console.log('socialLinks', socialLinks, countLinks);
   return (
     <div className="box main bd-grey">
       <div className="avatar">
-        <img src={avatar ?? userAvatar} alt="" />
+        <div className="image" style={{backgroundImage: `url(${userAvatar})`}}></div>
       </div>
       <div className="description">
         <div className="text">

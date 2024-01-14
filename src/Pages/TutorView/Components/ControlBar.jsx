@@ -1,23 +1,27 @@
 import React from 'react';
-import { KeyboardBackspace, NavigateBefore, NavigateNext } from  '@mui/icons-material'
+import { KeyboardBackspace, NavigateBefore, NavigateNext } from '@mui/icons-material'
 import './ControlBar.css'
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
 const ControlBar = (props) => {
   const { tutor } = props
-  const navigate= useNavigate()
+  const teachers = useSelector(state => state.search.results)
+  const index = teachers.findIndex(teacher => teacher._id === tutor._id)
+  const navigate = useNavigate()
+  const location = useLocation()
   const backToSearch = () => {
-    let params = new URLSearchParams();
-    params.append('searching', true)
-    navigate('/search?' + params.toString());
+    navigate('/search' + location.search);
   }
 
   return (
     <div className="control-bar">
-      <div className='back' onClick={backToSearch}><KeyboardBackspace/><span> Back <span className='to-search'>to Search</span></span></div>
+      <div className='back' onClick={backToSearch}><KeyboardBackspace /><span> Back <span className='to-search'>to Search</span></span></div>
       <div className='pre-next'>
-        <span className='back'><NavigateBefore/> Previous</span>
-        <span className='back'>Next<NavigateNext/> </span>
+        {index > -1 && <>
+          {index > 0 && <span className='back' onClick={() => navigate(`/tutor/${teachers[index - 1]._id}`) }><NavigateBefore /> Previous</span>}
+          {index < teachers.length - 1 && <span className='back' onClick={ () => navigate(`/tutor/${teachers[index + 1]._id}`)}>Next<NavigateNext /> </span>}
+        </>}
       </div>
     </div>
   );

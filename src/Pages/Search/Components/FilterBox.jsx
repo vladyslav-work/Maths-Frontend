@@ -130,7 +130,7 @@ const FilterBox = () => {
     searchTeachers()
   }, [location, dispatch])
 
-  const search = () => {
+  const searchHandle = () => {
     let filterParams = {};
     if (level > -1) filterParams.level = level;
     if (isOnline > -1) filterParams.option = isOnline;
@@ -331,7 +331,7 @@ const FilterBox = () => {
                 variant="contained"
                 size="large"
                 style={{ flex: 1 }}
-                onClick={search}
+                onClick={searchHandle}
                 className='clear'
               >
                 Search

@@ -83,6 +83,15 @@ p {
     margin: 0.5rem 0;
 }
 
+.tutor-view-container .image {
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
 .tutor-view-container .text-header .price {
     font-size: 25pt;
     font-weight: 700;
