@@ -186,13 +186,19 @@ input[type='file']::file-selector-button:hover {
         float: right;
         margin-top: 10px;
     }
+    .child-profile {
+        margin: 10px;
+    }
 }
 
 
 
 @media screen and (max-width: 525px) {
+    .sign-up-container {
+        padding: 0.5rem;
+    }
     .child-profile {
-        margin: 30px;
+        margin: 5px;
     }
     .page-heading {
         text-align: center;

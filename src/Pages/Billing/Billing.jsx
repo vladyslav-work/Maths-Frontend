@@ -68,6 +68,7 @@ const Billing = () => {
   const [cvc, setCvc] = useState('')
   const [country, setCountry] = useState('GB')
   const [accept, setAccept] = useState(false)
+  const [loading, setLoading] = useState(false)
 
   const handleError = () => {
     let newError = {}
@@ -110,6 +111,7 @@ const Billing = () => {
   const navigate = useNavigate()
 
   const handleClick = () => {
+    setLoading(true)
     const body = handleError()
     if(!body) return
     const expire_month = parseInt(body.expire.trim().slice(0, 2));
@@ -121,17 +123,18 @@ const Billing = () => {
         exp_year: expire_year,
         cvc: body.cvc
       },
-      (status, response) => {
+      async (status, response) => {
         if (status === 200) {
-          charge(response);
+          await charge(response);
         }
+        setLoading(false)
       }
     );
   }
 
-  const charge = (cardResponse) => {
+  const charge = async (cardResponse) => {
     console.log(cardResponse);
-    axios
+    return axios
       .post(API_URL + "/api/billings/", { token: cardResponse?.id })
       .then(() => {
         SweetAlert.fire({
@@ -243,7 +246,7 @@ const Billing = () => {
           <div className="form-control">
             <LoadingButton
               onClick={handleClick}
-              loading={false}
+              loading={loading}
               variant="contained"
               disabled={!accept}
               size="large"

@@ -1,7 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import './SignUp.css';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import { Link, useNavigate } from 'react-router-dom';
 import SweetAlert from 'sweetalert2';
 
@@ -9,10 +8,18 @@ import CssTextField from '../../Components/CssTextField';
 import { useDispatch, useSelector } from 'react-redux';
 import { signup, initSignup } from '../../store/main';
 
+import { LoadingButton } from '@mui/lab';
+
 const SignUp = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { waiting, success, message } = useSelector(state => state.main.signup)
+  const [user, setUser] = useState({
+    firstName: '',
+    lastName: '',
+    password: '',
+    email: ''
+  });
 
   useEffect(() => {
     if (success > 0) {
@@ -44,15 +51,10 @@ const SignUp = () => {
     dispatch(initSignup());
   }, [success, navigate, dispatch, message])
 
-  const [user, setUser] = React.useState({
-    firstName: '',
-    lastName: '',
-    password: '',
-    email: ''
-  });
+  
 
   const createUser = async (user) => {
-    if(waiting) return;
+    if (waiting) return;
     if (user.firstName.trim().length <= 0) {
       return SweetAlert.fire({
         imageUrl: '/assets/error-icon.png',
@@ -107,7 +109,6 @@ const SignUp = () => {
         confirmButtonColor: '#0099FF',
       });
     }
-    
     dispatch(signup(user))
   };
 
@@ -178,15 +179,15 @@ const SignUp = () => {
                 />
               </div>
               <span style={{ width: '100%', padding: '0.5rem' }} className='name-box'>
-                <Button
-                  type="submit"
+                <LoadingButton
+                  type='submit'
+                  loading={waiting}
                   variant="contained"
                   size="large"
                   style={{ flex: 1 }}
-                  className='bg-blue'
                 >
-                  Submit
-                </Button>
+                  <span>Submit</span>
+                </LoadingButton>
               </span>
               <p style={{ width: '100%', padding: '0.5rem', textAlign: 'center', margin: '0' }}>
                 Already have an account?  <Link to='/signin' className='blue'> Sign in </Link>

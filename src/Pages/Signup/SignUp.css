@@ -180,6 +180,9 @@ input[type='file']::file-selector-button:hover {
     }
 }
 @media screen and (max-width: 768px) {
+    .child-profile {
+        margin: 10px;
+    }
     input[type='file'] {
         min-width: 90%;
         max-width: 100% !important;
@@ -197,7 +200,7 @@ input[type='file']::file-selector-button:hover {
 
 @media screen and (max-width: 525px) {
     .child-profile {
-        margin: 30px;
+        margin: 5px;
     }
     .page-heading {
         text-align: center;
@@ -217,5 +220,8 @@ input[type='file']::file-selector-button:hover {
     .name{
         flex:auto;
         width: 100%;
+    }
+    .sign-up-container {
+        padding: 0.5rem;
     }
 }

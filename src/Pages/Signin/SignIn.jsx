@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import './SignIn.css';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
+import { LoadingButton } from '@mui/lab';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import SweetAlert from 'sweetalert2';
 import CssTextField from '../../Components/CssTextField';
@@ -129,15 +129,15 @@ const SignIn = () => {
                 />
               </div>
               <span style={{ width: '100%', padding: '0.5rem' }} className='name-box'>
-                <Button
-                  type="submit"
+                <LoadingButton
+                  type='submit'
+                  loading={waiting}
                   variant="contained"
                   size="large"
                   style={{ flex: 1 }}
-                  className='bg-blue'
                 >
-                  Submit
-                </Button>
+                  <span>Submit</span>
+                </LoadingButton>
               </span>
               <p style={{ width: '100%', padding: '0.5rem', textAlign: 'center', margin: '0' }}>
                 New user?  <Link to='/signup' className='blue'> Create an account </Link>
