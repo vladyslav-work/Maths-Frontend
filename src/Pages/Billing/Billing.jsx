@@ -9,8 +9,6 @@ import { LoadingButton } from '@mui/lab'
 import axios from "axios";
 import { API_URL } from "../../api";
 import SweetAlert from 'sweetalert2';
-import { useDispatch } from "react-redux";
-import { setBilledAt } from "../../store/main";
 import { useNavigate } from "react-router-dom";
 
 const TextMaskCustom0 = React.forwardRef(function TextMaskCustom(props, ref) {
@@ -109,7 +107,6 @@ const Billing = () => {
     return body
   }
 
-  const dispatch = useDispatch()
   const navigate = useNavigate()
 
   const handleClick = () => {
@@ -136,14 +133,13 @@ const Billing = () => {
     console.log(cardResponse);
     axios
       .post(API_URL + "/api/billings/", { token: cardResponse?.id })
-      .then((res) => {
-        dispatch(setBilledAt(res.data.billedAt))
+      .then(() => {
         SweetAlert.fire({
           // position: 'top-end',
           imageUrl: '/assets/success-icon.png',// https://pixlok.com/wp-content/uploads/2021/12/Green-Tick-Icon-SVG-03vd.png
           imageHeight: '100px',
           title: 'Checkout successful!',
-          html: 'Your account will be active for one year!',
+          // html: 'Your account will be active for one year!',
           width: 600,
           confirmButtonColor: '#0099FF',
           customClass: {

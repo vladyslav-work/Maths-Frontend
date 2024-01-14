@@ -17,52 +17,81 @@ const FilterBox = () => {
 
   // --------- set params of url -----------
   useEffect(() => {
-    const params = new URLSearchParams(location.search)
-    const paramsLevel = params.get('level'),
-      paramsIsOnline = params.get('option'),
-      paramsDistance = params.get('distance'),
-      paramsPrice = params.get('price'),
-      paramsPostcode = params.get('postcode'),
-      paramsGender = params.get('gender'),
-      paramsExam = params.get('exam')
-    let filterParams = {}
-    if (paramsLevel && parseInt(paramsLevel) && parseInt(paramsLevel) > -1 && parseInt(paramsLevel) < 7)
-      filterParams.level = parseInt(paramsLevel)
-    if (paramsGender && parseInt(paramsGender) && parseInt(paramsGender) > -1 && parseInt(paramsGender) < 7)
-      filterParams.gender = parseInt(paramsGender)
-    if (paramsExam) {
-      const exams = ['AQA', 'OCR', 'Edexcel', 'WJEC', 'CCEA', 'Other']
-      if (exams.findIndex(paramsExam) > -1) filterParams.exam = paramsExam
-    }
-    if (paramsIsOnline && parseInt(paramsIsOnline) && parseInt(paramsIsOnline) > -1 && parseInt(paramsIsOnline) < 2)
-      filterParams.isOnline = parseInt(paramsIsOnline)
-    if (paramsDistance && parseInt(paramsDistance) && parseInt(paramsDistance) >= 0 && parseInt(paramsDistance) <= 30)
-      filterParams.distance = parseInt(paramsDistance)
-    if (paramsPrice) {
-      let priceStringArray = paramsPrice.split(',').map(v => parseInt(v))
-      let priceFilter = []
-      priceFilter.push(
-        (priceStringArray[0]
-          && parseInt(priceStringArray[0])
-          && parseInt(priceStringArray[0]) >= 0
-          && parseInt(priceStringArray[0]) <= 30)
-          ? parseInt(priceStringArray[0]) : 0
-      )
-      priceFilter.push(
-        (priceStringArray[1]
-          && parseInt(priceStringArray[1])
-          && parseInt(priceStringArray[1]) >= 0
-          && parseInt(priceStringArray[1]) <= 30)
-          ? parseInt(priceStringArray[1]) : 0
-      )
-      if (priceFilter[0] > priceFilter[1]) {
-        priceFilter = [priceFilter[1], priceFilter[0]]
+    const searchTeachers = async () => {
+      const defaultFilters = {
+        level: -1,
+        distance: 30,
+        gender: -1,
+        isOnline: 1,
+        price: [0, 100],
+        postcode: '',
+        loadSize: 1,
+        latitude: -1,
+        longitude: -1,
+        exam: '',
       }
-    }
-    if (paramsPostcode) {
-      try {
-        let result = getPositionFromPostcode(paramsPostcode)
-        if (result < 1) {
+      const params = new URLSearchParams(location.search)
+      const paramsLevel = params.get('level'),
+        paramsIsOnline = params.get('option'),
+        paramsDistance = params.get('distance'),
+        paramsPrice = params.get('price'),
+        paramsPostcode = params.get('postcode'),
+        paramsGender = params.get('gender'),
+        paramsExam = params.get('exam')
+      let filterParams = {}
+      if (paramsLevel && parseInt(paramsLevel) > -1 && parseInt(paramsLevel) < 7)
+        filterParams.level = parseInt(paramsLevel)
+      if (paramsGender && parseInt(paramsGender) > -1 && parseInt(paramsGender) < 7)
+        filterParams.gender = parseInt(paramsGender)
+      if (paramsExam) {
+        const exams = ['AQA', 'OCR', 'Edexcel', 'WJEC', 'CCEA', 'Other']
+        if (exams.findIndex(exam => exam === paramsExam) > -1) filterParams.exam = paramsExam
+      }
+      console.log(paramsIsOnline, 'paramsIsOnline');
+      if (paramsIsOnline && parseInt(paramsIsOnline) > -1 && parseInt(paramsIsOnline) < 2)
+        filterParams.isOnline = parseInt(paramsIsOnline)
+      if (paramsDistance && parseInt(paramsDistance) >= 0 && parseInt(paramsDistance) <= 30)
+        filterParams.distance = parseInt(paramsDistance)
+      if (paramsPrice) {
+        let priceStringArray = paramsPrice.split(',').map(v => parseInt(v))
+        console.log('price', priceStringArray);
+        let priceFilter = []
+        priceFilter.push(
+          (priceStringArray[0]
+            && !isNaN(parseInt(priceStringArray[0]))
+            && parseInt(priceStringArray[0]) >= 0
+            && parseInt(priceStringArray[0]) <= 100)
+            ? parseInt(priceStringArray[0]) : 0
+        )
+        priceFilter.push(
+          (priceStringArray[1]
+            && !isNaN(parseInt(priceStringArray[1]))
+            && parseInt(priceStringArray[1]) >= 0
+            && parseInt(priceStringArray[1]) <= 100)
+            ? parseInt(priceStringArray[1]) : 0
+        )
+        if (priceFilter[0] > priceFilter[1]) {
+          priceFilter = [priceFilter[1], priceFilter[0]]
+        }
+        filterParams.price = priceFilter
+      }
+      if (paramsPostcode) {
+        try {
+          let result = await getPositionFromPostcode(paramsPostcode)
+          if (result < 1) {
+            SweetAlert.fire({
+              imageUrl: '/assets/error-icon.png',
+              imageHeight: '100px',
+              title: 'Oops...',
+              text: 'Your postcode is not valid, please use valid postcode.',
+              confirmButtonColor: '#0099FF',
+            });
+            return
+          }
+          filterParams.postcode = paramsPostcode
+          filterParams.latitude = result.position.latitude
+          filterParams.longitude = result.position.longitude
+        } catch (error) {
           SweetAlert.fire({
             imageUrl: '/assets/error-icon.png',
             imageHeight: '100px',
@@ -72,33 +101,33 @@ const FilterBox = () => {
           });
           return
         }
-        filterParams.latitude = result.position.latitude
-        filterParams.longitude = result.position.longitude
-      } catch (error) {
+        filterParams.level = parseInt(paramsLevel) || -1
+        if (filterParams.level < -1 || filterParams.level > 6) filterParams.level = -1
+      } else if (paramsIsOnline && parseInt(paramsIsOnline) === 0) {
         SweetAlert.fire({
           imageUrl: '/assets/error-icon.png',
           imageHeight: '100px',
           title: 'Oops...',
-          text: 'Your postcode is not valid, please use valid postcode.',
+          text: 'Please input your postcode.',
           confirmButtonColor: '#0099FF',
         });
         return
       }
-      filterParams.level = parseInt(paramsLevel) || -1
-      if (filterParams.level < -1 || filterParams.level > 6) filterParams.level = -1
+      if (filterParams.isOnline === 0 && !filterParams.latitude) {
+        SweetAlert.fire({
+          imageUrl: '/assets/error-icon.png',
+          imageHeight: '100px',
+          title: 'Oops...',
+          text: 'Please input your postcode',
+          confirmButtonColor: '#0099FF',
+        });
+        return
+      }
+      console.log('setFiltering', filterParams);
+      dispatch(setFilters({...defaultFilters, ...filterParams}))
+      dispatch(fetchTutors(filterParams))
     }
-    if (filterParams.isOnline === 0 && !filterParams.latitude) {
-      SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Please input your postcode',
-        confirmButtonColor: '#0099FF',
-      });
-      return
-    }
-    dispatch(setFilters(filterParams))
-    dispatch(fetchTutors(filterParams))
+    searchTeachers()
   }, [location, dispatch])
 
   const search = () => {
@@ -124,11 +153,9 @@ const FilterBox = () => {
       level: -1,
       distance: 30,
       gender: -1,
-      isOnline: false,
-      faceToFace: false,
+      isOnline: 1,
       price: [0, 100],
-      postcode: '',
-      loadSize: 1
+      postcode: ''
     }
     dispatch(setFilters(defaultFilters))
   }
@@ -174,7 +201,7 @@ const FilterBox = () => {
 
   // ---------- location -----------
   const handleIsOnlineChange = (e) => {
-    dispatch(setIsOnline(e.target.value > 0))
+    dispatch(setIsOnline(parseInt(e.target.value)))
   }
 
   return (
@@ -217,7 +244,7 @@ const FilterBox = () => {
 
                 <FormControl sx={{ m: 0, mt: 0 }} component="fieldset" variant="standard" style={{ width: '100%' }}>
                   {/* <FormLabel component="label" sx={{ mb: 1 }} style={{ fontWeight: 600 }}>Lesson Location</FormLabel> */}
-                  <RadioGroup value={isOnline ? 1 : 0} onChange={handleIsOnlineChange} defaultValue={1} row className='name-box'>
+                  <RadioGroup value={isOnline} onChange={handleIsOnlineChange} defaultValue={1} row className='name-box'>
                     <FormControlLabel
                       control={
                         <Radio value={1} />
@@ -229,7 +256,7 @@ const FilterBox = () => {
                       label="Face To Face"
                     />
                   </RadioGroup>
-                  {!isOnline && <><TextField label="Postcode" variant="outlined"
+                  {isOnline === 0 && <><TextField label="Postcode" variant="outlined"
                     placeholder="your postcode" className='name-box' style={{ width: '100%', margin: 0 }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))} />
                     <p id="distance" style={{ margin: "0.5rem 0 0 0" }}>Distance : Within {distance} Miles</p>
                     <div style={{ padding: '0 0.5rem', width: '100%' }}>
@@ -269,7 +296,7 @@ const FilterBox = () => {
                     defaultValue={''}
                     value={exam}
                     label="Math Level"
-                    onChange={(e) => dispatch(setExam(parseInt(e.target.value)))}
+                    onChange={(e) => dispatch(setExam(e.target.value))}
                   >
                     <MenuItem value=''>Any Exam Board</MenuItem>
                     <MenuItem value='AQA'>AQA</MenuItem>

@@ -3,7 +3,8 @@ import axios from "axios";
 
 export const fetchTutors = async (params) => {
   // return null
-  return await axios.get(`${API_URL}/api/teachers/search`, params)
+  console.log(params);
+  return await axios.get(`${API_URL}/api/teachers/search`, {params})
 }
 
 export const fetchMoreTutors = async () => {

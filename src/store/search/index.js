@@ -2,123 +2,12 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import searchAPI from './searchAPI'
 import SweetAlert from 'sweetalert2';
 
-// const initialState = {
-//   filters: {
-//     level: -1,
-//     distance: 30,
-//     gender: -1,
-//     isOnline: false,
-//     price: [0, 100],
-//     postcode: '',
-//     loadSize: 1,
-//     exam: -1
-//   },
-//   loading: false,
-//   resultCount: 100,
-//   results: [
-//     {
-//       firstName: 'Ali',
-//       lastName: 'Lei',
-//       title: 'Maths Teacher',
-//       about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
-//       isOnline: true,
-//       location: 'London, UK',
-//       price: [30, 50],
-//       qualifications: { 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
-//       avatar: null,
-//       email: 'user@gmail.com',
-//       phone: '12345678',
-//       level: 5,
-//       gender: 'male',
-//       socialLinks: {
-//         'facebook': '/',
-//         'website': '/',
-//         'linkedin': '/',
-//         'instagram': '/',
-//         'twitter': '/',
-//       },
-//       exam: { 'AQA': true, 'OCR': true, 'Edexcel': true, 'WJEC': true, 'CCEA': true, 'Other': true }
-//     },
-//     {
-//       firstName: 'Ali',
-//       lastName: 'Lei',
-//       title: 'Maths Teacher',
-//       about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
-//       isOnline: true,
-//       location: 'London, UK',
-//       price: [30, 50],
-//       qualifications: { 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
-//       avatar: null,
-//       email: 'user@gmail.com',
-//       phone: '12345678',
-//       level: 2,
-//       gender: 'male',
-//       socialLinks: {
-//         'facebook': '/',
-//         'website': '/',
-//         'linkedin': '/',
-//         'instagram': '/',
-//         'twitter': '/',
-//       },
-//       exam: { 'AQA': true, 'OCR': true, 'Edexcel': true, 'WJEC': true, 'CCEA': true, 'Other': true }
-//     },
-//     {
-//       firstName: 'Ali',
-//       lastName: 'Lei',
-//       title: 'Maths Teacher',
-//       about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
-//       isOnline: true,
-//       location: 'London, UK',
-//       price: [30, 50],
-//       qualifications: { 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
-//       avatar: null,
-//       email: 'user@gmail.com',
-//       phone: '12345678',
-//       level: 2,
-//       gender: 'male',
-//       socialLinks: {
-//         'facebook': '/',
-//         'website': '/',
-//         'linkedin': '/',
-//         'instagram': '/',
-//         'twitter': '/',
-//       },
-//       exam: { 'AQA': true, 'OCR': true, 'Edexcel': true, 'WJEC': true, 'CCEA': true, 'Other': true }
-//     },
-//     {
-//       firstName: 'Ali',
-//       lastName: 'Lei',
-//       title: 'Maths Teacher',
-//       about: 'about soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo\nabout soiehfwop wop jweioc jwoefhwpefweo',
-//       isOnline: true,
-//       location: 'London, UK',
-//       price: [30, 50],
-//       qualifications: { 'Degree': 1, 'QualifiedTeacher': 1, 'Enhanced Teacher': 1, 'Examiner': 1, 'A-level Student': 1 },
-//       avatar: null,
-//       email: 'user@gmail.com',
-//       phone: '12345678',
-//       level: 3,
-//       gender: 'male',
-//       socialLinks: {
-//         'facebook': '/',
-//         'website': '/',
-//         'linkedin': '/',
-//         'instagram': '/',
-//         'twitter': '/',
-//       },
-//       exam: { 'AQA': true, 'OCR': true, 'Edexcel': true, 'WJEC': true, 'CCEA': true, 'Other': true },
-//       latitude: -1,
-//       longitude: -1
-//     }
-//   ],
-// }
-
 const initialState = {
   filters: {
     level: -1,
     distance: 30,
     gender: -1,
-    isOnline: -1,
+    isOnline: 1,
     price: [0, 100],
     postcode: '',
     loadSize: 1,

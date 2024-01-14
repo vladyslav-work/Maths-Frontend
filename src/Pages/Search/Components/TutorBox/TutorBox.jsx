@@ -29,7 +29,7 @@ const TutorBox = (props) => {
   return (
     <div className="tutor-box bd-grey">
       <div className="avatar">
-      <div class="image" style={{backgroundImage: `url(${userAvatar})`}}></div>
+      <div className="image" style={{backgroundImage: `url(${userAvatar})`}}></div>
       </div>
       <div className="description">
         <div className="tutor-header">

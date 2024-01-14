@@ -177,7 +177,7 @@ const setProfileReducer = createSlice({
       })
       .addCase(submitProfile.rejected, (state, action) => ({ ...state, success: -1, message: action.payload?.message || "Your profile submit failed. Please try again." }))
       .addCase(getMyMessages.fulfilled, (state, action) => ({
-        ...state, messages: action.payload
+        ...state, messages: action.payload.messages
       }))
       .addCase(readMessages.fulfilled, (state, action) => {
         state.messages = state.messages.map(message => {
