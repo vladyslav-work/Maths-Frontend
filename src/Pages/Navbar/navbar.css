@@ -49,13 +49,13 @@
 .nav-container .nav-item.join {
     display: flex;
     height: 57px;
-    padding: var(--padding-16px, 16px) var(--padding-32px, 32px);
+    padding: var(--padding-16px, 16px) var(--padding-32px, 16px);
     justify-content: center;
     align-items: center;
     gap: var(--padding-8px, 8px);
     border-radius: var(--padding-4px, 4px);
     border: 1px solid #0262C2;
-    color: #0262C2;
+    color: white;
 }
 
 .nav-container .nav-item,

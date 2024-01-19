@@ -89,12 +89,12 @@ const Navbar = () => {
             </li>
             : (<>
             <li>
-                <Link className="nav-item blue" to="/signin">
+                <Link className="nav-item" to="/signin">
                   Sign in
                 </Link>
               </li>
               <li>
-                <Link className="nav-item blue bd-blue join" to="/signup">
+                <Link className="nav-item bg-blue join" to="/signup">
                   Join maths directory
                 </Link>
               </li>
