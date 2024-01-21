@@ -33,6 +33,7 @@ const Home = () => {
       distance: 3,
       gender: -1,
       isOnline: -1,
+      is: -1,
       price: [0, 100],
       postcode: '',
       latitude: -1,

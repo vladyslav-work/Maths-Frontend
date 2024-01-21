@@ -9,7 +9,7 @@ const TutorBox = (props) => {
   const navigate = useNavigate()
   const locationUrl = useLocation()
   const { tutor } = props;
-  const { _id, user, avatar, location, about, price, qualifications, title, isOnline, gender, level } = tutor
+  const { _id, user, avatar, location, about, price, qualifications, title, online, faceToFace, gender, level } = tutor
   const {firstName, lastName} = user
   const costText = value => `\u00A3${value}`;
   const maleAvatar = '/assets/image/user/male.png'
@@ -55,7 +55,8 @@ const TutorBox = (props) => {
               <span className="blue">{costText(price[0])} ~ {price[1]}</span> hr
             </div>
             <div className="available">
-              {isOnline ? (<span className="info-item grey"><ComputerOutlined /> Online</span>) : (<span className="info-item grey"><PersonOutlined /> Face To Face</span>)}
+              {online && <span className="info-item grey"><ComputerOutlined /> Online</span>}
+              {faceToFace && <span className="info-item grey"><PersonOutlined /> Face To Face</span>}
             </div>
           </div>
           <div className="main-side">

@@ -2,14 +2,13 @@ import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import SweetAlert from 'sweetalert2';
-import { setIsOnline, setPrice, setDistance, setPostcode, setPosition } from '../../../store/setProfile'
-import { FormLabel, Slider, FormControl, FormControlLabel, TextField, FormHelperText, Radio, RadioGroup } from '@mui/material';
-import { getPositionFromPostcode } from '../../../utils';
+import { setOnline, setFaceToFace, setPrice, setDistance, setPostcode, setPosition } from '../../../store/setProfile'
+import { FormLabel, Slider, FormControl, FormControlLabel, TextField, FormHelperText, FormGroup, Checkbox } from '@mui/material';
+import { getPositionFromPostcode, showErrorMessage } from '../../../utils';
 
 const Step2 = (props) => {
   const { goBack, goNext, save } = props
-  const { price, isOnline, distance, postcode } = useSelector(state => state.profile.information)
+  const { price, online, faceToFace, distance, postcode } = useSelector(state => state.profile.information)
   const dispatch = useDispatch()
   //----------- price -------------
   const minDistance = 0;
@@ -39,36 +38,18 @@ const Step2 = (props) => {
   const valuetext = value => `\u00A3${value}`;
   // ----- control ---------
   const next = async () => {
-    if (isOnline < 0) {
-      SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Please select your private tutoring options.',
-        confirmButtonColor: '#0099FF',
-      });
+    if (!online && !faceToFace) {
+      showErrorMessage('Please select your private tutoring options.');
       return;
     }
-    if (isOnline === 0) {
+    if (faceToFace) {
       if (postcode.trim().length === 0) {
-        SweetAlert.fire({
-          imageUrl: '/assets/error-icon.png',
-          imageHeight: '100px',
-          title: 'Oops...',
-          text: 'Please input your postcode.',
-          confirmButtonColor: '#0099FF',
-        });
+        showErrorMessage('Please input your postcode.')
         return;
       }
       const result = await getPositionFromPostcode(postcode)
       if (result.ok <= 0) {
-        SweetAlert.fire({
-          imageUrl: '/assets/error-icon.png',
-          imageHeight: '100px',
-          title: 'Oops...',
-          text: 'Your postcode is not valid. Please input correct postcode!',
-          confirmButtonColor: '#0099FF',
-        });
+        showErrorMessage('Your postcode is not valid. Please input correct postcode!')
         return
       }
       dispatch(setPosition(result.position))
@@ -103,7 +84,7 @@ const Step2 = (props) => {
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <div style={{ maxWidth: '400px', width: '100%' }}>
             <FormControl className='name-box'>
-              <FormLabel id="price-price">Your pricing price : {valuetext(price[0])} ~ {price[1]}</FormLabel>
+              <FormLabel id="price-price">Your pricing price : {valuetext(price[0])} - {price[1]}</FormLabel>
               <Slider
                 getAriaLabel={() => 'Minimum distance'}
                 value={price}
@@ -117,20 +98,17 @@ const Step2 = (props) => {
             </FormControl>
             <FormControl style={{ marginTop: '1rem' }} className='name-box'>
               <FormLabel id="demo-row-radio-buttons-group-label">Your private tutoring options</FormLabel>
-              <RadioGroup
+              <FormGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
-                defaultValue='-1'
-                className='name-box'
-                value={isOnline}
-                onChange={e => dispatch(setIsOnline(parseInt(e.target.value)))}
+                style={{justifyContent: "space-between"}}
               >
-                <FormControlLabel value="1" control={<Radio value={1} />} label="Online" />
-                <FormControlLabel value="0" control={<Radio value={0} />} label="Face to face" />
-              </RadioGroup>
+                <FormControlLabel control={<Checkbox checked={online} onChange={e => dispatch(setOnline(e.target.checked))}/>} label="Online" />
+                <FormControlLabel control={<Checkbox checked={faceToFace} onChange={e => dispatch(setFaceToFace(e.target.checked))}/>} label="Face to face" />
+              </FormGroup>
             </FormControl>
-            {!isOnline && <><TextField label="Postcode" variant="outlined"
+            {faceToFace && <><TextField label="Postcode" variant="outlined"
               helperText="Your full address will never be shown. Only area e.g. London, Muswell Hill" className='name-box' value={postcode} onChange={e => dispatch(setPostcode(e.target.value))} />
               <FormControl className='name-box'>
                 <FormLabel id="distance">Distance : Within {distance} Miles</FormLabel>

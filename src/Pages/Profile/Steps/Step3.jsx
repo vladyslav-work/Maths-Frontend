@@ -125,7 +125,7 @@ const Step3 = (props) => {
             {isAgency > -1 && <>
               <FormControl className='name-box'>
                 <FormLabel id="price-price" className='mb-1'>{isAgency ? 'Write a title for you tutoring agency' : 'Write a title of your profile'}</FormLabel>
-                <TextField variant="outlined" hiddenLabel style={{ margin: '0' }} onChange={(e) => setNewTitle(e.target.value)} placeholder='E.g. Experienced and committed maths tutor. Limit: 35 characters' error={error['title']} value={title}/>
+                <TextField variant="outlined" hiddenLabel style={{ margin: '0' }} onChange={(e) => setNewTitle(e.target.value)} placeholder='E.g. Experienced and committed maths tutor. Limit: 50 characters' error={error['title']} value={title}/>
               </FormControl>
               <FormControl style={{ marginTop: '1rem' }} className='name-box'>
                 <FormLabel id="demo-row-radio-buttons-group-label" className='mb-1'>Upload a professional profile of yourself or your company's logo</FormLabel>
