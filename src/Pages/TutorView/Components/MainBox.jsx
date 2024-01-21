@@ -47,7 +47,7 @@ const MainBox = (props) => {
             </div>}
           </div>
           <div className="info">
-            {level && <div className="info-item">Tutoring : {Object.keys(level).filter(levelKey => level[levelKey]).map((levelKey, index, array) => {
+            {level && <div className="info-item"><strong>Tutoring</strong> : {Object.keys(level).filter(levelKey => level[levelKey]).map((levelKey, index, array) => {
               return <strong key={index}>{levelNames[levelKey]}{index < array.length - 1 && ','}</strong>
             })}</div>}
           </div>

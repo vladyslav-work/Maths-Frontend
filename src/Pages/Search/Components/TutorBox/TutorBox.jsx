@@ -3,7 +3,6 @@ import { ComputerOutlined, LocationOnOutlined, PersonOutlined } from "@mui/icons
 import { Button } from "@mui/material";
 import './TutorBox.css'
 import { useLocation, useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
 import { API_URL } from "../../../../api";
 
 const TutorBox = (props) => {
@@ -12,7 +11,6 @@ const TutorBox = (props) => {
   const { tutor } = props;
   const { _id, user, avatar, location, about, price, qualifications, title, isOnline, gender, level } = tutor
   const {firstName, lastName} = user
-  const { levelNames } = useSelector(state => state.main)
   const costText = value => `\u00A3${value}`;
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
@@ -64,7 +62,7 @@ const TutorBox = (props) => {
             {about.length <= 100 && about.split('\n').length < 3?
               <pre style={{ margin: 0, color: '#5A5A5A' }} >{about}</pre> : !readMoreAbout ? <p style={{ margin: '0', color: '#5A5A5A' }}>{cutAbout}... <span className="read-more a blue" onClick={(e) => handleReadMore(e, true)}>Read more</span></p> : <pre style={{ margin: 0, color: '#5A5A5A' }} >{about}<br/><span className="read-more a blue" onClick={(e) => handleReadMore(e, false)}>Read less</span></pre>}
             {level && <pre style={{ margin: '0.5rem 0', textWrap: 'pretty' }}>Tutoring : {Object.keys(level).filter(levelKey => level[levelKey]).map((levelKey, index, array) => {
-              return <strong key={index}>{levelNames[levelKey]}{index < array.length - 1 && ','}</strong>
+              return <strong key={index}>{levelKey}{index < array.length - 1 && ', '}</strong>
             })}</pre>}
             <div className="qualifications">
               {Object.keys(qualifications).filter(qualification => qualifications[qualification] && qualification!=='Student').map(qualification => (<span key={qualification} className="qualification blue bd-blue">{qualification}</span>))}

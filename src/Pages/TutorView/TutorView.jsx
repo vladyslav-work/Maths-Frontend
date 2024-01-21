@@ -15,88 +15,95 @@ const TutorView = (props) => {
   const location = useLocation();
   const dispatch = useDispatch();
   const { tutorId } = useParams();
+
+  const showErrorMessage = (message) => {
+    SweetAlert.fire({
+      imageUrl: '/assets/error-icon.png',
+      imageHeight: '100px',
+      title: 'Oops...',
+      text: message,
+      confirmButtonColor: '#0099FF',
+    });
+  }
+
   useEffect(() => {
-    const params = new URLSearchParams(location.search)
-    const paramsLevel = params.get('level'),
-      paramsIsOnline = params.get('option'),
-      paramsDistance = params.get('distance'),
-      paramsPrice = params.get('price'),
-      paramsPostcode = params.get('postcode'),
-      paramsGender = params.get('gender'),
-      paramsExam = params.get('exam')
-    let filterParams = {}
-    if (paramsLevel)
-      filterParams.level = paramsLevel
-    if (paramsGender && parseInt(paramsGender) && parseInt(paramsGender) > -1 && parseInt(paramsGender) < 7)
-      filterParams.gender = parseInt(paramsGender)
-    if (paramsExam) {
-      const exams = ['AQA', 'OCR', 'Edexcel', 'WJEC', 'CCEA', 'Other']
-      if (exams.findIndex(paramsExam) > -1) filterParams.exam = paramsExam
+    const params = new URLSearchParams(location.search);
+    const filterParams = {};
+
+    const getValidValue = (paramName, minValue, maxValue) => {
+      const paramValue = params.get(paramName);
+      if (paramValue && !Number.isNaN(parseInt(paramValue)) && parseInt(paramValue) >= minValue && parseInt(paramValue) <= maxValue) {
+        return parseInt(paramValue);
+      }
+      return undefined;
+    };
+
+    const paramsLevel = params.get('level');
+    if (paramsLevel) {
+      filterParams.level = paramsLevel;
     }
-    if (paramsIsOnline && parseInt(paramsIsOnline) && parseInt(paramsIsOnline) > -1 && parseInt(paramsIsOnline) < 2)
-      filterParams.isOnline = parseInt(paramsIsOnline)
-    if (paramsDistance && parseInt(paramsDistance) && parseInt(paramsDistance) >= 0 && parseInt(paramsDistance) <= 30)
-      filterParams.distance = parseInt(paramsDistance)
+
+    const paramsGender = getValidValue('gender', 0, 2);
+    if (paramsGender !== undefined) {
+      filterParams.gender = paramsGender;
+    }
+
+    const paramsExam = getValidValue('exam', 0, 5);
+    if (paramsExam !== undefined) {
+      filterParams.exam = paramsExam;
+    }
+
+    const paramsIsOnline = getValidValue('option', 0, 1);
+    if (paramsIsOnline !== undefined) {
+      filterParams.isOnline = paramsIsOnline;
+    }
+
+    const paramsDistance = getValidValue('distance', 0, 30);
+    if (paramsDistance !== undefined) {
+      filterParams.distance = paramsDistance;
+    }
+
+    const paramsPrice = params.get('price');
     if (paramsPrice) {
-      let priceStringArray = paramsPrice.split(',').map(v => parseInt(v))
-      let priceFilter = []
-      priceFilter.push(
-        (priceStringArray[0]
-          && parseInt(priceStringArray[0])
-          && parseInt(priceStringArray[0]) >= 0
-          && parseInt(priceStringArray[0]) <= 30)
-          ? parseInt(priceStringArray[0]) : 0
-      )
-      priceFilter.push(
-        (priceStringArray[1]
-          && parseInt(priceStringArray[1])
-          && parseInt(priceStringArray[1]) >= 0
-          && parseInt(priceStringArray[1]) <= 30)
-          ? parseInt(priceStringArray[1]) : 0
-      )
+      const priceStringArray = paramsPrice.split(',').map(v => parseInt(v));
+      const priceFilter = [
+        (priceStringArray[0] && !Number.isNaN(parseInt(priceStringArray[0])) && parseInt(priceStringArray[0]) >= 0 && parseInt(priceStringArray[0]) <= 30)
+          ? parseInt(priceStringArray[0])
+          : 0,
+        (priceStringArray[1] && !Number.isNaN(parseInt(priceStringArray[1])) && parseInt(priceStringArray[1]) >= 0 && parseInt(priceStringArray[1]) <= 30)
+          ? parseInt(priceStringArray[1])
+          : 0
+      ];
+
       if (priceFilter[0] > priceFilter[1]) {
-        priceFilter = [priceFilter[1], priceFilter[0]]
+        priceFilter.reverse();
       }
     }
+
+    const paramsPostcode = params.get('postcode');
     if (paramsPostcode) {
       try {
-        let result = getPositionFromPostcode(paramsPostcode)
+        const result = getPositionFromPostcode(paramsPostcode);
         if (result < 1) {
-          SweetAlert.fire({
-            imageUrl: '/assets/error-icon.png',
-            imageHeight: '100px',
-            title: 'Oops...',
-            text: 'Your postcode is not valid, please use valid postcode.',
-            confirmButtonColor: '#0099FF',
-          });
-          return
+          showErrorMessage('Your postcode is not valid, please use a valid postcode.');
+          return;
         }
-        filterParams.latitude = result.position.latitude
-        filterParams.longitude = result.position.longitude
+        filterParams.latitude = result.position.latitude;
+        filterParams.longitude = result.position.longitude;
       } catch (error) {
-        SweetAlert.fire({
-          imageUrl: '/assets/error-icon.png',
-          imageHeight: '100px',
-          title: 'Oops...',
-          text: 'Your postcode is not valid, please use valid postcode.',
-          confirmButtonColor: '#0099FF',
-        });
-        return
+        showErrorMessage('Your postcode is not valid, please use a valid postcode.');
+        return;
       }
     }
+
     if (filterParams.isOnline === 0 && !filterParams.latitude) {
-      SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Please input your postcode',
-        confirmButtonColor: '#0099FF',
-      });
-      return
+      showErrorMessage('Please input your postcode.');
+      return;
     }
-    dispatch(setFilters(filterParams))
-    dispatch(fetchTutors(filterParams))
-  }, [location, dispatch])
+
+    dispatch(setFilters(filterParams));
+    dispatch(fetchTutors(filterParams));
+  }, [location, dispatch]);
   const tutor = useSelector(state => state.search.results.find(teacher => teacher._id.toString() === tutorId.toString()))
   return (<>
     {tutor && <div className='tutor-view-container'>

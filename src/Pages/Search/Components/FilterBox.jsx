@@ -1,11 +1,10 @@
 import React, { useEffect } from 'react';
 import { FormControl, Select, MenuItem, Box, FormControlLabel, Slider, FormLabel, TextField, Radio, RadioGroup } from '@mui/material';
 import Button from '@mui/material/Button';
-import SweetAlert from 'sweetalert2'
 import { useDispatch, useSelector } from 'react-redux';
 import { setGender, setLevel, setPostcode, setDistance, setIsOnline, setPrice, setFilters, setExam, fetchTutors } from '../../../store/search';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { getPositionFromPostcode } from '../../../utils';
+import { getPositionFromPostcode, showErrorMessage } from '../../../utils';
 
 const FilterBox = () => {
   const dispatch = useDispatch();
@@ -18,6 +17,7 @@ const FilterBox = () => {
   // --------- set params of url -----------
   useEffect(() => {
     const searchTeachers = async () => {
+      
       const defaultFilters = {
         level: null,
         distance: 3,
@@ -28,30 +28,35 @@ const FilterBox = () => {
         load: 1,
         latitude: -1,
         longitude: -1,
-        exam: '',
+        exam: -1
       }
       const params = new URLSearchParams(location.search)
+      const getValidValue = (paramName, minValue, maxValue) => {
+        const paramValue = params.get(paramName);
+        if (paramValue && !Number.isNaN(parseInt(paramValue)) && parseInt(paramValue) >= minValue && parseInt(paramValue) <= maxValue) {
+          return parseInt(paramValue);
+        }
+        return undefined;
+      };
       const paramsLevel = params.get('level'),
-        paramsIsOnline = params.get('option'),
-        paramsDistance = params.get('distance'),
+        paramsIsOnline = getValidValue('option', 0, 1),
+        paramsDistance = getValidValue('distance', 0, 30),
         paramsPrice = params.get('price'),
         paramsPostcode = params.get('postcode'),
-        paramsGender = params.get('gender'),
-        paramsExam = params.get('exam')
+        paramsGender = getValidValue('gender', 0, 2),
+        paramsExam = getValidValue('exam', 0, 5)
       let filterParams = {}
       if (paramsLevel)
         filterParams.level = paramsLevel
-      if (paramsGender && parseInt(paramsGender) > -1 && parseInt(paramsGender) < 7)
-        filterParams.gender = parseInt(paramsGender)
+      if (paramsGender)
+        filterParams.gender = paramsGender
       if (paramsExam) {
-        const exams = ['AQA', 'OCR', 'Edexcel', 'WJEC', 'CCEA', 'Other']
-        if (exams.findIndex(exam => exam === paramsExam) > -1) filterParams.exam = paramsExam
+        filterParams.exam = paramsExam
       }
-      console.log(paramsIsOnline, 'paramsIsOnline');
-      if (paramsIsOnline && parseInt(paramsIsOnline) > -1 && parseInt(paramsIsOnline) < 2)
-        filterParams.isOnline = parseInt(paramsIsOnline)
-      if (paramsDistance && parseInt(paramsDistance) >= 0 && parseInt(paramsDistance) <= 30)
-        filterParams.distance = parseInt(paramsDistance)
+      if (paramsIsOnline)
+        filterParams.isOnline = paramsIsOnline
+      if (paramsDistance)
+        filterParams.distance = paramsDistance
       if (paramsPrice) {
         let priceStringArray = paramsPrice.split(',').map(v => parseInt(v))
         console.log('price', priceStringArray);
@@ -79,46 +84,22 @@ const FilterBox = () => {
         try {
           let result = await getPositionFromPostcode(paramsPostcode)
           if (result < 1) {
-            SweetAlert.fire({
-              imageUrl: '/assets/error-icon.png',
-              imageHeight: '100px',
-              title: 'Oops...',
-              text: 'Your postcode is not valid, please use valid postcode.',
-              confirmButtonColor: '#0099FF',
-            });
+            showErrorMessage('Your postcode is not valid, please use valid postcode.');
             return
           }
           filterParams.postcode = paramsPostcode
           filterParams.latitude = result.position.latitude
           filterParams.longitude = result.position.longitude
         } catch (error) {
-          SweetAlert.fire({
-            imageUrl: '/assets/error-icon.png',
-            imageHeight: '100px',
-            title: 'Oops...',
-            text: 'Your postcode is not valid, please use valid postcode.',
-            confirmButtonColor: '#0099FF',
-          });
+          showErrorMessage('Your postcode is not valid, please use valid postcode.');
           return
         }
-      } else if (paramsIsOnline && parseInt(paramsIsOnline) === 0) {
-        SweetAlert.fire({
-          imageUrl: '/assets/error-icon.png',
-          imageHeight: '100px',
-          title: 'Oops...',
-          text: 'Please input your postcode.',
-          confirmButtonColor: '#0099FF',
-        });
+      } else if (paramsIsOnline === 0) {
+        showErrorMessage('Please input your postcode.');
         return
       }
       if (filterParams.isOnline === 0 && !filterParams.latitude) {
-        SweetAlert.fire({
-          imageUrl: '/assets/error-icon.png',
-          imageHeight: '100px',
-          title: 'Oops...',
-          text: 'Please input your postcode',
-          confirmButtonColor: '#0099FF',
-        });
+        showErrorMessage('Please input your postcode')
         return
       }
       console.log('setFiltering', filterParams);
@@ -138,7 +119,7 @@ const FilterBox = () => {
     }
     if (gender > -1) filterParams.gender = gender;
     filterParams.price = price.join(',');
-    if (exam) filterParams.exam = exam;
+    if (exam > -1) filterParams.exam = exam;
 
     const params = new URLSearchParams(filterParams);
     const url = '/search?' + params.toString();
@@ -293,17 +274,17 @@ const FilterBox = () => {
                   <FormLabel id="exam-board" className='label'> Exam board</FormLabel>
                   <Select
                     id="exam-board"
-                    value={exam === '' ? ' ' : exam}
+                    value={exam}
                     placeholder='Exam Board'
                     onChange={(e) => dispatch(setExam(e.target.value))}
                   >
-                    <MenuItem value=' '><em>None</em></MenuItem>
-                    <MenuItem value='AQA'>AQA</MenuItem>
-                    <MenuItem value='OCR'>OCR</MenuItem>
-                    <MenuItem value='Edexcel'>Edexcel</MenuItem>
-                    <MenuItem value='WJEC'>WJEC</MenuItem>
-                    <MenuItem value='CCEA'>CCEA</MenuItem>
-                    <MenuItem value='Other'>Other</MenuItem>
+                    <MenuItem value={-1}><em>None</em></MenuItem>
+                    <MenuItem value={0}>AQA</MenuItem>
+                    <MenuItem value={1}>OCR</MenuItem>
+                    <MenuItem value={2}>Edexcel</MenuItem>
+                    <MenuItem value={3}>WJEC</MenuItem>
+                    <MenuItem value={4}>CCEA</MenuItem>
+                    <MenuItem value={5}>Other</MenuItem>
                   </Select>
                 </FormControl>
                 <FormControl fullWidth>

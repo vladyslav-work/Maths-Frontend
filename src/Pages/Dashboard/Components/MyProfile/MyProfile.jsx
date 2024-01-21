@@ -22,7 +22,6 @@ const MyProfile = (props) => {
   const navigate = useNavigate()
   const { avatar, location, about, price, qualifications, title, isOnline, gender, links, email, phone, level, _id, status } = useSelector(state => state.profile.user)
   const { firstName, lastName, /* billedAt, createdAt */ } = useSelector(state => state.main)
-  const { levelNames } = useSelector(state => state.main)
   const qualificationArray = Object.keys(qualifications).filter(key => qualifications[key] > 0 && key !== 'Student')
   const availableLinkObject = {}
   Object.keys(links).filter(key => links[key]).forEach(key => availableLinkObject[key] = links[key])
@@ -94,8 +93,8 @@ const MyProfile = (props) => {
             <div className="about">
               <pre style={{ marginTop: '0.5rem', color: 'darkgrey' }}>{about}</pre>
             </div>
-            {level && <pre style={{ margin: '0.5rem 0', textWrap: 'pretty' }}>Tutoring : {Object.keys(level).filter(levelKey => level[levelKey]).map((levelKey, index, array) => {
-              return <strong key={index}>{levelNames[levelKey]}{index < array.length - 1 && ','}</strong>
+            {level && <pre style={{ margin: '0.5rem 0', textWrap: 'pretty' }}><strong>Tutoring</strong> : {Object.keys(level).filter(levelKey => level[levelKey]).map((levelKey, index, array) => {
+              return <strong key={index}>{levelKey}{index < array.length - 1 && ', '}</strong>
             })}</pre>}
             {qualificationArray.length > 0 && <>
               <h3 className="qualification-title"><strong>Qualifications</strong></h3>

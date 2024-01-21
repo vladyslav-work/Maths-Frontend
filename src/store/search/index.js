@@ -13,7 +13,7 @@ const initialState = {
     load: 1,
     latitude: -1,
     longitude: -1,
-    exam: '',
+    exam: -1,
   },
   loading: false,
   resultCount: 0,
