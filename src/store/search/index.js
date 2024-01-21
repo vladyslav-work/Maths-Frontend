@@ -4,7 +4,7 @@ import SweetAlert from 'sweetalert2';
 
 const initialState = {
   filters: {
-    level: -1,
+    level: null,
     distance: 3,
     gender: -1,
     isOnline: 1,

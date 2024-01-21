@@ -7,7 +7,7 @@ import SweetAlert from 'sweetalert2';
 import { setLevel } from '../../../store/setProfile'
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
-import { RadioGroup, Radio } from '@mui/material';
+import { FormGroup, Checkbox } from '@mui/material';
 
 const Step0 = (props) => {
   const { goNext, save } = props
@@ -15,7 +15,8 @@ const Step0 = (props) => {
   const level = useSelector(state => state.profile.information?.level)
   const dispatch = useDispatch()
   const next = () => {
-    if (level < 0) {
+    const levelCount = Object.values(level).filter(value => value).length;
+    if (levelCount === 0) {
       SweetAlert.fire({
         imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
@@ -46,20 +47,18 @@ const Step0 = (props) => {
         <hr style={{ marginBottom: '2rem' }} />
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <FormControl style={{ maxWidth: '400px', width: '100%' }}>
-            <RadioGroup
+            <FormGroup
               aria-labelledby="demo-radio-buttons-group-label"
               defaultValue="-1"
               name="radio-buttons-group"
-              value={level}
-              onChange={(e) => dispatch(setLevel(e.target.value))}
             >
-              <FormControlLabel control={<Radio value={0} />} label="Maths ( 7+/11+ )" />
-              <FormControlLabel control={<Radio value={1} />} label="Maths ( Primary )" />
-              <FormControlLabel control={<Radio value={2} />} label="Maths ( Secondary )" />
-              <FormControlLabel control={<Radio value={3} />} label="Maths ( GCSE )" />
-              <FormControlLabel control={<Radio value={4} />} label="Maths ( A-level )" />
-              <FormControlLabel control={<Radio value={5} />} label="Maths ( Degree/Adult )" />
-            </RadioGroup>
+              <FormControlLabel control={<Checkbox checked={level['7+/11+']} onChange={(e) => dispatch(setLevel({ '7+/11+': e.target.checked }))} />} label="Maths ( 7+/11+ )" />
+              <FormControlLabel control={<Checkbox checked={level['Primary']} onChange={(e) => dispatch(setLevel({ 'Primary': e.target.checked }))} />} label="Maths ( Primary )" />
+              <FormControlLabel control={<Checkbox checked={level['Secondary']} onChange={(e) => dispatch(setLevel({ 'Secondary': e.target.checked }))} />} label="Maths ( Secondary )" />
+              <FormControlLabel control={<Checkbox checked={level['GCSE']} onChange={(e) => dispatch(setLevel({ 'GCSE': e.target.checked }))} />} label="Maths ( GCSE )" />
+              <FormControlLabel control={<Checkbox checked={level['A-level']} onChange={(e) => dispatch(setLevel({ 'A-level': e.target.checked }))} />} label="Maths ( A-level )" />
+              <FormControlLabel control={<Checkbox checked={level['Degree/Adult']} onChange={(e) => dispatch(setLevel({ 'Degree/Adult': e.target.checked }))} />} label="Maths ( Degree/Adult )" />
+            </FormGroup>
             <span className='button-box'>
               <Button
                 type="button"

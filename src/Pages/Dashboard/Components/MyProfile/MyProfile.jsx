@@ -94,7 +94,9 @@ const MyProfile = (props) => {
             <div className="about">
               <pre style={{ marginTop: '0.5rem', color: 'darkgrey' }}>{about}</pre>
             </div>
-            {level > -1 && <pre style={{ margin: '0.5rem 0', textWrap: 'pretty' }}>Tutoring : <strong>{levelNames[level]}</strong></pre>}
+            {level && <pre style={{ margin: '0.5rem 0', textWrap: 'pretty' }}>Tutoring : {Object.keys(level).filter(levelKey => level[levelKey]).map((levelKey, index, array) => {
+              return <strong key={index}>{levelNames[levelKey]}{index < array.length - 1 && ','}</strong>
+            })}</pre>}
             {qualificationArray.length > 0 && <>
               <h3 className="qualification-title"><strong>Qualifications</strong></h3>
               <div className="qualifications">

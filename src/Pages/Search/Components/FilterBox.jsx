@@ -19,7 +19,7 @@ const FilterBox = () => {
   useEffect(() => {
     const searchTeachers = async () => {
       const defaultFilters = {
-        level: -1,
+        level: null,
         distance: 3,
         gender: -1,
         isOnline: 1,
@@ -39,8 +39,8 @@ const FilterBox = () => {
         paramsGender = params.get('gender'),
         paramsExam = params.get('exam')
       let filterParams = {}
-      if (paramsLevel && parseInt(paramsLevel) > -1 && parseInt(paramsLevel) < 7)
-        filterParams.level = parseInt(paramsLevel)
+      if (paramsLevel)
+        filterParams.level = paramsLevel
       if (paramsGender && parseInt(paramsGender) > -1 && parseInt(paramsGender) < 7)
         filterParams.gender = parseInt(paramsGender)
       if (paramsExam) {
@@ -101,8 +101,6 @@ const FilterBox = () => {
           });
           return
         }
-        filterParams.level = parseInt(paramsLevel) || -1
-        if (filterParams.level < -1 || filterParams.level > 6) filterParams.level = -1
       } else if (paramsIsOnline && parseInt(paramsIsOnline) === 0) {
         SweetAlert.fire({
           imageUrl: '/assets/error-icon.png',
@@ -132,7 +130,7 @@ const FilterBox = () => {
 
   const searchHandle = () => {
     let filterParams = {};
-    if (level > -1) filterParams.level = level;
+    if (level) filterParams.level = level;
     if (isOnline > -1) filterParams.option = isOnline;
     if (isOnline === 0) {
       filterParams.distance = distance;
@@ -150,7 +148,7 @@ const FilterBox = () => {
 
   const clear = () => {
     const defaultFilters = {
-      level: -1,
+      level: null,
       distance: 3,
       gender: -1,
       isOnline: 1,
@@ -228,16 +226,16 @@ const FilterBox = () => {
                   <Select
                     aria-labelledby="maths-level"
                     id="demo-simple-select"
-                    value={level}
-                    onChange={(e) => dispatch(setLevel(parseInt(e.target.value)))}
+                    value={level || ' '}
+                    onChange={(e) => dispatch(setLevel(e.target.value === ' ' ? null : e.target.value))}
                   >
-                    <MenuItem value={-1}><em>None</em></MenuItem>
-                    <MenuItem value={0}>Maths ( 7+/11+ )</MenuItem>
-                    <MenuItem value={1}>Maths ( Primary )</MenuItem>
-                    <MenuItem value={2}>Maths ( Secondary )</MenuItem>
-                    <MenuItem value={3}>Maths ( GCSE )</MenuItem>
-                    <MenuItem value={4}>Maths ( A-level )</MenuItem>
-                    <MenuItem value={5}>Maths ( Degree/Adult )</MenuItem>
+                    <MenuItem value=' '><em>None</em></MenuItem>
+                    <MenuItem value='7+/11+'>Maths ( 7+/11+ )</MenuItem>
+                    <MenuItem value='Primary'>Maths ( Primary )</MenuItem>
+                    <MenuItem value='Secondary'>Maths ( Secondary )</MenuItem>
+                    <MenuItem value='GCSE'>Maths ( GCSE )</MenuItem>
+                    <MenuItem value='A-level'>Maths ( A-level )</MenuItem>
+                    <MenuItem value='Degree/Adult'>Maths ( Degree/Adult )</MenuItem>
                   </Select>
                 </FormControl>
                 <FormControl sx={{ m: 0, mt: 0 }} component="fieldset" variant="standard" style={{ width: '100%' }}>

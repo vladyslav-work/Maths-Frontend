@@ -25,8 +25,8 @@ const TutorView = (props) => {
       paramsGender = params.get('gender'),
       paramsExam = params.get('exam')
     let filterParams = {}
-    if (paramsLevel && parseInt(paramsLevel) && parseInt(paramsLevel) > -1 && parseInt(paramsLevel) < 7)
-      filterParams.level = parseInt(paramsLevel)
+    if (paramsLevel)
+      filterParams.level = paramsLevel
     if (paramsGender && parseInt(paramsGender) && parseInt(paramsGender) > -1 && parseInt(paramsGender) < 7)
       filterParams.gender = parseInt(paramsGender)
     if (paramsExam) {
@@ -83,8 +83,6 @@ const TutorView = (props) => {
         });
         return
       }
-      filterParams.level = parseInt(paramsLevel) || -1
-      if (filterParams.level < -1 || filterParams.level > 6) filterParams.level = -1
     }
     if (filterParams.isOnline === 0 && !filterParams.latitude) {
       SweetAlert.fire({

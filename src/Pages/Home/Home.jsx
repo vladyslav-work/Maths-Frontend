@@ -16,7 +16,7 @@ import { ReactComponent as UnderCurve } from '../../assets/images/undercurve.svg
 const Home = () => {
   const dispatch = useDispatch()
 
-  const [level, setLevel] = useState(-1);
+  const [level, setLevel] = useState(null);
   // const [location, setLocation] = useState(-1);
   // const [postcode, setPostcode] = useState('');
   // const [postcodeError, setPostcodeError] = useState(false)
@@ -29,7 +29,7 @@ const Home = () => {
   const navigate = useNavigate();
   const search = async () => {
     const defaultFilters = {
-      level: -1,
+      level: null,
       distance: 3,
       gender: -1,
       isOnline: -1,
@@ -39,7 +39,7 @@ const Home = () => {
       longitude: -1,
       load: 1
     }
-    if (level > -1) defaultFilters['level'] = parseInt(level)
+    if (level) defaultFilters['level'] = level
     // if (location > -1) {
     //   if (location === 0) {
     //     defaultFilters['isOnline'] = 1
@@ -72,7 +72,7 @@ const Home = () => {
     // }
     dispatch(setFilters(defaultFilters))
     let filterParams = {};
-    if (defaultFilters.level > -1) filterParams.level = level;
+    if (defaultFilters.level) filterParams.level = level;
     if (defaultFilters.isOnline > -1) filterParams.option = defaultFilters.isOnline;
     if (defaultFilters.isOnline === 0) {
       filterParams.distance = defaultFilters.distance;
@@ -138,17 +138,17 @@ const Home = () => {
               <Select
                 labelId="demo-simple-select-label"
                 id="demo-simple-select"
-                value={level < 0 ? '' : level}
+                value={level || ' '}
                 label="Maths Level"
                 onChange={handleLevelChange}
               >
-                <MenuItem value={0}>Maths ( All )</MenuItem>
-                <MenuItem value={1}>Maths ( 7+/11+ )</MenuItem>
-                <MenuItem value={2}>Maths ( Primary )</MenuItem>
-                <MenuItem value={3}>Maths ( Secondary )</MenuItem>
-                <MenuItem value={4}>Maths ( GCSE )</MenuItem>
-                <MenuItem value={5}>Maths ( A-level )</MenuItem>
-                <MenuItem value={6}>Maths ( Degree/Adult )</MenuItem>
+                <MenuItem value=' '>Maths ( All )</MenuItem>
+                <MenuItem value="7+/11+">Maths ( 7+/11+ )</MenuItem>
+                <MenuItem value="Primary">Maths ( Primary )</MenuItem>
+                <MenuItem value="Secondary">Maths ( Secondary )</MenuItem>
+                <MenuItem value="GCSE">Maths ( GCSE )</MenuItem>
+                <MenuItem value="A-level">Maths ( A-level )</MenuItem>
+                <MenuItem value="Degree/Adult">Maths ( Degree/Adult )</MenuItem>
               </Select>
             </FormControl>
             {/* <FormControl className='select'>
