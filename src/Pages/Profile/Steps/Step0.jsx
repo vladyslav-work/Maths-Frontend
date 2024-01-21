@@ -53,12 +53,12 @@ const Step0 = (props) => {
               value={level}
               onChange={(e) => dispatch(setLevel(e.target.value))}
             >
-              <FormControlLabel control={<Radio value={0} />} label="Maths (7+ / 11+)" />
-              <FormControlLabel control={<Radio value={1} />} label="Maths (Primary)" />
-              <FormControlLabel control={<Radio value={2} />} label="Maths (Secondary)" />
-              <FormControlLabel control={<Radio value={3} />} label="Maths (GCSE)" />
-              <FormControlLabel control={<Radio value={4} />} label="Maths (A-level)" />
-              <FormControlLabel control={<Radio value={5} />} label="Maths (Degree / Adult)" />
+              <FormControlLabel control={<Radio value={0} />} label="Maths ( 7+/11+ )" />
+              <FormControlLabel control={<Radio value={1} />} label="Maths ( Primary )" />
+              <FormControlLabel control={<Radio value={2} />} label="Maths ( Secondary )" />
+              <FormControlLabel control={<Radio value={3} />} label="Maths ( GCSE )" />
+              <FormControlLabel control={<Radio value={4} />} label="Maths ( A-level )" />
+              <FormControlLabel control={<Radio value={5} />} label="Maths ( Degree/Adult )" />
             </RadioGroup>
             <span className='button-box'>
               <Button
