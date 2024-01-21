@@ -61,7 +61,7 @@ const TutorBox = (props) => {
             </div>
           </div>
           <div className="main-side">
-            {about.length <= 100 ?
+            {about.length <= 100 && about.split('\n').length < 3?
               <pre style={{ margin: 0, color: '#5A5A5A' }} >{about}</pre> : !readMoreAbout ? <p style={{ margin: '0', color: '#5A5A5A' }}>{cutAbout}... <span className="read-more a blue" onClick={(e) => handleReadMore(e, true)}>Read more</span></p> : <pre style={{ margin: 0, color: '#5A5A5A' }} >{about}<br/><span className="read-more a blue" onClick={(e) => handleReadMore(e, false)}>Read less</span></pre>}
             <pre style={{ margin: '0.5rem 0' }}>Tutoring : <strong>{levelNames[level]}</strong></pre>
             <div className="qualifications">

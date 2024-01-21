@@ -28,7 +28,7 @@ const SignUp = () => {
         imageUrl: '/assets/success-icon.png',
         imageHeight: '100px',
         title: 'Thank you for your signup.',
-        html: 'I will send you an email for verification',
+        html: 'You should receive an email for verification',
         width: 600,
         confirmButtonColor: '#0099FF',
         customClass: {
@@ -55,61 +55,50 @@ const SignUp = () => {
 
   const createUser = async (user) => {
     if (waiting) return;
-    if (user.firstName.trim().length <= 0) {
-      return SweetAlert.fire({
+
+    const showErrorAlert = (text) => {
+      SweetAlert.fire({
         imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
-        text: 'First Name is Required',
+        text: text,
         confirmButtonColor: '#0099FF',
       });
+    };
+
+    const { firstName, lastName, email, password } = user;
+
+    if (firstName.trim().length <= 0) {
+      showErrorAlert('Please enter your first name');
+      return;
     }
-    if (user.lastName.trim().length <= 0) {
-      return SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Last Name is Required',
-        confirmButtonColor: '#0099FF',
-      });
+
+    if (lastName.trim().length <= 0) {
+      showErrorAlert('Please enter your last name');
+      return;
     }
-    if (user.email.trim() === '') {
-      return SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Email is Required',
-        confirmButtonColor: '#0099FF',
-      });
+
+    if (email.trim() === '') {
+      showErrorAlert('Please enter your email');
+      return;
     }
-    if ((!/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(user?.email.trim()))) {
-      return SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'You are writing invalid email address!',
-        confirmButtonColor: '#0099FF',
-      });
+
+    if (!/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(email.trim())) {
+      showErrorAlert('Please enter a valid email address');
+      return;
     }
-    if (user.password.trim() === '') {
-      return SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Password is Required',
-        confirmButtonColor: '#0099FF',
-      });
+
+    if (password === '') {
+      showErrorAlert('Please enter a password');
+      return;
     }
-    if (user.password.trim().length < 6) {
-      return SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Password length have to be longer than 6',
-        confirmButtonColor: '#0099FF',
-      });
+
+    if (password.length < 6) {
+      showErrorAlert('Password should be at least 6 characters long');
+      return;
     }
-    dispatch(signup(user))
+
+    dispatch(signup(user));
   };
 
   const handleSubmit = (e) => {

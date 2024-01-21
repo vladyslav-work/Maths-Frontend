@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { FormControl, InputLabel, Select, MenuItem, Box, FormControlLabel, Slider, FormLabel, TextField, Radio, RadioGroup } from '@mui/material';
+import { FormControl, Select, MenuItem, Box, FormControlLabel, Slider, FormLabel, TextField, Radio, RadioGroup } from '@mui/material';
 import Button from '@mui/material/Button';
 import SweetAlert from 'sweetalert2'
 import { useDispatch, useSelector } from 'react-redux';
@@ -20,7 +20,7 @@ const FilterBox = () => {
     const searchTeachers = async () => {
       const defaultFilters = {
         level: -1,
-        distance: 30,
+        distance: 3,
         gender: -1,
         isOnline: 1,
         price: [0, 100],
@@ -124,7 +124,7 @@ const FilterBox = () => {
         return
       }
       console.log('setFiltering', filterParams);
-      dispatch(setFilters({...defaultFilters, ...filterParams}))
+      dispatch(setFilters({ ...defaultFilters, ...filterParams }))
       dispatch(fetchTutors(filterParams))
     }
     searchTeachers()
@@ -146,12 +146,12 @@ const FilterBox = () => {
     const url = '/search?' + params.toString();
     navigate(url);
   };
-  
+
 
   const clear = () => {
     const defaultFilters = {
       level: -1,
-      distance: 30,
+      distance: 3,
       gender: -1,
       isOnline: 1,
       price: [0, 100],
@@ -208,7 +208,7 @@ const FilterBox = () => {
     <div className='filter-box'>
       <div className="box bd-grey">
         <div className="search-box">
-          <h2>Filter Options</h2>
+          <h2 style={{ marginTop: '0' }}>Filter Options</h2>
           <Box
             component="form"
             onSubmit={null}
@@ -223,28 +223,27 @@ const FilterBox = () => {
             <div style={{ width: '100%' }} className='sub-search-box'>
               <div style={{ width: '100%' }} className='name-box'>
                 <FormControl fullWidth>
-                  <InputLabel id="demo-simple-select-label">Math Level</InputLabel>
+                  <FormLabel id="maths-level" className='label'> Maths Level</FormLabel>
+                  {/* <InputLabel id="demo-simple-select-label">Math Level</InputLabel> */}
                   <Select
-                    labelId="demo-simple-select-label"
+                    aria-labelledby="maths-level"
                     id="demo-simple-select"
-                    defaultValue={-1}
                     value={level}
-                    label="Math Level"
                     onChange={(e) => dispatch(setLevel(parseInt(e.target.value)))}
                   >
-                    <MenuItem value={-1}>Any Level</MenuItem>
-                    <MenuItem value={0}>Maths(7+/11+)</MenuItem>
-                    <MenuItem value={1}>Maths(Primary)</MenuItem>
-                    <MenuItem value={2}>Maths(Secondary)</MenuItem>
-                    <MenuItem value={3}>Maths(GCSE)</MenuItem>
-                    <MenuItem value={4}>Maths(A-level)</MenuItem>
-                    <MenuItem value={5}>Maths(Degree/Adult)</MenuItem>
+                    <MenuItem value={-1}><em>None</em></MenuItem>
+                    <MenuItem value={0}>Maths ( 7+/11+ )</MenuItem>
+                    <MenuItem value={1}>Maths ( Primary )</MenuItem>
+                    <MenuItem value={2}>Maths ( Secondary )</MenuItem>
+                    <MenuItem value={3}>Maths ( GCSE )</MenuItem>
+                    <MenuItem value={4}>Maths ( A-level )</MenuItem>
+                    <MenuItem value={5}>Maths ( Degree/Adult )</MenuItem>
                   </Select>
                 </FormControl>
-
                 <FormControl sx={{ m: 0, mt: 0 }} component="fieldset" variant="standard" style={{ width: '100%' }}>
                   {/* <FormLabel component="label" sx={{ mb: 1 }} style={{ fontWeight: 600 }}>Lesson Location</FormLabel> */}
-                  <RadioGroup value={isOnline} onChange={handleIsOnlineChange} defaultValue={1} row className='name-box'>
+                  <FormLabel id="location" className='label'> Location </FormLabel>
+                  <RadioGroup aria-labelledby="location" value={isOnline} onChange={handleIsOnlineChange} defaultValue={1} row className='name-box'>
                     <FormControlLabel
                       control={
                         <Radio value={1} />
@@ -256,9 +255,15 @@ const FilterBox = () => {
                       label="Face To Face"
                     />
                   </RadioGroup>
-                  {isOnline === 0 && <><TextField label="Postcode" variant="outlined"
-                    placeholder="your postcode" className='name-box' style={{ width: '100%', margin: 0 }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))} />
-                    <p id="distance" style={{ margin: "0.5rem 0 0 0" }}>Distance : Within {distance} Miles</p>
+                </FormControl>
+                {isOnline === 0 && <>
+                  <FormControl fullWidth>
+                    <FormLabel className='label'>Postcode</FormLabel>
+                    <TextField label="Postcode" variant="outlined"
+                      placeholder="your postcode" style={{ width: '100%', margin: 0 }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))} />
+                  </FormControl>
+                  <FormControl fullWidth>
+                    <FormLabel><span className='label'>Distance</span> : Within {distance} Miles</FormLabel>
                     <div style={{ padding: '0 0.5rem', width: '100%' }}>
                       <Slider
                         aria-label="distance"
@@ -269,13 +274,12 @@ const FilterBox = () => {
                         max={30}
                         value={distance}
                         onChange={setNewDistance}
-                      /></div>
-                  </>}
-                </FormControl>
-              </div>
-              <div style={{ width: '100%', marginTop: 0 }} className='name-box'>
-                <FormControl className='name-box'>
-                  <FormLabel id="price-price">Pricing Price : {valuetext(price[0])} ~ {valuetext(price[1])}</FormLabel>
+                      />
+                    </div>
+                  </FormControl>
+                </>}
+                <FormControl fullWidth>
+                  <FormLabel id="price-price"> <span className='label'>Pricing</span> : {valuetext(price[0])} - {valuetext(price[1])}</FormLabel>
                   <div style={{ padding: '0 0.5rem', width: '100%' }}><Slider
                     getAriaLabel={() => 'Minimum distance'}
                     value={price}
@@ -286,19 +290,16 @@ const FilterBox = () => {
                     disableSwap
                     aria-labelledby="price-price"
                   /></div>
-
                 </FormControl>
                 <FormControl fullWidth>
-                  <InputLabel id="demo-simple-select-label">Exam board</InputLabel>
+                  <FormLabel id="exam-board" className='label'> Exam board</FormLabel>
                   <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    defaultValue={''}
-                    value={exam}
-                    label="Math Level"
+                    id="exam-board"
+                    value={exam === '' ? ' ' : exam}
+                    placeholder='Exam Board'
                     onChange={(e) => dispatch(setExam(e.target.value))}
                   >
-                    <MenuItem value=''>Any Exam Board</MenuItem>
+                    <MenuItem value=' '><em>None</em></MenuItem>
                     <MenuItem value='AQA'>AQA</MenuItem>
                     <MenuItem value='OCR'>OCR</MenuItem>
                     <MenuItem value='Edexcel'>Edexcel</MenuItem>
@@ -308,16 +309,13 @@ const FilterBox = () => {
                   </Select>
                 </FormControl>
                 <FormControl fullWidth>
-                  <InputLabel id="demo-simple-select-label">Gender</InputLabel>
+                  <FormLabel id="demo-simple-select-label" className='label'>Gender</FormLabel>
                   <Select
-                    labelId="demo-simple-select-label"
                     id="demo-simple-select"
                     value={gender}
-                    defaultValue={-1}
-                    label="Gender"
                     onChange={(e) => dispatch(setGender(parseInt(e.target.value)))}
                   >
-                    <MenuItem value={-1}>Any Gender</MenuItem>
+                    <MenuItem value={-1}><em>None</em></MenuItem>
                     <MenuItem value={0}>Female</MenuItem>
                     <MenuItem value={1}>Male</MenuItem>
                     <MenuItem value={2}>Other</MenuItem>
@@ -325,7 +323,7 @@ const FilterBox = () => {
                 </FormControl>
               </div>
             </div>
-            <span style={{ width: '100%', gap: '0.5rem' }} className='name-box'>
+            <span style={{ width: '100%', gap: '0.5rem', marginTop: '0.5rem' }} className='name-box'>
               <Button
                 type="button"
                 variant="contained"

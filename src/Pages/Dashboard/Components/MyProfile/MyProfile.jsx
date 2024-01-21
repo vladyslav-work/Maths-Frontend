@@ -10,6 +10,7 @@ import { API_URL } from "../../../../api";
 const MyProfile = (props) => {
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
+  const defaultUserAvatar = '/assets/image/user/User-avatar.svg.png'
   const socialLinkIcons = {
     'facebook': <Facebook />,
     'website': <Web />,
@@ -19,89 +20,93 @@ const MyProfile = (props) => {
     'whatsapp': <WhatsApp />
   }
   const navigate = useNavigate()
-  const { avatar, location, about, price, qualifications, title, isOnline, gender, links, email, phone, level, _id } = useSelector(state => state.profile.user)
-  const { firstName, lastName, billedAt, createdAt } = useSelector(state => state.main)
+  const { avatar, location, about, price, qualifications, title, isOnline, gender, links, email, phone, level, _id, status } = useSelector(state => state.profile.user)
+  const { firstName, lastName, /* billedAt, createdAt */ } = useSelector(state => state.main)
   const { levelNames } = useSelector(state => state.main)
-  const qualificationArray = Object.keys(qualifications).filter(key => qualifications[key] > 0 && key!=='Student')
+  const qualificationArray = Object.keys(qualifications).filter(key => qualifications[key] > 0 && key !== 'Student')
   const availableLinkObject = {}
   Object.keys(links).filter(key => links[key]).forEach(key => availableLinkObject[key] = links[key])
   const costText = value => `\u00A3${value}`;
-  const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
+  const defaultAvatar = gender === 1 ? femaleAvatar : gender === 0 ? maleAvatar : defaultUserAvatar
   const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
 
-  let mark = ''
+  // let mark = ''
 
-  if (billedAt) {
-    // Convert the billedAt value into a Date object (assuming billedAt is in a valid date format)
-    const billedAtDate = new Date(billedAt);
-    const oneYearAgo = new Date();
-    oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
-    // Check if billedAt is before one year ago
-    const isExpired = billedAtDate < oneYearAgo;
-    mark = isExpired ? 'Expired' : 'Paid';
-  } else {
-    // Convert the createdAt value into a Date object (assuming createdAt is in a valid date format)
-    const createdAtDate = new Date(createdAt);
-    const threeMonthsAgo = new Date();
-    threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
-    // Check if createdAt is before three months ago
-    const isExpired = createdAtDate < threeMonthsAgo;
-    mark = isExpired ? 'Expired' : 'Trial';
-  }
+  // if (billedAt) {
+  //   // Convert the billedAt value into a Date object (assuming billedAt is in a valid date format)
+  //   const billedAtDate = new Date(billedAt);
+  //   const oneYearAgo = new Date();
+  //   oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+  //   // Check if billedAt is before one year ago
+  //   const isExpired = billedAtDate < oneYearAgo;
+  //   mark = isExpired ? 'Expired' : 'Paid';
+  // } else {
+  //   // Convert the createdAt value into a Date object (assuming createdAt is in a valid date format)
+  //   const createdAtDate = new Date(createdAt);
+  //   const threeMonthsAgo = new Date();
+  //   threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+  //   // Check if createdAt is before three months ago
+  //   const isExpired = createdAtDate < threeMonthsAgo;
+  //   mark = isExpired ? 'Expired' : 'Trial';
+  // }
 
 
   return (
     <div className="my-profile bd-grey">
-      <div className="billed" style={{backgroundColor: mark !== 'Expired' ? '#0262C2' : '#e2ad00'}}>{mark}</div>
+      {/* <div className="billed" style={{backgroundColor: mark !== 'Expired' ? '#0262C2' : '#e2ad00'}}>{mark}</div> */}
       <div className="avatar">
-        <div className="image" style={{backgroundImage: `url(${userAvatar})`}}></div>
-        <div className="button"><Button variant="contained" style={{ textWrap: 'nowrap' }} onClick={() => navigate('/profile')} className="bg-blue">{_id ? 'Edit' : 'Add'}</Button></div>
+        <div className="image" style={{ backgroundImage: `url(${userAvatar})` }}></div>
+        <div className="button"><Button variant="contained" style={{ textWrap: 'nowrap' }} onClick={() => navigate('/profile')} className="bg-blue">{_id ? 'Edit profile' : 'Create profile'}</Button></div>
       </div>
       <div className="description">
         <div className="tutor-header">
           <div className="text">
-            <div className="main-text">
-              <div className="names">
-                <span className="name">{firstName}</span>
-                <span className="name">{lastName}</span>
+            {_id && status > 0 && <>
+              <div className="main-text">
+                <div className="names">
+                  <span className="name">{firstName}</span>
+                  <span className="name">{lastName}</span>
+                </div>
+                <div className="title blue">{title}</div>
               </div>
-              <div className="title blue">{title}</div>
-            </div>
-            <div className="info">
-              <div className="info-items">
-                {location && <span className="info-item"><LocationOnOutlined /> {location}</span>}
-                {email && <span className="info-item grey"><EmailOutlined /> {email}</span>}
-                {phone && <span className="info-item grey"><PhoneOutlined /> {phone}</span>}
+              <div className="info">
+                <div className="info-items">
+                  {location && <span className="info-item"><LocationOnOutlined /> {location}</span>}
+                  {email && <span className="info-item grey"><EmailOutlined /> {email}</span>}
+                  {phone && <span className="info-item grey"><PhoneOutlined /> {phone}</span>}
+                </div>
               </div>
-            </div>
+            </>}
           </div>
-          <div className="button"><Button variant="contained" style={{ textWrap: 'nowrap' }} onClick={() => navigate('/profile')} className="bg-blue">{_id ? 'Edit' : 'Add'}</Button></div>
+          <div className="button"><Button variant="contained" style={{ textWrap: 'nowrap' }} onClick={() => navigate('/profile')} className="bg-blue">{_id ? 'Edit profile' : 'Create profile'}</Button></div>
         </div>
-        <hr />
-        <div className="tutor-body">
-          <div className="right-side">
-            <div className="price">
-              <span className="blue">{costText(price[0])} ~ {price[1]}</span> hr
+        {_id && status > 0 && <><hr />
+          <div className="tutor-body">
+            <div className="right-side">
+              <div className="price">
+                <span className="blue">{costText(price[0])} ~ {price[1]}</span> hr
+              </div>
+              <div className="available">
+                {isOnline === 1 && <span className="info-item grey"><ComputerOutlined /> Online</span>}
+                {isOnline === 0 && <span className="info-item grey"><PersonOutlined /> Face To Face</span>}
+              </div>
             </div>
-            <div className="available">
-              {isOnline === 1 && <span className="info-item grey"><ComputerOutlined /> Online</span>}
-              {isOnline === 0 && <span className="info-item grey"><PersonOutlined /> Face To Face</span>}
+            <div className="about">
+              <pre style={{ marginTop: '0.5rem', color: 'darkgrey' }}>{about}</pre>
             </div>
-          </div>
-          <div className="about">
-            <pre style={{ marginTop: '0.5rem', color: 'darkgrey' }}>{about}</pre>
-          </div>
-          {level > -1 && <pre style={{ margin: '0.5rem 0', textWrap: 'pretty' }}>Tutoring : <strong>{levelNames[level]}</strong></pre>}
-          {qualificationArray.length > 0 && <>
-            <h3 className="qualification-title"><strong>Qualifications</strong></h3>
+            {level > -1 && <pre style={{ margin: '0.5rem 0', textWrap: 'pretty' }}>Tutoring : <strong>{levelNames[level]}</strong></pre>}
+            {qualificationArray.length > 0 && <>
+              <h3 className="qualification-title"><strong>Qualifications</strong></h3>
+              <div className="qualifications">
+                {qualificationArray.map((qualification, index) => (<span key={index} className="qualification blue bd-blue">{qualification}</span>))}
+              </div></>}
+            {Object.keys(availableLinkObject).length > 0 && <h3 className="qualification-title"><strong>Social Links</strong></h3>}
             <div className="qualifications">
-              {qualificationArray.map((qualification, index) => (<span key={index} className="qualification blue bd-blue">{qualification}</span>))}
-            </div></>}
-          {Object.keys(availableLinkObject).length > 0 && <h3 className="qualification-title"><strong>Social Links</strong></h3>}
-          <div className="qualifications">
-            {Object.keys(availableLinkObject).map((linkName, index) => (<span key={index} className="qualification social-link blue bd-blue">{socialLinkIcons[linkName]}  {availableLinkObject[linkName]}</span>))}
+              {Object.keys(availableLinkObject).map((linkName, index) => (<span key={index} className="qualification social-link blue bd-blue">{socialLinkIcons[linkName]}  {availableLinkObject[linkName]}</span>))}
+            </div>
           </div>
-        </div>
+        </>}
+
       </div>
     </div>
   )

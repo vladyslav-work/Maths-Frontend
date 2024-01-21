@@ -15,13 +15,14 @@ const Step3 = (props) => {
   const {goBack, goNext, save} = props
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
+  const defaultUserAvatar = '/assets/image/user/User-avatar.svg.png'
 
   const { title, about, avatar, gender, links, publish, isAgency } = useSelector(state => state.profile.information)
   const [newLink, setNewLink] = useState(null)
   const [error, setError] = useState({})
   const [linkError, setLinkError] = useState({})
 
-  const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
+  const defaultAvatar = gender === 1 ? femaleAvatar : gender === 0 ? maleAvatar : defaultUserAvatar
   const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
   console.log('userAvatar', userAvatar);
   const dispatch = useDispatch()
@@ -151,8 +152,8 @@ const Step3 = (props) => {
                   onChange={(e) => setNewGender(e.target.value)} className='gender-select'
                   style={{ border: error['gender'] ? 'solid red 1px' : 0, borderRadius: '5px' }}
                 >
-                  <FormControlLabel value="0" control={<Radio />} label="Female" className='grey' />
-                  <FormControlLabel value="1" control={<Radio />} label="Male" className='grey' />
+                  <FormControlLabel value="0" control={<Radio />} label="Male" className='grey' />
+                  <FormControlLabel value="1" control={<Radio />} label="Female" className='grey' />
                   <FormControlLabel value="2" control={<Radio />} label="Other" className='grey' />
                 </RadioGroup>
               </FormControl>}

@@ -3,19 +3,24 @@ import { CircularProgress, Button } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import TutorBox from './TutorBox/TutorBox';
 import { loadMore } from '../../../store/search'
+import {ReactComponent as UnderCurve} from '../../../assets/images/undercurve.svg'
 
 const ResultBox = () => {
   const dispatch = useDispatch()
   const { resultCount, results, loading } = useSelector(state => state.search)
   const loadedAll = resultCount >= results.length
 
-  const resultText = resultCount === 0 ? 'No Tutor' : `${resultCount} Maths Tutor${resultCount === 1 ? '' : 's'}`
+  const resultText = resultCount === 0 ? '' : `${resultCount} Maths Tutor${resultCount === 1 ? '' : 's'}`
 
 
   return (
       <div className='result-box'>
+        {resultCount === 0 && <div className='no-tutor'>
+            <div className='sub-title'>No tutors Found</div>
+            <UnderCurve />
+          </div>}
         <div className='name-box'>
-          <span style={{fontSize:'18pt'}}>{resultText}</span>
+          <span style={{fontSize:'22pt'}}>{resultText}</span>
         </div>
         <div className='search-box'>
           {results.map((tutor, index) => (<TutorBox key={index} tutor={tutor} />))}

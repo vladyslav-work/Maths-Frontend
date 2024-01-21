@@ -56,7 +56,7 @@ const Contact = () => {
     if(contact.fullName.length > 100) newError.fullName = `Length limit : 100 characters. Current : ${contact.fullName.length}`
     if(contact.message.length > 1000) newError.message = `Length limit : 1000 characters. Current : ${contact.message.length}`
     if(contact.email.trim().length === 0) newError.email = 'Please input your email.'
-    if(contact.fullName.trim().length === 0) newError.fullName = 'Please input your fullName.'
+    if(contact.fullName.trim().length === 0) newError.fullName = 'Please input your full name.'
     if(contact.message.trim().length === 0) newError.message = 'Please input your message.'
     setError(newError)
     if(Object.keys(newError).length > 0) return
@@ -89,7 +89,7 @@ const Contact = () => {
                   className="heading"
                   style={{ maxWidth: '700px', marginBottom: '12px', fontSize: '17px', fontFamily: 'Open Sans' }}
                 >
-                  If you would like to get in touch, don't hesitate to drop us a message by emailing us at <span className='blue'>info@mathsdirectory.co.uk</span>. Or alternatively, write your message below:
+                  If you would like to get in touch, don't hesitate to drop us a message by emailing us at <span className='blue'>hello@mathsdirectory.co.uk</span>. Or alternatively, write your message below:
                 </p>
               </div>
               <hr style={{ width: '98%' }} />

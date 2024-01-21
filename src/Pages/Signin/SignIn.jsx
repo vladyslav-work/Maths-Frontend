@@ -28,36 +28,41 @@ const SignIn = () => {
   });
 
   const createUser = (user) => {
-    if(waiting) return;
-    if (user.email.trim() === '') {
-      return SweetAlert.fire({
+    if (waiting) return;
+
+    const showErrorAlert = (text) => {
+      SweetAlert.fire({
         imageUrl: '/assets/error-icon.png',
         imageHeight: '100px',
         title: 'Oops...',
-        text: 'Email is Required',
+        text: text,
         confirmButtonColor: '#0099FF',
       });
+    };
+
+    const { email, password } = user;
+
+    if (email.trim() === '') {
+      showErrorAlert('Please enter your email');
+      return;
     }
-    
-    if (!(/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(user?.email.trim()))) {
-      return SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'You are writing invalid email address!',
-        confirmButtonColor: '#0099FF',
-      });
-      } 
-    if (user.password.trim() === '') {
-      return SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Password is Required',
-        confirmButtonColor: '#0099FF',
-      });
+
+    if (!/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(email.trim())) {
+      showErrorAlert('Please enter a valid email address');
+      return;
     }
-    dispatch(login(user))
+
+    if (password === '') {
+      showErrorAlert('Please enter a password');
+      return;
+    }
+
+    if (password.length < 6) {
+      showErrorAlert('Password should be at least 6 characters long');
+      return;
+    }
+
+    dispatch(login(user));
   };
 
   const handleSubmit = (e) => {

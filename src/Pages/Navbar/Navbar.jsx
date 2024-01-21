@@ -12,12 +12,14 @@ import { API_URL } from '../../api';
 const Navbar = () => {
   const isAuth = useSelector(state => !!state.main.userId)
   const { firstName, lastName } = useSelector(state => state.main)
-  const { avatar, gender } = useSelector(state => state.profile.user)
-  const unreadMessageCount = useSelector( state => state.profile.messages.filter(message => !message.read).length)
+  const { avatar, gender, _id: profileId, status } = useSelector(state => state.profile.user)
+  const unreadMessageCount = useSelector(state => state.profile.messages.filter(message => !message.read).length)
   const fullName = isAuth ? `${firstName.charAt(0).toUpperCase() + firstName.slice(1)} ${lastName.length > 0 ? lastName.charAt(0).toUpperCase() + '.' : ''}` : '';
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
-  const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
+  const userAvatar = '/assets/image/user/User-avatar.svg.png'
+
+  const defaultAvatar = gender === 1 ? femaleAvatar : gender === 0 ? maleAvatar : userAvatar
   const [menuOpen, setMenuOpen] = useState(false);
 
   const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -55,52 +57,62 @@ const Navbar = () => {
         </Link>
       </div>
 
-        <ul className="nav-container">
-          <li>
-            <Link className="nav-item" to="/">
-              Home
-            </Link>
+      <ul className="nav-container">
+        <li>
+          <Link className="nav-item" to="/">
+            Home
+          </Link>
+        </li>
+        <li>
+          <Link className="nav-item" to="/search">
+            Find maths tutor
+          </Link>
+        </li>
+        <li>
+          <Link className="nav-item" to="/contact">
+            Contact us
+          </Link>
+        </li>
+        {isAuth
+          ? <li className='profile' onClick={handleClick} ref={profileMenuRef}>
+            <span className='name'><strong>Nicholas teacher</strong></span>
+            <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${API_URL}${avatar}` : defaultAvatar})` }}></div>
+            {showProfileMenu && (<div className="profile-menu" >
+              <ul>
+                {
+                  profileId && status > 0
+                    ? <>
+                      <li><Link to="/dashboard">{fullName}</Link></li>
+                      <hr />
+                      <li><Link to='/dashboard'>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</Link></li>
+                    </>
+                    : <>
+                      <li><Link to="/profile">{fullName}</Link></li>
+                      <hr />
+                      <li><Link to='/profile'>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</Link></li>
+                    </>
+                }
+                <li><Link to="/billing">Billing</Link></li>
+                <li><Link to='/' onClick={() => {
+                  logoutHandle()
+                }}>Logout</Link></li>
+              </ul>
+            </div>)}
           </li>
-          <li>
-            <Link className="nav-item" to="/search">
-              Find maths tutor
-            </Link>
-          </li>
-          <li>
-            <Link className="nav-item" to="/contact">
-              Contact us
-            </Link>
-          </li>
-          {isAuth
-            ? <li className='profile' onClick={handleClick} ref={profileMenuRef}>
-              <span className='name'><strong>Nicholas teacher</strong></span>
-              <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${API_URL}${avatar}` : defaultAvatar})` }}></div>
-              {showProfileMenu && (<div className="profile-menu" >
-                <ul>
-                  <li><Link to="/dashboard">{fullName}</Link></li>
-                  <hr />
-                  <li><Link to='/dashboard'>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</Link></li>
-                  <li><Link to="/billing">Billing</Link></li>
-                  <li><Link to='/' onClick={() => {
-                    logoutHandle()
-                  }}>Logout</Link></li>
-                </ul>
-              </div>)}
-            </li>
-            : (<>
+          : (<>
             <li>
-                <Link className="nav-item" to="/signin">
-                  Sign in
-                </Link>
-              </li>
-              <li>
-                <Link className="nav-item bg-blue join" to="/signup">
-                  Join maths directory
-                </Link>
-              </li>
-              
-            </>)}
-        </ul>
+              <Link className="nav-item" to="/signin">
+                Sign in
+              </Link>
+            </li>
+            <li>
+              <Link className="nav-item bg-blue join" to="/signup">
+                Join maths directory
+              </Link>
+            </li>
+
+          </>)}
+      </ul>
 
       {/* Mobile menu  */}
       <div className={'right ' + (menuOpen && 'active')}>

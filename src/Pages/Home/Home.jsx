@@ -30,7 +30,7 @@ const Home = () => {
   const search = async () => {
     const defaultFilters = {
       level: -1,
-      distance: 30,
+      distance: 3,
       gender: -1,
       isOnline: -1,
       price: [0, 100],
@@ -173,7 +173,7 @@ const Home = () => {
             <Button variant="contained" className='button' onClick={search}>Search
             </Button>
           </div>
-          <div className='levels-box'><pre>11+    Primary    Secondary    GCSE    A Level    University</pre></div>
+          <div className='levels-box'><pre>11+     Primary     Secondary     GCSE     A Level     University</pre></div>
         </div>
         <PhotoBox />
       </div>
