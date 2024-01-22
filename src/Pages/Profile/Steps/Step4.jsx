@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import SweetAlert from 'sweetalert2';
 import { setQualifications } from '../../../store/setProfile'
-import { FormLabel,  FormControl, FormControlLabel, RadioGroup, Radio } from '@mui/material';
+import { FormLabel,  FormControl, FormControlLabel, RadioGroup, Radio, FormGroup, Checkbox } from '@mui/material';
+import { showErrorMessage } from '../../../utils';
 
 const Step2 = (props) => {
+  const [term, setTerm] = useState(false)
   const {goBack, goNext, save} = props
   const dispatch = useDispatch()
   const { qualifications } = useSelector(state => state.profile.information)
@@ -15,16 +16,8 @@ const Step2 = (props) => {
     answersCount -= 1
   }
   const next = () => {
-    if (answersCount < 5) {
-      SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Please answer all questions.',
-        confirmButtonColor: '#0099FF',
-      });
-      return;
-    }
+    if (answersCount < 5) return showErrorMessage('Please answer all questions')
+    if (!term) return showErrorMessage('Please confirm the "Terms and Conditions"')
     goNext()
   }
 
@@ -53,7 +46,7 @@ const Step2 = (props) => {
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <div style={{ maxWidth: '800px', width: '100%' }}>
             <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center'}}  className='name-box qualification'>
-              <FormLabel id="demo-row-radio-buttons-group-label">Degree</FormLabel>
+              <FormLabel id="demo-row-radio-buttons-group-label">Do you have degree?</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -68,7 +61,7 @@ const Step2 = (props) => {
               </RadioGroup>
             </FormControl>
             <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center'}}  className='name-box qualification'>
-              <FormLabel id="demo-row-radio-buttons-group-label">Qualified Teacher</FormLabel>
+              <FormLabel id="demo-row-radio-buttons-group-label">Are you a qualified teacher (e.g. teaching certificate)?</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -83,7 +76,7 @@ const Step2 = (props) => {
               </RadioGroup>
             </FormControl>
             <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center'}}  className='name-box qualification'>
-              <FormLabel id="demo-row-radio-buttons-group-label">Examiner</FormLabel>
+              <FormLabel id="demo-row-radio-buttons-group-label">Have you been an examiner last five years?</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -98,7 +91,7 @@ const Step2 = (props) => {
               </RadioGroup>
             </FormControl>
             <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center'}}  className='name-box qualification'>
-              <FormLabel id="demo-row-radio-buttons-group-label">Enhanced DBS</FormLabel>
+              <FormLabel id="demo-row-radio-buttons-group-label">Do you have an enhanced DBS? (not a basic DBS).</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -113,7 +106,7 @@ const Step2 = (props) => {
               </RadioGroup>
             </FormControl>
             <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center'}}  className='name-box qualification'>
-              <FormLabel id="demo-row-radio-buttons-group-label">Are you currently studying?</FormLabel>
+              <FormLabel id="demo-row-radio-buttons-group-label">Are currently study for your A-levels or Degree?</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -142,6 +135,15 @@ const Step2 = (props) => {
                 <FormControlLabel value="0" control={<Radio />} label="University" />
               </RadioGroup>
             </FormControl>
+            <FormGroup
+              aria-labelledby="demo-radio-buttons-group-label"
+              defaultValue="-1"
+              name="radio-buttons-group"
+              style={{marginTop: '3rem'}}
+            >
+              <FormControlLabel control={<Checkbox checked={term} onChange={(e) => setTerm(e.target.checked)}/>}  className='term-label' label="Terms and Conditions" >Terms and Conditions</FormControlLabel>
+              <p style={{margin: 0}}>By agreeing to our terms and conditions, you acknowledge that any false or misleading information (e.g. having a teaching qualification) provided will result in your profile being suspended.</p>
+            </FormGroup>
             <span className='button-box'  style={{ maxWidth: '800px' }}>
               <Button
                 type="button"

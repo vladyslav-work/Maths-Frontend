@@ -1,5 +1,6 @@
 import React from 'react';
-import { Instagram, Twitter, LinkedIn, Web, Facebook } from '@mui/icons-material';
+import { Instagram, LinkedIn, Web, Facebook } from '@mui/icons-material';
+import { ReactComponent as Twitter } from '../../../assets/images/twitter.svg';
 
 const SocialLinksBox = (props) => {
   const { socialLinks } = props.tutor

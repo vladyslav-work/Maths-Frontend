@@ -74,11 +74,11 @@ const Billing = () => {
     let newError = {}
     console.log(card);
     const body = {
-      card : card.replace(/ /g, ''),
-      expire : expire.replace(/\//g, ''),
+      card: card.replace(/ /g, ''),
+      expire: expire.replace(/\//g, ''),
       cvc
     }
-     card.replace(/ /g, '')
+    card.replace(/ /g, '')
     if (name.trim().length === 0) newError.name = 'Please input your name'
     if (body.card.trim().length !== 16) newError.card = 'Please input valid card number'
     if (body.card.trim().length === 0) newError.card = 'Please input your name'
@@ -113,7 +113,7 @@ const Billing = () => {
   const handleClick = () => {
     setLoading(true)
     const body = handleError()
-    if(!body) return
+    if (!body) return
     const expire_month = parseInt(body.expire.trim().slice(0, 2));
     const expire_year = 2000 + parseInt(body.expire.trim().slice(2));
     window.Stripe.card.createToken(
@@ -185,6 +185,10 @@ const Billing = () => {
     <div className="page-title">
       Manage subscriptions
     </div>
+    <p style={{width: '100%', padding: '32px', textAlign: 'center', margin:0}}>By paying for one year subscription, this will entitle you to
+      have your profile on the website, allow search engines to
+      find you (if you selected that) and parents to message you
+      and respond.</p>
     <div className="main-box">
       <div className="billing-description">
         <div className="description-main">

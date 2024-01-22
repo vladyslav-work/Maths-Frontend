@@ -131,8 +131,7 @@ const Step3 = (props) => {
                 <FormLabel id="demo-row-radio-buttons-group-label" className='mb-1'>Upload a professional profile of yourself or your company's logo</FormLabel>
                 <div style={{ display: 'flex', justifyContent: 'center' }}>
                   <div className='image-input'>
-                    <div className='avatar' style={{backgroundImage: `url("${userAvatar}")`}}>
-                    </div>
+                    
                     <UploadAvatar/>
                   </div>
                 </div>

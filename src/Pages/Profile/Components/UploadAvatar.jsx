@@ -1,31 +1,31 @@
 import React from "react";
-import { Button, LinearProgress } from "@mui/material";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { setAvatar } from "../../../store/setProfile";
 import { API_URL } from "../../../api";
+import { AddCircle } from "@mui/icons-material";
 
 export default function UploadAvatar() {
-  const {avatar} = useSelector(state => state.profile.information)
+  const { avatar, gender } = useSelector(state => state.profile.information)
+
+  const maleAvatar = '/assets/image/user/male.png'
+  const femaleAvatar = '/assets/image/user/female.png'
+  const defaultUserAvatar = '/assets/image/user/User-avatar.svg.png'
+  const defaultAvatar = gender === 1 ? femaleAvatar : gender === 0 ? maleAvatar : defaultUserAvatar
+  const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
+
   const dispatch = useDispatch()
-  const [uploadProgress, setUploadProgress] = React.useState(0);
   const handleFileUpload = (event) => {
     const file = event.target.files[0];
     const formData = new FormData();
     formData.append('file', file);
     formData.append('avatar', avatar)
-    axios.post(`${API_URL}/api/teachers/upload`, formData, {
-      onUploadProgress: (progressEvent) => {
-        const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-        setUploadProgress(percentCompleted);
-      }
-    })
+    axios.post(`${API_URL}/api/teachers/upload`, formData)
       .then(response => {
         dispatch(setAvatar(response.data?.avatar))
       })
       .catch(error => {
         console.error(error);
-        // handle error here
       });
   };
 
@@ -38,17 +38,11 @@ export default function UploadAvatar() {
         style={{ display: 'none' }}
         onChange={handleFileUpload}
       />
-      <LinearProgress variant="determinate" value={uploadProgress} style={{ display: uploadProgress === 0 || uploadProgress === 100 ? 'none' : 'block' }} />
-      <div className="avatar-buttons">
-        <label htmlFor="contained-button-file">
-          <Button variant="contained" color="primary" component="span">
-            Upload
-          </Button>
-        </label>
-        <Button variant="contained" color="primary" component="span">
-          Remove
-        </Button>
-      </div>
+      <label htmlFor="contained-button-file">
+        <div className='avatar' style={{ backgroundImage: `url("${userAvatar}")` }}>
+          <AddCircle className="add-icon" fontSize="large"/>
+        </div>
+      </label>
     </div>
   );
 }

@@ -92,7 +92,7 @@ const Navbar = () => {
                       <li><Link to='/profile'>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</Link></li>
                     </>
                 }
-                <li><Link to="/billing">Billing</Link></li>
+                {/* <li><Link to="/billing">Subscription</Link></li> */}
                 <li><Link to='/' onClick={() => {
                   logoutHandle()
                 }}>Logout</Link></li>
@@ -141,11 +141,11 @@ const Navbar = () => {
                 <span>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</span>
               </Link>
             </li>
-            <li>
+            {/* <li>
               <Link className="nav-item" to="/billing" onClick={() => setMenuOpen(!menuOpen)}>
-                <span>Billing</span>
+                <span>Subscription</span>
               </Link>
-            </li>
+            </li> */}
           </>}
           <li>
             <Link className="nav-item" to="/search" onClick={() => setMenuOpen(!menuOpen)}>

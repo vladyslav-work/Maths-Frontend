@@ -64,6 +64,20 @@
     background-size: cover;
     margin-bottom: 0.5rem;
     border-radius: 50%;
+    border: 1px solid black;
+    position: relative;
+}
+
+.profile-container .term-label {
+    font-weight: 800 !important;
+}
+
+.profile-container .add-icon {
+    position: absolute;
+    right: 6%;
+    bottom: 6%;
+    border-radius: 50%;
+    background-color: white;
 }
 
 

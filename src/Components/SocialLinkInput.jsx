@@ -1,8 +1,9 @@
 import React from "react";
 import { IconButton } from "@mui/material";
-import { Delete, Facebook, Web, LinkedIn, Twitter, Instagram } from "@mui/icons-material"
+import { Delete, Facebook, Web, LinkedIn, Instagram } from "@mui/icons-material"
 import { useDispatch } from "react-redux";
 import { setLinks } from "../store/setProfile";
+import { ReactComponent as Twitter } from '../assets/images/twitter.svg';
 
 const icons = {
   'facebook' : <Facebook style={{ marginRight: '0.75rem' }} /> ,

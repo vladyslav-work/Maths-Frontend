@@ -1,16 +1,17 @@
 import React from "react";
-import { ComputerOutlined, EmailOutlined, Facebook, Instagram, LinkedIn, LocationOnOutlined, PersonOutlined, PhoneOutlined, Twitter, Web, WhatsApp } from "@mui/icons-material";
+import { ComputerOutlined, EmailOutlined, Facebook, Instagram, LinkedIn, LocationOnOutlined, PersonOutlined, PhoneOutlined, Web, WhatsApp } from "@mui/icons-material";
 import { Button } from "@mui/material";
 import './MyProfile.css'
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { API_URL } from "../../../../api";
-
+import { ReactComponent as Twitter } from '../../../../assets/images/twitter.svg';
 
 const MyProfile = (props) => {
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
   const defaultUserAvatar = '/assets/image/user/User-avatar.svg.png'
+  
   const socialLinkIcons = {
     'facebook': <Facebook />,
     'website': <Web />,
