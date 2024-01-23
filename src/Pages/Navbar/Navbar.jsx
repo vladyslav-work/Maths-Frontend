@@ -59,17 +59,17 @@ const Navbar = () => {
 
       <ul className="nav-container">
         <li>
-          <Link className="nav-item" to="/">
+          <Link className="nav-item link" to="/">
             Home
           </Link>
         </li>
         <li>
-          <Link className="nav-item" to="/search">
+          <Link className="nav-item link" to="/search">
             Find maths tutor
           </Link>
         </li>
         <li>
-          <Link className="nav-item" to="/contact">
+          <Link className="nav-item link" to="/contact">
             Contact us
           </Link>
         </li>
@@ -82,26 +82,26 @@ const Navbar = () => {
                 {
                   profileId && status > 0
                     ? <>
-                      <li><Link to="/dashboard">{fullName}</Link></li>
+                      <li><Link to="/dashboard" className='link'>{fullName}</Link></li>
                       <hr />
-                      <li><Link to='/dashboard'>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</Link></li>
+                      <li><Link to='/dashboard' className='link'>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</Link></li>
                     </>
                     : <>
-                      <li><Link to="/profile">{fullName}</Link></li>
+                      <li><Link to="/profile" className='link'>{fullName}</Link></li>
                       <hr />
-                      <li><Link to='/profile'>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</Link></li>
+                      <li><Link to='/profile' className='link'>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</Link></li>
                     </>
                 }
                 {/* <li><Link to="/billing">Subscription</Link></li> */}
                 <li><Link to='/' onClick={() => {
                   logoutHandle()
-                }}>Logout</Link></li>
+                }} className='link'>Logout</Link></li>
               </ul>
             </div>)}
           </li>
           : (<>
             <li>
-              <Link className="nav-item" to="/signin">
+              <Link className="nav-item link" to="/signin">
                 Sign in
               </Link>
             </li>
@@ -126,18 +126,18 @@ const Navbar = () => {
       <div className={'menu ' + (menuOpen && 'active')}>
         <ul>
           {isAuth && <li className='full-name'>
-            <Link className="nav-item" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <Link className="nav-item link" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${API_URL}${avatar}` : defaultAvatar})`, display: 'inline-block', justifyContent: 'flex-start' }}></div> {fullName}
             </Link>
           </li>}
           <li>
-            <Link className="nav-item" to="/" onClick={() => setMenuOpen(!menuOpen)}>
+            <Link className="nav-item link" to="/" onClick={() => setMenuOpen(!menuOpen)}>
               Home
             </Link>
           </li>
           {isAuth && <>
             <li>
-              <Link className="nav-item" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)}>
+              <Link className="nav-item link" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)}>
                 <span>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</span>
               </Link>
             </li>
@@ -148,12 +148,12 @@ const Navbar = () => {
             </li> */}
           </>}
           <li>
-            <Link className="nav-item" to="/search" onClick={() => setMenuOpen(!menuOpen)}>
+            <Link className="nav-item link" to="/search" onClick={() => setMenuOpen(!menuOpen)}>
               Find math tutor
             </Link>
           </li>
           <li>
-            <Link className="nav-item" to="/contact" onClick={() => setMenuOpen(!menuOpen)}>
+            <Link className="nav-item link" to="/contact" onClick={() => setMenuOpen(!menuOpen)}>
               Contact us
             </Link>
           </li>
@@ -161,7 +161,7 @@ const Navbar = () => {
         <ul>
           {isAuth ?
             <li>
-              <Link className="nav-item" to='/' onClick={() => {
+              <Link className="nav-item link" to='/' onClick={() => {
                 setMenuOpen(!menuOpen)
                 logoutHandle()
               }}>
@@ -171,14 +171,14 @@ const Navbar = () => {
             :
             <>
               <li>
-                <Link className="nav-item" to="/signup" onClick={() => {
+                <Link className="nav-item link" to="/signup" onClick={() => {
                   setMenuOpen(!menuOpen)
                 }}>
                   Join Directory
                 </Link>
               </li>
               <li>
-                <Link className="nav-item" to="/signin" onClick={() => {
+                <Link className="nav-item link" to="/signin" onClick={() => {
                   setMenuOpen(!menuOpen)
                 }}>
                   Sign in

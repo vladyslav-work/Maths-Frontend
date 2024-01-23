@@ -81,6 +81,10 @@
     z-index: -1;
 }
 
+.nav-container .link:hover{
+    color: #0262C2;
+}
+
 .nav-container .nav-item:hover:after {
     opacity: 1;
     visibility: visible;
