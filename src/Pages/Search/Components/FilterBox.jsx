@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react';
-import { FormControl, Select, MenuItem, Box, FormControlLabel, Slider, FormLabel, TextField, Radio, RadioGroup } from '@mui/material';
+import { FormControl, Select, MenuItem, Box, FormControlLabel, Slider, FormLabel, Radio, RadioGroup } from '@mui/material';
 import Button from '@mui/material/Button';
 import { useDispatch, useSelector } from 'react-redux';
 import { setGender, setLevel, setPostcode, setDistance, setIsOnline, setPrice, setFilters, setExam, fetchTutors } from '../../../store/search';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { getPositionFromPostcode, showErrorMessage } from '../../../utils';
+import PostcodeSelect from '../../../Components/PostcodeSelect/PostcodeSelect';
 
 const FilterBox = () => {
   const dispatch = useDispatch();
@@ -45,17 +46,18 @@ const FilterBox = () => {
         paramsPostcode = params.get('postcode'),
         paramsGender = getValidValue('gender', 0, 2),
         paramsExam = getValidValue('exam', 0, 5)
+      console.log('paramsIsOnline', paramsIsOnline);
       let filterParams = {}
       if (paramsLevel)
         filterParams.level = paramsLevel
-      if (paramsGender)
+      if (paramsGender !== undefined)
         filterParams.gender = paramsGender
-      if (paramsExam) {
+      if (paramsExam !== undefined) {
         filterParams.exam = paramsExam
       }
-      if (paramsIsOnline)
+      if (paramsIsOnline !== undefined)
         filterParams.isOnline = paramsIsOnline
-      if (paramsDistance)
+      if (paramsDistance !== undefined)
         filterParams.distance = paramsDistance
       if (paramsPrice) {
         let priceStringArray = paramsPrice.split(',').map(v => parseInt(v))
@@ -102,7 +104,6 @@ const FilterBox = () => {
         showErrorMessage('Please input your postcode')
         return
       }
-      console.log('setFiltering', filterParams);
       dispatch(setFilters({ ...defaultFilters, ...filterParams }))
       dispatch(fetchTutors(filterParams))
     }
@@ -238,7 +239,7 @@ const FilterBox = () => {
                 {isOnline === 0 && <>
                   <FormControl fullWidth>
                     <FormLabel className='label'>Postcode</FormLabel>
-                    <TextField label="Postcode" variant="outlined"
+                    <PostcodeSelect variant="outlined"
                       placeholder="your postcode" style={{ width: '100%', margin: 0 }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))} />
                   </FormControl>
                   <FormControl fullWidth>

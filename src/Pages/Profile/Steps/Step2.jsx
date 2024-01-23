@@ -3,8 +3,9 @@ import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import { setOnline, setFaceToFace, setPrice, setDistance, setPostcode, setPosition } from '../../../store/setProfile'
-import { FormLabel, Slider, FormControl, FormControlLabel, TextField, FormHelperText, FormGroup, Checkbox } from '@mui/material';
+import { FormLabel, Slider, FormControl, FormControlLabel, FormHelperText, FormGroup, Checkbox } from '@mui/material';
 import { getPositionFromPostcode, showErrorMessage } from '../../../utils';
+import PostcodeSelect from '../../../Components/PostcodeSelect/PostcodeSelect';
 
 const Step2 = (props) => {
   const { goBack, goNext, save } = props
@@ -102,14 +103,20 @@ const Step2 = (props) => {
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="row-radio-buttons-group"
-                style={{justifyContent: "space-between"}}
+                style={{ justifyContent: "space-between" }}
               >
-                <FormControlLabel control={<Checkbox checked={online} onChange={e => dispatch(setOnline(e.target.checked))}/>} label="Online" />
-                <FormControlLabel control={<Checkbox checked={faceToFace} onChange={e => dispatch(setFaceToFace(e.target.checked))}/>} label="Face to face" />
+                <FormControlLabel control={<Checkbox checked={online} onChange={e => dispatch(setOnline(e.target.checked))} />} label="Online" />
+                <FormControlLabel control={<Checkbox checked={faceToFace} onChange={e => dispatch(setFaceToFace(e.target.checked))} />} label="Face to face" />
               </FormGroup>
             </FormControl>
-            {faceToFace && <><TextField label="Postcode" variant="outlined"
-              helperText="Your full address will never be shown. Only area e.g. London, Muswell Hill" className='name-box' value={postcode} onChange={e => dispatch(setPostcode(e.target.value))} />
+            {faceToFace && <>
+              <FormControl className='name-box'>
+                <FormLabel id="demo-row-radio-buttons-group-label" style={{marginBottom: '0.5rem'}}>Postcode</FormLabel>
+                <PostcodeSelect label="Postcode" variant="outlined" className='name-box' value={postcode} onChange={e => dispatch(setPostcode(e.target.value))} />
+                  <FormHelperText>Your full address will never be shown. Only area e.g. London, Muswell Hill</FormHelperText>
+              </FormControl>
+
+
               <FormControl className='name-box'>
                 <FormLabel id="distance">Distance : Within {distance} Miles</FormLabel>
                 <Slider
@@ -160,7 +167,7 @@ const Step2 = (props) => {
           </div>
         </div>
       </div>
-    </Box>
+    </Box >
   );
 };
 
