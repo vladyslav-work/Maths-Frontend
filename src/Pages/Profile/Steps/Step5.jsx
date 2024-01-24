@@ -7,7 +7,7 @@ import { FormLabel, FormControl, TextField } from '@mui/material';
 
 const Step2 = (props) => {
   const {goBack, save, submit} = props
-  const {email, phone} = useSelector(state => state.profile.information)
+  const {email, phone, _id: profileId} = useSelector(state => state.profile.information)
   const dispatch = useDispatch()
 
   const back = () => {
@@ -51,7 +51,7 @@ const Step2 = (props) => {
                 className='blue bd-blue'
                 onClick={save}
               >
-                Draft
+                {profileId ? 'Save' : 'Draft'}
               </Button>
               <div>
                 <Button

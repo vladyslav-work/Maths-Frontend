@@ -12,7 +12,7 @@ import { Radio, RadioGroup } from '@mui/material';
 const Step1 = (props) => {
   const {goBack, goNext, save} = props
   // const navigate = useNavigate();
-  const exam = useSelector(state => state.profile.information.exam)
+  const {exam, _id: profileId} = useSelector(state => state.profile.information)
   const dispatch = useDispatch()
   const next = () => {
     if (exam < 0) {
@@ -71,7 +71,7 @@ const Step1 = (props) => {
                 className='blue bd-blue'
                 onClick={save}
               >
-                Draft
+                {profileId ? 'Save' : 'Draft'}
               </Button>
               <div>
                 <Button

@@ -12,7 +12,7 @@ import { FormGroup, Checkbox } from '@mui/material';
 const Step0 = (props) => {
   const { goNext, save } = props
   // const navigate = useNavigate();
-  const level = useSelector(state => state.profile.information?.level)
+  const {level, _id : profileId} = useSelector(state => state.profile.information)
   const dispatch = useDispatch()
   const next = () => {
     const levelCount = Object.values(level).filter(value => value).length;
@@ -67,7 +67,7 @@ const Step0 = (props) => {
                 className='blue bd-blue'
                 onClick={save}
               >
-                Draft
+                {profileId ? 'Save' : 'Draft'}
               </Button>
               <div>
                 <Button

@@ -9,7 +9,7 @@ import PostcodeSelect from '../../../Components/PostcodeSelect/PostcodeSelect';
 
 const Step2 = (props) => {
   const { goBack, goNext, save } = props
-  const { price, online, faceToFace, distance, postcode } = useSelector(state => state.profile.information)
+  const { price, online, faceToFace, distance, postcode, _id: profileId } = useSelector(state => state.profile.information)
   const dispatch = useDispatch()
   //----------- price -------------
   const minDistance = 0;
@@ -141,7 +141,7 @@ const Step2 = (props) => {
                 className='blue bd-blue'
                 onClick={save}
               >
-                Draft
+                {profileId ? 'Save' : 'Draft'}
               </Button>
               <div>
                 <Button

@@ -10,7 +10,7 @@ const Step2 = (props) => {
   const [term, setTerm] = useState(false)
   const {goBack, goNext, save} = props
   const dispatch = useDispatch()
-  const { qualifications } = useSelector(state => state.profile.information)
+  const { qualifications, _id: profileId } = useSelector(state => state.profile.information)
   let answersCount = Object.keys(qualifications).filter(qualification => qualifications[qualification] > -1).length
   if (qualifications['Student'] > -1) {
     answersCount -= 1
@@ -152,7 +152,7 @@ const Step2 = (props) => {
                 className='blue bd-blue'
                 onClick={save}
               >
-                Draft
+                {profileId ? 'Save' : 'Draft'}
               </Button>
               <div>
                 <Button

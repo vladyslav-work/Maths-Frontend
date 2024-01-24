@@ -16,7 +16,7 @@ const Step3 = (props) => {
   const femaleAvatar = '/assets/image/user/female.png'
   const defaultUserAvatar = '/assets/image/user/User-avatar.svg.png'
 
-  const { title, about, avatar, gender, links, publish, isAgency } = useSelector(state => state.profile.information)
+  const { title, about, avatar, gender, links, publish, isAgency, _id: profileId } = useSelector(state => state.profile.information)
   const [newLink, setNewLink] = useState(null)
   const [error, setError] = useState({})
   const [linkError, setLinkError] = useState({})
@@ -261,7 +261,7 @@ const Step3 = (props) => {
                 className='blue bd-blue'
                 onClick={save}
               >
-                Draft
+                {profileId ? 'Save' : 'Draft'}
               </Button>
               <div>
                 <Button
