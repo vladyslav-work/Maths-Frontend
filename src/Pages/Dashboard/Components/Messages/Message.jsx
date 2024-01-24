@@ -1,11 +1,10 @@
 import React, { useState } from "react";
 import {IconButton } from "@mui/material";
 import { Delete } from "@mui/icons-material";
-import axios from "axios";
-import { API_URL } from "../../../../api";
 import { useDispatch } from "react-redux";
 import { deleteMessages } from "../../../../store/setProfile";
 import SweetAlert from 'sweetalert2'
+import { createAxiosInstance } from "../../../../api";
 
 const Message = (props) => {
   const { message } = props
@@ -19,7 +18,7 @@ const Message = (props) => {
   const dispatch = useDispatch()
   const deleteMessage = e => {
     e.stopPropagation();
-    axios.delete(`${API_URL}/api/messages/${message._id}`).then(res => {
+    createAxiosInstance().delete(`/api/messages/${message._id}`).then(res => {
       dispatch(deleteMessages(res.data.ids))
     }).catch(err => {
       console.log(err);

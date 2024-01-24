@@ -15,7 +15,7 @@ const TutorBox = (props) => {
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
   const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
-  const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
+  const userAvatar = avatar ? `${avatar}` : defaultAvatar
   const [readMoreAbout, setReadMoreAbout] = useState(false)
   const cutAbout = about.slice(0, 100)
   const handleReadMore = (e, value) => {

@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import axios from 'axios';
-import { API_URL } from '../../api';
+import { createAxiosInstance } from '../../api';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import CssTextField from '../../Components/CssTextField';
@@ -20,8 +19,8 @@ const Contact = () => {
 
 
   const createContact = (contact) => {
-    axios
-      .post(`${API_URL}/api/contacts`, contact)
+    createAxiosInstance()
+      .post(`/api/contacts`, contact)
       .then((res) => {
         Swal.fire({
           // position: 'top-end',

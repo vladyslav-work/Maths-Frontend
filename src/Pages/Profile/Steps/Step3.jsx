@@ -8,7 +8,6 @@ import { FormLabel, FormControl, FormControlLabel, RadioGroup, Radio, TextField,
 import SocialLinkInput from '../../../Components/SocialLinkInput';
 import { Check, Delete } from "@mui/icons-material"
 import UploadAvatar from '../Components/UploadAvatar';
-import { API_URL } from '../../../api';
 
 
 const Step3 = (props) => {
@@ -23,7 +22,7 @@ const Step3 = (props) => {
   const [linkError, setLinkError] = useState({})
 
   const defaultAvatar = gender === 1 ? femaleAvatar : gender === 0 ? maleAvatar : defaultUserAvatar
-  const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
+  const userAvatar = avatar ? `${avatar}` : defaultAvatar
   console.log('userAvatar', userAvatar);
   const dispatch = useDispatch()
   const next = () => {

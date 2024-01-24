@@ -46,7 +46,6 @@ const FilterBox = () => {
         paramsPostcode = params.get('postcode'),
         paramsGender = getValidValue('gender', 0, 2),
         paramsExam = getValidValue('exam', 0, 5)
-      console.log('paramsIsOnline', paramsIsOnline);
       let filterParams = {}
       if (paramsLevel)
         filterParams.level = paramsLevel
@@ -61,7 +60,6 @@ const FilterBox = () => {
         filterParams.distance = paramsDistance
       if (paramsPrice) {
         let priceStringArray = paramsPrice.split(',').map(v => parseInt(v))
-        console.log('price', priceStringArray);
         let priceFilter = []
         priceFilter.push(
           (priceStringArray[0]

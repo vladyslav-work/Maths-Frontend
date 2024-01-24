@@ -1,8 +1,0 @@
-@media screen and (max-width: 780px) {
-    .MuiPaper-root {
-        min-width: 70%;
-        max-width: 100%;
-        margin-left: 0px;
-        margin-right: 0px;
-    }
-}

@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { SendOutlined } from '@mui/icons-material';
 import Textarea from '../../../Components/TextArea';
 import { Button } from '@mui/material';
-import { API_URL } from '../../../api';
-import axios from 'axios';
+import { createAxiosInstance } from '../../../api';
 import SweetAlert from 'sweetalert2'
 
 const MessageBox = (props) => {
@@ -24,7 +23,7 @@ const MessageBox = (props) => {
       });
       return
     }
-    axios.post(`${API_URL}/api/messages`, {userId: tutor.user._id, content: message}).then((response) => {
+    createAxiosInstance().post(`/api/messages`, {userId: tutor.user._id, content: message}).then((response) => {
       setMessage('')
       const capitalize = (string) => {
         return string.charAt(0).toUpperCase() + string.slice(1);

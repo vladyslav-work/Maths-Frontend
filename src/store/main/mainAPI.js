@@ -1,20 +1,19 @@
-import { API_URL } from "../../api";
-import axios from "axios";
+import { createAxiosInstance } from "../../api"
 
 export const login = async (data) => {
-  return axios.post(`${API_URL}/api/auth/login`, data)
+  return createAxiosInstance().post(`/api/auth/login`, data)
 }
 
 export const getCurrentUser = async () => {
-  return axios.get(`${API_URL}/api/auth/`)
+  return createAxiosInstance().get(`/api/auth/`)
 }
 
 export const logout = async () => {
-  return axios.post(`${API_URL}/api/auth/logout`)
+  return createAxiosInstance().post(`/api/auth/logout`)
 }
 
 export const signup = async (data) => {
-  return axios.post(`${API_URL}/api/auth/register`, data)
+  return createAxiosInstance().post(`/api/auth/register`, data)
 }
 
 const mainAPI = {

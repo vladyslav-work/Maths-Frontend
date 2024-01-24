@@ -114,7 +114,7 @@ const SignIn = () => {
               <div style={{ width: '100%' }} className='name-box'>
                 <CssTextField
                   required
-                  id="custom-css-outlined-input"
+                  id="email-input"
                   label="Email"
                   type="email"
                   style={{ flex: 1 }}
@@ -124,7 +124,7 @@ const SignIn = () => {
               </div>
               <div style={{ width: '100%' }} className='name-box'>
                 <CssTextField
-                  id="custom-css-outlined-input"
+                  id="password-input"
                   label="Password"
                   type='password'
                   style={{ flex: 1 }}

@@ -1,5 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import mainAPI from './mainAPI';
+import { getToken, removeToken, setToken } from '../../utils';
+import {jwtDecode} from 'jwt-decode';
 
 const initialState = {
   userId: null,
@@ -35,16 +37,6 @@ const initialState = {
 export const login = createAsyncThunk('main/login', async (params, { rejectWithValue }) => {
   try {
     const response = await mainAPI.login(params)
-    return response.data
-  } catch (error) {
-    console.error(error);
-    return rejectWithValue(error?.response?.data);
-  }
-})
-
-export const getCurrentUser = createAsyncThunk('main/getCurrentUser', async (_, { rejectWithValue }) => {
-  try {
-    const response = await mainAPI.getCurrentUser()
     return response.data
   } catch (error) {
     console.error(error);
@@ -90,6 +82,19 @@ const mainSlice = createSlice({
     },
     setBilledAt : (state, action) => {
       state.billedAt = action.payload
+    },
+    getCurrentUser: (state) => {
+      const token = getToken()
+      if (token) {
+        try {
+          const decodedToken = jwtDecode(token);
+          const {createdAt, billedAt, _id : userId, email, firstName, lastName} = decodedToken
+          return {...state, userId, email, createdAt, billedAt, firstName, lastName}
+        } catch (error) {
+          console.log(error);
+         return initialState
+        }
+      } else return initialState
     }
   },
   extraReducers: (builder) => builder
@@ -106,24 +111,24 @@ const mainSlice = createSlice({
       }
     })
     .addCase(login.pending, (state) => ({ ...state, login: { success: 0, waiting: true, message: '' } }))
-    .addCase(login.fulfilled, (state, action) => ({
-      ...state,
-      ...action.payload,
-      userId: action.payload._id,
-      login: { success: 1, waiting: false, message: '' }
-    }))
+    .addCase(login.fulfilled, (state, action) => {
+      setToken(action.payload.token)
+      return {
+        ...state,
+        ...action.payload.userInfo,
+        userId: action.payload.userInfo._id,
+        login: { success: 1, waiting: false, message: '' }
+      }
+    })
     .addCase(login.rejected, (state, action) => ({
       ...state,
       login: { success: -1, waiting: false, message: action.payload?.message }
     }))
-    .addCase(logout.pending, () => initialState)
-    .addCase(getCurrentUser.fulfilled, (state, action) => ({
-      ...state,
-      ...action.payload,
-      userId: action.payload._id
-    }))
+    .addCase(logout.pending, () => {
+      removeToken()
+      return initialState})
 });
 
-export const { initLogin, initSignup, setUser, setBilledAt } = mainSlice.actions;
+export const { initLogin, initSignup, setUser, setBilledAt, getCurrentUser } = mainSlice.actions;
 
 export default mainSlice.reducer;

@@ -1,12 +1,11 @@
-import { API_URL } from "../../api";
-import axios from "axios";
+import { createAxiosInstance } from "../../api"
 
 export const fetchTutors = async (params) => {
-  return await axios.get(`${API_URL}/api/teachers/search`, {params})
+  return await createAxiosInstance().get(`/api/teachers/search`, {params})
 }
 
 export const fetchMoreTutors = async (body) => {
-  return axios.post(`${API_URL}/api/profile/more`, body)
+  return createAxiosInstance().post(`/api/profile/more`, body)
 }
 
 const profileAPI = {

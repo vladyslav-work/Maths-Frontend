@@ -6,8 +6,7 @@ import { CreditCard } from "@mui/icons-material";
 import { IMaskInput } from 'react-imask';
 import CountrySelect from "../../Components/CountrySelect";
 import { LoadingButton } from '@mui/lab'
-import axios from "axios";
-import { API_URL } from "../../api";
+import { createAxiosInstance } from "../../api";
 import SweetAlert from 'sweetalert2';
 import { useNavigate } from "react-router-dom";
 
@@ -134,8 +133,8 @@ const Billing = () => {
 
   const charge = async (cardResponse) => {
     console.log(cardResponse);
-    return axios
-      .post(API_URL + "/api/billings/", { token: cardResponse?.id })
+    return createAxiosInstance()
+      .post("/api/billings/", { token: cardResponse?.id })
       .then(() => {
         SweetAlert.fire({
           // position: 'top-end',

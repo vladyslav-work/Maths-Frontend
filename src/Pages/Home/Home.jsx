@@ -8,8 +8,7 @@ import { setFilters } from '../../store/search'
 import SweetAlert from "sweetalert2"
 import PhotoBox from './Components/PhotoBox'
 import AcrossCard from './Components/AcrossCard'
-import axios from 'axios'
-import { API_URL } from '../../api'
+import { createAxiosInstance } from '../../api'
 import { setUser } from '../../store/main'
 import { ReactComponent as UnderCurve } from '../../assets/images/undercurve.svg';
 
@@ -87,7 +86,7 @@ const Home = () => {
   };
 
   const verify = useCallback(async (token) => {
-    axios.post(`${API_URL}/api/auth/verify`, { token }).then((response) => {
+    createAxiosInstance().post(`/api/auth/verify`, { token }).then((response) => {
       SweetAlert.fire({
         // position: 'top-end',
         imageUrl: '/assets/success-icon.png',
@@ -115,10 +114,8 @@ const Home = () => {
 
   const locationUrl = useLocation();
   useEffect(() => {
-    
     const params = new URLSearchParams(locationUrl.search)
     const verifyToken = params.get('verify')
-    console.log('verifyToken', verifyToken);
     if (verifyToken) {
       verify(verifyToken)
     }

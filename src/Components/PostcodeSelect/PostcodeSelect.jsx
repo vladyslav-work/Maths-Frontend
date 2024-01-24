@@ -4,8 +4,7 @@ import Autocomplete from '@mui/material/Autocomplete';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import { debounce } from '@mui/material/utils';
-import axios from 'axios';
-import { API_URL } from '../../api';
+import { createAxiosInstance } from '../../api';
 import './PostcodeSelect.css'
 
 
@@ -37,7 +36,7 @@ export default function PostcodeSelect(props) {
           setValue(null)
           return
         }
-        const response = await axios.post(`${API_URL}/api/teachers/postcode`, {postcode: propsValue})
+        const response = await createAxiosInstance().post(`/api/teachers/postcode`, {postcode: propsValue})
         if (!response.data.ok) {
           return
         }
@@ -62,7 +61,7 @@ export default function PostcodeSelect(props) {
             callback([])
             return
           }
-          const response = await axios.get(`${API_URL}/api/teachers/postcodes/${request.input}`)
+          const response = await createAxiosInstance().get(`/api/teachers/postcodes/${request.input}`)
           if (!response.data.ok) {
             callback([])
             return

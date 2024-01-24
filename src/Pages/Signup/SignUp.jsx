@@ -128,7 +128,7 @@ const SignUp = () => {
               <div style={{ width: '100%' }} className='name-box'>
                 <CssTextField
                   required
-                  id="custom-css-outlined-input"
+                  id="email-input"
                   className='name bd-blue'
                   label="First Name"
                   type="text"
@@ -137,7 +137,7 @@ const SignUp = () => {
                 />
                 <CssTextField
                   required
-                  id="custom-css-outlined-input"
+                  id="email-input"
                   label="Last Name"
                   className='name'
                   type="text"
