@@ -71,7 +71,7 @@ export default function PostcodeSelect(props) {
           console.log(error)
           callback([])
         }
-      }, 400),
+      }, 10),
     [],
   );
 

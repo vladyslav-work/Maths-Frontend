@@ -9,6 +9,7 @@ import { LoadingButton } from '@mui/lab'
 import { createAxiosInstance } from "../../api";
 import SweetAlert from 'sweetalert2';
 import { useNavigate } from "react-router-dom";
+import { showErrorMessage } from "../../utils";
 
 const TextMaskCustom0 = React.forwardRef(function TextMaskCustom(props, ref) {
   const { onChange, ...other } = props;
@@ -110,9 +111,13 @@ const Billing = () => {
   const navigate = useNavigate()
 
   const handleClick = () => {
-    setLoading(true)
+    
     const body = handleError()
-    if (!body) return
+    if (!body) {
+      showErrorMessage('')
+      return
+    }
+    setLoading(true)
     const expire_month = parseInt(body.expire.trim().slice(0, 2));
     const expire_year = 2000 + parseInt(body.expire.trim().slice(2));
     window.Stripe.card.createToken(
