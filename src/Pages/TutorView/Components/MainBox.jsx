@@ -15,7 +15,7 @@ const MainBox = (props) => {
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
   const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
-  const userAvatar = avatar ? `${avatar}` : defaultAvatar
+  const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
   const countLinks = socialLinks ? Object.keys(socialLinks).filter(key => socialLinks[key]).length : 0
   console.log('socialLinks', socialLinks, countLinks);
   return (

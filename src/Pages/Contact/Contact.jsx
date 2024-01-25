@@ -5,7 +5,7 @@ import { createAxiosInstance } from '../../api';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import CssTextField from '../../Components/CssTextField';
-
+import { ReactComponent as Curve } from "../../assets/images/undercurve.svg";
 import './contact.css';
 
 const Contact = () => {
@@ -67,6 +67,7 @@ const Contact = () => {
       <div className="contact bd-grey">
         <div className="page-heading">
           <h1>We're here to help!</h1>
+          <Curve style={{maxWidth: '100%'}}/>
         </div>
         <div className="contact-container">
           <Box

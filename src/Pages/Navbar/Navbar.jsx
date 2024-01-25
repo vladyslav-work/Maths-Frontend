@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../../store/main';
 import { initProfile } from '../../store/setProfile';
 import { Badge } from '@mui/material';
+import { API_URL } from '../../api';
 // import userAvatar from '../../assets/User-avatar.svg.png'
 
 const Navbar = () => {
@@ -75,7 +76,7 @@ const Navbar = () => {
         {isAuth
           ? <li className='profile' onClick={handleClick} ref={profileMenuRef}>
             <span className='name'><strong>Nicholas teacher</strong></span>
-            <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${avatar}` : defaultAvatar})` }}></div>
+            <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${API_URL}${avatar}` : defaultAvatar})` }}></div>
             {showProfileMenu && (<div className="profile-menu" >
               <ul>
                 {

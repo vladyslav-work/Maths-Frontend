@@ -12,18 +12,12 @@ import UploadAvatar from '../Components/UploadAvatar';
 
 const Step3 = (props) => {
   const {goBack, goNext, save} = props
-  const maleAvatar = '/assets/image/user/male.png'
-  const femaleAvatar = '/assets/image/user/female.png'
-  const defaultUserAvatar = '/assets/image/user/User-avatar.svg.png'
 
-  const { title, about, avatar, gender, links, publish, isAgency, _id: profileId } = useSelector(state => state.profile.information)
+  const { title, about, gender, links, publish, isAgency, _id: profileId } = useSelector(state => state.profile.information)
   const [newLink, setNewLink] = useState(null)
   const [error, setError] = useState({})
   const [linkError, setLinkError] = useState({})
 
-  const defaultAvatar = gender === 1 ? femaleAvatar : gender === 0 ? maleAvatar : defaultUserAvatar
-  const userAvatar = avatar ? `${avatar}` : defaultAvatar
-  console.log('userAvatar', userAvatar);
   const dispatch = useDispatch()
   const next = () => {
     let newError = {}
@@ -130,7 +124,6 @@ const Step3 = (props) => {
                 <FormLabel id="demo-row-radio-buttons-group-label" className='mb-1'>Upload a professional profile of yourself or your company's logo</FormLabel>
                 <div style={{ display: 'flex', justifyContent: 'center' }}>
                   <div className='image-input'>
-                    
                     <UploadAvatar/>
                   </div>
                 </div>

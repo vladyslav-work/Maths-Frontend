@@ -1,7 +1,7 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setAvatar } from "../../../store/setProfile";
-import { createAxiosInstance } from "../../../api";
+import { API_URL, createAxiosInstance } from "../../../api";
 import { AddCircle } from "@mui/icons-material";
 
 export default function UploadAvatar() {
@@ -11,7 +11,7 @@ export default function UploadAvatar() {
   const femaleAvatar = '/assets/image/user/female.png'
   const defaultUserAvatar = '/assets/image/user/User-avatar.svg.png'
   const defaultAvatar = gender === 1 ? femaleAvatar : gender === 0 ? maleAvatar : defaultUserAvatar
-  const userAvatar = avatar ? `${avatar}` : defaultAvatar
+  const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
 
   const dispatch = useDispatch()
   const handleFileUpload = (event) => {

@@ -28,7 +28,7 @@ const MyProfile = (props) => {
   Object.keys(links).filter(key => links[key]).forEach(key => availableLinkObject[key] = links[key])
   const costText = value => `\u00A3${value}`;
   const defaultAvatar = gender === 1 ? femaleAvatar : gender === 0 ? maleAvatar : defaultUserAvatar
-  const userAvatar = avatar ? `${avatar}` : defaultAvatar
+  const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
 
   // let mark = ''
 

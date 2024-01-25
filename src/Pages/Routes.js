@@ -12,6 +12,7 @@ import TutorView from './TutorView/TutorView';
 import DashBoard from './Dashboard/Dashboard';
 import { useSelector } from 'react-redux';
 import Billing from './Billing/Billing';
+import Terms from './Terms';
 
 const ProtectedRoute = ({ children, isAuthenticated, redirect }) => {
   return isAuthenticated ? children : <Navigate to={{ pathname: '/signin', search: `?redirect=${redirect}` }} replace />;
@@ -43,6 +44,7 @@ const Routing = () => {
       <Route path='/tutor/:tutorId' element={<TutorView />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/about" element={<AboutUs />} />
+      <Route path="/terms" element={<Terms />} />
       <Route
         path="/dashboard"
         element={

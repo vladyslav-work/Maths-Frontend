@@ -27,11 +27,15 @@
         padding: 1rem;
 }
 
-.page-heading {
+.contact-container .page-heading {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+.contact-container .page-heading h1 {
+    margin-bottom: 0;
 }
 
 .Childform {
