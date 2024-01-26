@@ -153,7 +153,7 @@ const Billing = () => {
             icon: 'no-before-icon',
           },
         })
-        navigate('/dashboard')
+        navigate('/')
       })
       .catch((err) => {
         console.log(err);
