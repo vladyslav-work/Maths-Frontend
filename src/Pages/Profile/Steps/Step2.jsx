@@ -62,6 +62,7 @@ const Step2 = (props) => {
 
   const handlePlaceSelect = (event) => {
     const place = event.target.value
+    console.log('handlePlaceSelect', place);
     if(!place) return
     dispatch(setPosition({latitude : place.latitude, longitude: place.longitude, address: place.address}))
   }
@@ -111,8 +112,8 @@ const Step2 = (props) => {
             </FormControl>
             {faceToFace && <>
               <FormControl className='name-box'>
-                <FormLabel id="demo-row-radio-buttons-group-label" style={{marginBottom: '0.5rem'}}>Location</FormLabel>
-                <PlaceSelect variant="outlined" className='name-box' value={address} onChange={handlePlaceSelect} />
+                <FormLabel id="demo-row-radio-buttons-group-label" style={{marginBottom: '0.5rem'}}>Location {!address || address === '' ? '' : ` : ${address}`}</FormLabel>
+                <PlaceSelect variant="outlined" className='name-box' onChange={handlePlaceSelect} />
                   <FormHelperText>Your full address will never be shown. Only area e.g. London, Muswell Hill</FormHelperText>
               </FormControl>
 

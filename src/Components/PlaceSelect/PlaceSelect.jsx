@@ -33,30 +33,23 @@ const autocompleteService = { current: null };
 const placesService = { current: null };
 
 export default function PlaceSelect(props) {
-  const { value: propsValue, onChange } = props;
+  const { onChange } = props;
   const [value, setValue] = React.useState(null);
   const [inputValue, setInputValue] = React.useState('');
   const [options, setOptions] = React.useState([]);
-  const [loadedPropsValue, setLoadedPropsValue] = React.useState(false)
   const loaded = React.useRef(false);
 
-  React.useEffect(() => {
-    if (propsValue && propsValue !== '') {
-      setInputValue(propsValue)
-    } else {
-      setLoadedPropsValue(true)
-    }
-  }, [propsValue])
+  let map;
 
   if (typeof window !== 'undefined' && !loaded.current) {
     window.initMap = () => {
       const sydney = new window.google.maps.LatLng(-33.867, 151.195);
-      
-      let map = new window.google.maps.Map(document.getElementById('map'), {
-          center: sydney,
-          zoom: 15
+
+      map = new window.google.maps.Map(document.getElementById('map'), {
+        center: sydney,
+        zoom: 15
       });
-    
+
       placesService.current = new window.google.maps.places.PlacesService(map);
     }
 
@@ -95,7 +88,6 @@ export default function PlaceSelect(props) {
     }
 
     fetch({ input: inputValue }, (results) => {
-      console.log('results', results);
       if (active) {
         let newOptions = [];
 
@@ -108,7 +100,6 @@ export default function PlaceSelect(props) {
         }
 
         setOptions(newOptions);
-        setLoadedPropsValue(true);
       }
     });
 
@@ -119,9 +110,15 @@ export default function PlaceSelect(props) {
 
   const getLocation = (newValue) => {
     if (!placesService.current) {
-      return undefined;
+      if (!map) {
+        let sydney = new window.google.maps.LatLng(-33.867, 151.195);
+        map = new window.google.maps.Map(document.getElementById('map'), {
+          center: sydney,
+          zoom: 15
+        });
+      }
+      placesService.current = new window.google.maps.places.PlacesService(map);
     }
-
     if (!newValue?.place_id) {
       return undefined
     }
@@ -132,17 +129,15 @@ export default function PlaceSelect(props) {
     }, (place, status) => {
       if (status === window.google.maps.places.PlacesServiceStatus.OK) {
         const location = place.geometry.location;
-        console.log('place', {
-          placeId: newValue.place_id,
-          address: place.formatted_address,
-          latitude: location.lat(),
-          longitude: location.lng()
-        });
+        const addressList = newValue.description.split(',');
+        let address = ''
+        if (addressList.length > 2) address = addressList.reverse().slice(0, 3).reverse().join(',')
+        else address = addressList.join(',')
         onChange({
           target: {
             value: {
               placeId: newValue.place_id,
-              address: place.formatted_address,
+              address: address,
               latitude: location.lat(),
               longitude: location.lng()
             }
@@ -174,10 +169,9 @@ export default function PlaceSelect(props) {
         setOptions(newValue ? [newValue, ...options] : options);
         setValue(newValue);
         getLocation(newValue);
-        console.log(newValue);
       }}
       onInputChange={(event, newInputValue) => {
-        if (loadedPropsValue) setInputValue(newInputValue);
+        setInputValue(newInputValue);
       }}
       renderInput={(params) => (
         <TextField {...params} fullWidth />

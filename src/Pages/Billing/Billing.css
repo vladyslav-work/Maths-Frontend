@@ -200,12 +200,19 @@
 }
 
 .billing-container .term {
+  position: relative;
   color: #0262C2;
   font-family: 'Open Sans';
   font-size: 16px;
   font-style: normal;
   font-weight: 600;
   line-height: 130%;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.billing-container .term:hover {
+  text-decoration: underline;
 }
 
 @media screen and (max-width: 825px) {

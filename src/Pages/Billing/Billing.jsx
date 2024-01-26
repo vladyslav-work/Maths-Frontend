@@ -247,7 +247,7 @@ const Billing = () => {
               <Checkbox onChange={(e) => setAccept(e.target.checked)} value={accept} />
               <span className="accept">
                 I accept the&nbsp;
-                <span className="term">terms and conditions</span>
+                <span className="term" onClick={() => navigate('/terms')}>terms and conditions</span>
               </span>
             </div>
           </div>

@@ -3,7 +3,7 @@ import './home.css'
 import { Button, FormControl, Select, MenuItem, InputLabel, /*TextField*/ } from '@mui/material'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
-import { fetchTutors, setFilters } from '../../store/search'
+import { setFilters } from '../../store/search'
 // import { getPositionFromPostcode } from '../../utils'
 import SweetAlert from "sweetalert2"
 import PhotoBox from './Components/PhotoBox'
@@ -31,8 +31,7 @@ const Home = () => {
       level: null,
       distance: 3,
       gender: -1,
-      isOnline: -1,
-      is: -1,
+      isOnline: 1,
       price: [0, 100],
       latitude: -1,
       longitude: -1,
@@ -72,12 +71,11 @@ const Home = () => {
     dispatch(setFilters(defaultFilters))
     let filterParams = {};
     if (defaultFilters.level) filterParams.level = level;
-    if (defaultFilters.isOnline > -1) filterParams.option = defaultFilters.isOnline;
-    if (defaultFilters.isOnline === 0) {
-      filterParams.distance = defaultFilters.distance;
-    }
+    // if (defaultFilters.isOnline > -1) filterParams.option = defaultFilters.isOnline;
+    // if (defaultFilters.isOnline === 0) {
+    //   filterParams.distance = defaultFilters.distance;
+    // }
     dispatch(setFilters(defaultFilters))
-    dispatch(fetchTutors(defaultFilters))
     navigate('/search');
   };
 

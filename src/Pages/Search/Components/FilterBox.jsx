@@ -11,9 +11,16 @@ const FilterBox = () => {
   const { level, gender, isOnline, price, distance, address, exam, latitude, longitude } = filters
 
   const searchHandle = () => {
-    let filterParams = {};
+    let filterParams = {
+      level: null,
+      distance: 3,
+      gender: -1,
+      isOnline: 1,
+      price: [0, 100],
+      latitude: -1,
+      longitude: -1};
     if (level) filterParams.level = level;
-    if (isOnline > -1) filterParams.option = isOnline;
+    if (isOnline > -1) filterParams.isOnline = isOnline;
     if (isOnline === 0) {
       filterParams.distance = distance;
       filterParams.latitude = latitude;
