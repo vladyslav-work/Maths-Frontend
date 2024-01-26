@@ -25,6 +25,7 @@ export const setToken = (value) => {
 
 export const getToken = () => {
   const token =  localStorage.getItem('mathsAuthToken')
+  if(!token) return null
   try {
     const decoded = jwtDecode(token)
     if(decoded.exp < Date.now() / 1000){
