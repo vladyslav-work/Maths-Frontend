@@ -1,90 +1,75 @@
 import * as React from 'react';
+import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
+import parse from 'autosuggest-highlight/parse';
 import { debounce } from '@mui/material/utils';
-import { createAxiosInstance } from '../../api';
 import './PostcodeSelect.css'
 
+// This key was created specifically for the demo in mui.com.
+// You need to create a new one for your application.
+const GOOGLE_MAPS_API_KEY = process.env.REACT_APP_GOOGLE_MAPS_API_KEY;
 
-export default function PostcodeSelect(props) {
-  const {value : propsValue, onChange} = props
+function loadScript(src, position, id) {
+  if (!position) {
+    return;
+  }
+
+  const script = document.createElement('script');
+  script.setAttribute('async', '');
+  script.setAttribute('id', id);
+  script.src = src;
+  position.appendChild(script);
+}
+
+const autocompleteService = { current: null };
+
+export default function GoogleMaps() {
   const [value, setValue] = React.useState(null);
   const [inputValue, setInputValue] = React.useState('');
   const [options, setOptions] = React.useState([]);
   const loaded = React.useRef(false);
 
-  React.useEffect(() => {
-    if(!loaded.current) return
-    onChange({target:{value: value? value.postcode : ''}})
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value])
-
-
-  React.useEffect(() => {
-    if(loaded.current) return
-    if (propsValue === '') {
-      loaded.current = true
-      setValue(null)
-      return
+  if (typeof window !== 'undefined' && !loaded.current) {
+    if (!document.querySelector('#google-maps')) {
+      loadScript(
+        `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=places`,
+        document.querySelector('head'),
+        'google-maps',
+      );
     }
-    const initComponent = async () => {
-      try {
-        if (propsValue.trim() === '') {
-          loaded.current = true
-          setValue(null)
-          return
-        }
-        const response = await createAxiosInstance().post(`/api/teachers/postcode`, {postcode: propsValue})
-        if (!response.data.ok) {
-          return
-        }
-        loaded.current = true
-        setOptions([response.data.position, ...options])
-        setValue(response.data.position)
-      } catch (error) {
-        console.log(error)
-        loaded.current = true
-        setValue(null)
-        return
-      }
-    }
-    initComponent()
-  }, [options, propsValue])
+    loaded.current = true;
+  }
 
   const fetch = React.useMemo(
     () =>
-      debounce(async (request, callback) => {
-        try {
-          if (request.input.trim() === '') {
-            callback([])
-            return
-          }
-          const response = await createAxiosInstance().get(`/api/teachers/postcodes/${request.input}`)
-          if (!response.data.ok) {
-            callback([])
-            return
-          }
-          callback(response.data.positions);
-        } catch (error) {
-          console.log(error)
-          callback([])
-        }
-      }, 10),
+      debounce((request, callback) => {
+        autocompleteService.current.getPlacePredictions(request, callback);
+      }, 400),
     [],
   );
 
   React.useEffect(() => {
     let active = true;
 
+    if (!autocompleteService.current && window.google) {
+      autocompleteService.current =
+        new window.google.maps.places.AutocompleteService();
+    }
+    if (!autocompleteService.current) {
+      return undefined;
+    }
+
     if (inputValue === '') {
-      // setOptions(value ? [value] : []);
-      setOptions([]);
+      setOptions(value ? [value] : []);
       return undefined;
     }
 
     fetch({ input: inputValue }, (results) => {
+      console.log('results', results);
       if (active) {
         let newOptions = [];
 
@@ -110,7 +95,7 @@ export default function PostcodeSelect(props) {
       id="google-map-demo"
       className='postcode-select'
       getOptionLabel={(option) =>
-        typeof option === 'string' ? option : option.postcode
+        typeof option === 'string' ? option : option.description
       }
       filterOptions={(x) => x}
       options={options}
@@ -118,24 +103,45 @@ export default function PostcodeSelect(props) {
       includeInputInList
       filterSelectedOptions
       value={value}
-      noOptionsText="No Postcode"
+      noOptionsText="No locations"
       onChange={(event, newValue) => {
         setOptions(newValue ? [newValue, ...options] : options);
         setValue(newValue);
+        console.log(newValue);
       }}
       onInputChange={(event, newInputValue) => {
         setInputValue(newInputValue);
       }}
       renderInput={(params) => (
-        <TextField {...params} fullWidth placeholder='Input a postcode'/>
+        <TextField {...params} label="Add a location" fullWidth />
       )}
       renderOption={(props, option) => {
+        const matches =
+          option.structured_formatting.main_text_matched_substrings || [];
+
+        const parts = parse(
+          option.structured_formatting.main_text,
+          matches.map((match) => [match.offset, match.offset + match.length]),
+        );
+
         return (
           <li {...props}>
             <Grid container alignItems="center">
-              <Grid item sx={{ width: '100%', wordWrap: 'break-word' }}>
-                <Typography variant="body2" >
-                  {option.postcode} ( {option.location} )
+              <Grid item sx={{ display: 'flex', width: 44 }}>
+                <LocationOnIcon sx={{ color: 'text.secondary' }} />
+              </Grid>
+              <Grid item sx={{ width: 'calc(100% - 44px)', wordWrap: 'break-word' }}>
+                {parts.map((part, index) => (
+                  <Box
+                    key={index}
+                    component="span"
+                    sx={{ fontWeight: part.highlight ? 'bold' : 'regular' }}
+                  >
+                    {part.text}
+                  </Box>
+                ))}
+                <Typography variant="body2" color="text.secondary">
+                  {option.structured_formatting.secondary_text}
                 </Typography>
               </Grid>
             </Grid>
