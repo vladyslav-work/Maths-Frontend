@@ -126,9 +126,13 @@ const Navbar = () => {
       <div className={'menu ' + (menuOpen && 'active')}>
         <ul>
           {isAuth && <li className='full-name'>
-            <Link className="nav-item link" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${avatar}` : defaultAvatar})`, display: 'inline-block', justifyContent: 'flex-start' }}></div> {fullName}
-            </Link>
+            {profileId && status > 0
+              ? <Link className="nav-item link" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${API_URL}${avatar}` : defaultAvatar})`, display: 'inline-block', justifyContent: 'flex-start' }}></div> {fullName}
+              </Link>
+              : <Link className="nav-item link" to="/profile" onClick={() => setMenuOpen(!menuOpen)} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${API_URL}${avatar}` : defaultAvatar})`, display: 'inline-block', justifyContent: 'flex-start' }}></div> {fullName}
+              </Link>}
           </li>}
           <li>
             <Link className="nav-item link" to="/" onClick={() => setMenuOpen(!menuOpen)}>
@@ -137,9 +141,13 @@ const Navbar = () => {
           </li>
           {isAuth && <>
             <li>
-              <Link className="nav-item link" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)}>
-                <span>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</span>
-              </Link>
+              {profileId && status > 0 ?
+                <Link className="nav-item link" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)}>
+                  <span>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</span>
+                </Link>
+                : <Link className="nav-item link" to="/profile" onClick={() => setMenuOpen(!menuOpen)}>
+                  <span>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</span>
+                </Link>}
             </li>
             <li>
               <Link className="nav-item" to="/billing" onClick={() => setMenuOpen(!menuOpen)}>

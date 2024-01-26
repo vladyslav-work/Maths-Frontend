@@ -2,14 +2,14 @@ import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import { setOnline, setFaceToFace, setPrice, setDistance, setPostcode, setPosition } from '../../../store/setProfile'
+import { setOnline, setFaceToFace, setPrice, setDistance, setPosition } from '../../../store/setProfile'
 import { FormLabel, Slider, FormControl, FormControlLabel, FormHelperText, FormGroup, Checkbox } from '@mui/material';
-import { getPositionFromPostcode, showErrorMessage } from '../../../utils';
-import PostcodeSelect from '../../../Components/PostcodeSelect/PostcodeSelect';
+import { showErrorMessage } from '../../../utils';
+import PlaceSelect from '../../../Components/PlaceSelect/PlaceSelect';
 
 const Step2 = (props) => {
   const { goBack, goNext, save } = props
-  const { price, online, faceToFace, distance, postcode, _id: profileId } = useSelector(state => state.profile.information)
+  const { price, online, faceToFace, distance, address, _id: profileId } = useSelector(state => state.profile.information)
   const dispatch = useDispatch()
   //----------- price -------------
   const minDistance = 0;
@@ -44,16 +44,10 @@ const Step2 = (props) => {
       return;
     }
     if (faceToFace) {
-      if (postcode.trim().length === 0) {
-        showErrorMessage('Please input your postcode.')
+      if (address.trim().length === 0) {
+        showErrorMessage('Please input your location.')
         return;
       }
-      const result = await getPositionFromPostcode(postcode)
-      if (result.ok <= 0) {
-        showErrorMessage('Your postcode is not valid. Please input correct postcode!')
-        return
-      }
-      dispatch(setPosition(result.position))
     }
     goNext()
   }
@@ -64,6 +58,12 @@ const Step2 = (props) => {
   // ----------- distance -----------
   const setNewDistance = (_, value) => {
     dispatch(setDistance(value))
+  }
+
+  const handlePlaceSelect = (event) => {
+    const place = event.target.value
+    if(!place) return
+    dispatch(setPosition({latitude : place.latitude, longitude: place.longitude, address: place.address}))
   }
 
   return (
@@ -111,8 +111,8 @@ const Step2 = (props) => {
             </FormControl>
             {faceToFace && <>
               <FormControl className='name-box'>
-                <FormLabel id="demo-row-radio-buttons-group-label" style={{marginBottom: '0.5rem'}}>Postcode</FormLabel>
-                <PostcodeSelect label="Postcode" variant="outlined" className='name-box' value={postcode} onChange={e => dispatch(setPostcode(e.target.value))} />
+                <FormLabel id="demo-row-radio-buttons-group-label" style={{marginBottom: '0.5rem'}}>Location</FormLabel>
+                <PlaceSelect variant="outlined" className='name-box' value={address} onChange={handlePlaceSelect} />
                   <FormHelperText>Your full address will never be shown. Only area e.g. London, Muswell Hill</FormHelperText>
               </FormControl>
 

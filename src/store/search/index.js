@@ -9,7 +9,6 @@ const initialState = {
     gender: -1,
     isOnline: 1,
     price: [0, 100],
-    postcode: '',
     load: 1,
     latitude: -1,
     longitude: -1,
@@ -51,10 +50,9 @@ const searchSlice = createSlice({
     },
     setLevel: (state, action) => ({ ...state, filters: { ...state.filters, level: action.payload } }),
     setExam: (state, action) => ({ ...state, filters: { ...state.filters, exam: action.payload } }),
-    setLocation: (state, action) => ({ ...state, filters: { ...state.filters, location: action.payload } }),
+    setLocation: (state, action) => ({ ...state, filters: { ...state.filters, latitude: action.payload.latitude, longitude: action.payload.longitude } }),
     setPrice: (state, action) => ({ ...state, filters: { ...state.filters, price: action.payload } }),
     setIsOnline: (state, action) => ({ ...state, filters: { ...state.filters, isOnline: action.payload } }),
-    setPostcode: (state, action) => ({ ...state, filters: { ...state.filters, postcode: action.payload } }),
     setGender: (state, action) => ({ ...state, filters: { ...state.filters, gender: action.payload } }),
     setDistance: (state, action) => ({ ...state, filters: { ...state.filters, distance: action.payload } }),
     loadMore: (state) => {
@@ -94,6 +92,6 @@ const searchSlice = createSlice({
   }
 });
 
-export const { setLevel, setLocation, setPrice, setFaceToFace, setIsOnline, setGender, setPage, setFilters, setDistance, setPostcode, loadMore, setExam } = searchSlice.actions;
+export const { setLevel, setLocation, setPrice, setFaceToFace, setIsOnline, setGender, setPage, setFilters, setDistance, setAddress, loadMore, setExam } = searchSlice.actions;
 
 export default searchSlice.reducer;

@@ -9,7 +9,7 @@ const TutorBox = (props) => {
   const navigate = useNavigate()
   const locationUrl = useLocation()
   const { tutor } = props;
-  const { _id, user, avatar, location, about, price, qualifications, title, online, faceToFace, gender, level } = tutor
+  const { _id, user, avatar, address, about, price, qualifications, title, online, faceToFace, gender, level } = tutor
   const {firstName, lastName} = user
   const costText = value => `\u00A3${value}`;
   const maleAvatar = '/assets/image/user/male.png'
@@ -42,8 +42,8 @@ const TutorBox = (props) => {
               </div>
               <div className="title blue">{title}</div>
             </div>
-            {location && <div className="info">
-              <div className="info-item grey"><LocationOnOutlined /> {location}</div>
+            {address && <div className="info">
+              <div className="info-item grey"><LocationOnOutlined /> {address}</div>
             </div>}
           </div>
           <div className="button"><Button variant="contained" style={{ textWrap: 'nowrap' }} onClick={handleClick} className="bg-blue">View Profile</Button></div>

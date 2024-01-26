@@ -73,7 +73,7 @@ const initialState = {
     qualifications: { 'Degree': -1, 'Qualified Teacher': -1, 'Enhanced DBS': -1, 'Examiner': -1, 'Student': -1, 'A-level Student': -1 },
     phone: '',
     email: '',
-    postcode: '',
+    address: '',
     distance: 30,
     publish: -1,
     status: -1,
@@ -102,7 +102,7 @@ const initialState = {
     qualifications: { 'Degree': -1, 'Qualified Teacher': -1, 'Enhanced DBS': -1, 'Examiner': -1, 'Student': -1, 'A-level Student': -1 },
     phone: '',
     email: '',
-    postcode: '',
+    address: '',
     distance: 30,
     publish: -1,
     status: -1,
@@ -138,8 +138,8 @@ const setProfileReducer = createSlice({
     setQualifications: (state, action) => { state.information.qualifications = { ...state.information.qualifications, ...action.payload } },
     setEmail: (state, action) => { state.information.email = action.payload },
     setPhone: (state, action) => { state.information.phone = action.payload },
-    setPostcode: (state, action) => {
-      state.information.postcode =
+    setAddress: (state, action) => {
+      state.information.address =
         action.payload.length > 0
           ? action.payload.slice(0, 10)
           : action.payload
@@ -157,7 +157,7 @@ const setProfileReducer = createSlice({
     initInformation: (state) => {
       state.information = state.user
     },
-    setPosition: (state, action) => {
+    setPosition: (state, action) => { // location
       state.information = { ...state.information, ...action.payload }
     },
     deleteMessages: (state, action) => {
@@ -191,6 +191,6 @@ const setProfileReducer = createSlice({
   }
 });
 
-export const { nextStep, backStep, setLevel, setExam, setPrice, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setOnline, setDistance, setPostcode, setPublish, setIsAgency, setAvatar, initProfile, setSuccess, initInformation, setPosition, deleteMessages } = setProfileReducer.actions;
+export const { nextStep, backStep, setLevel, setExam, setPrice, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setOnline, setDistance, setAddress, setPublish, setIsAgency, setAvatar, initProfile, setSuccess, initInformation, setPosition, deleteMessages } = setProfileReducer.actions;
 
 export default setProfileReducer.reducer;

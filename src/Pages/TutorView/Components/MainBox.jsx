@@ -7,7 +7,7 @@ import { API_URL } from '../../../api';
 const MainBox = (props) => {
   const { tutor } = props
   const [showNumber, setShowNumber] = useState(false)
-  const { user, avatar, location, price, title, email, phone, level, gender, qualifications, socialLinks, online, faceToFace } = tutor
+  const { user, avatar, address, price, title, email, phone, level, gender, qualifications, socialLinks, online, faceToFace } = tutor
   const { firstName, lastName } = user
   const { levelNames } = useSelector(state => state.main)
   const qualificationsArray = Object.keys(qualifications).filter(qualification => qualifications[qualification] > 0 && qualification !== 'Student')
@@ -42,7 +42,7 @@ const MainBox = (props) => {
             </div>
           </div>
           <div className="info">
-            {location && <div className="info-item grey"><LocationOnOutlined /> {location}</div>}
+            {address && <div className="info-item grey"><LocationOnOutlined /> {address}</div>}
             {email && email.length > 0 && <div className="info-item grey"><EmailOutlined /> {email}</div>}
             {phone && phone.length > 0 &&  <div className="info-item grey">
               <PhoneOutlined />

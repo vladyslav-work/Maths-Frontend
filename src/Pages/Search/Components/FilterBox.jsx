@@ -1,112 +1,14 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { FormControl, Select, MenuItem, Box, FormControlLabel, Slider, FormLabel, Radio, RadioGroup } from '@mui/material';
 import Button from '@mui/material/Button';
 import { useDispatch, useSelector } from 'react-redux';
-import { setGender, setLevel, setPostcode, setDistance, setIsOnline, setPrice, setFilters, setExam, fetchTutors } from '../../../store/search';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { getPositionFromPostcode, showErrorMessage } from '../../../utils';
-import PostcodeSelect from '../../../Components/PostcodeSelect/PostcodeSelect';
+import { setGender, setLevel, setLocation, setDistance, setIsOnline, setPrice, setFilters, setExam, fetchTutors } from '../../../store/search';
+import PlaceSelect from '../../../Components/PlaceSelect/PlaceSelect';
 
 const FilterBox = () => {
   const dispatch = useDispatch();
-  const location = useLocation();
-  const navigate = useNavigate();
   const { filters } = useSelector(state => state.search)
-  const { level, gender, isOnline, price, distance, postcode, exam } = filters
-
-
-  // --------- set params of url -----------
-  useEffect(() => {
-    const searchTeachers = async () => {
-      
-      const defaultFilters = {
-        level: null,
-        distance: 3,
-        gender: -1,
-        isOnline: 1,
-        price: [0, 100],
-        postcode: '',
-        load: 1,
-        latitude: -1,
-        longitude: -1,
-        exam: -1
-      }
-      const params = new URLSearchParams(location.search)
-      const getValidValue = (paramName, minValue, maxValue) => {
-        const paramValue = params.get(paramName);
-        if (paramValue && !Number.isNaN(parseInt(paramValue)) && parseInt(paramValue) >= minValue && parseInt(paramValue) <= maxValue) {
-          return parseInt(paramValue);
-        }
-        return undefined;
-      };
-      const paramsLevel = params.get('level'),
-        paramsIsOnline = getValidValue('option', 0, 1),
-        paramsDistance = getValidValue('distance', 0, 30),
-        paramsPrice = params.get('price'),
-        paramsPostcode = params.get('postcode'),
-        paramsGender = getValidValue('gender', 0, 2),
-        paramsExam = getValidValue('exam', 0, 5)
-      let filterParams = {}
-      if (paramsLevel)
-        filterParams.level = paramsLevel
-      if (paramsGender !== undefined)
-        filterParams.gender = paramsGender
-      if (paramsExam !== undefined) {
-        filterParams.exam = paramsExam
-      }
-      if (paramsIsOnline !== undefined)
-        filterParams.isOnline = paramsIsOnline
-      if (paramsDistance !== undefined)
-        filterParams.distance = paramsDistance
-      if (paramsPrice) {
-        let priceStringArray = paramsPrice.split(',').map(v => parseInt(v))
-        let priceFilter = []
-        priceFilter.push(
-          (priceStringArray[0]
-            && !isNaN(parseInt(priceStringArray[0]))
-            && parseInt(priceStringArray[0]) >= 0
-            && parseInt(priceStringArray[0]) <= 100)
-            ? parseInt(priceStringArray[0]) : 0
-        )
-        priceFilter.push(
-          (priceStringArray[1]
-            && !isNaN(parseInt(priceStringArray[1]))
-            && parseInt(priceStringArray[1]) >= 0
-            && parseInt(priceStringArray[1]) <= 100)
-            ? parseInt(priceStringArray[1]) : 0
-        )
-        if (priceFilter[0] > priceFilter[1]) {
-          priceFilter = [priceFilter[1], priceFilter[0]]
-        }
-        filterParams.price = priceFilter
-      }
-      if (paramsPostcode) {
-        try {
-          let result = await getPositionFromPostcode(paramsPostcode)
-          if (result < 1) {
-            showErrorMessage('Your postcode is not valid, please use valid postcode.');
-            return
-          }
-          filterParams.postcode = paramsPostcode
-          filterParams.latitude = result.position.latitude
-          filterParams.longitude = result.position.longitude
-        } catch (error) {
-          showErrorMessage('Your postcode is not valid, please use valid postcode.');
-          return
-        }
-      } else if (paramsIsOnline === 0) {
-        showErrorMessage('Please input your postcode.');
-        return
-      }
-      if (filterParams.isOnline === 0 && !filterParams.latitude) {
-        showErrorMessage('Please input your postcode')
-        return
-      }
-      dispatch(setFilters({ ...defaultFilters, ...filterParams }))
-      dispatch(fetchTutors(filterParams))
-    }
-    searchTeachers()
-  }, [location, dispatch])
+  const { level, gender, isOnline, price, distance, address, exam, latitude, longitude } = filters
 
   const searchHandle = () => {
     let filterParams = {};
@@ -114,17 +16,14 @@ const FilterBox = () => {
     if (isOnline > -1) filterParams.option = isOnline;
     if (isOnline === 0) {
       filterParams.distance = distance;
-      filterParams.postcode = postcode;
+      filterParams.latitude = latitude;
+      filterParams.longitude = longitude;
     }
     if (gender > -1) filterParams.gender = gender;
     filterParams.price = price.join(',');
     if (exam > -1) filterParams.exam = exam;
-
-    const params = new URLSearchParams(filterParams);
-    const url = '/search?' + params.toString();
-    navigate(url);
+    dispatch(fetchTutors(filterParams));
   };
-
 
   const clear = () => {
     const defaultFilters = {
@@ -133,9 +32,11 @@ const FilterBox = () => {
       gender: -1,
       isOnline: 1,
       price: [0, 100],
-      postcode: ''
+      latitude: -1,
+      longitude: -1
     }
     dispatch(setFilters(defaultFilters))
+    dispatch(fetchTutors({}));
   }
 
 
@@ -219,7 +120,6 @@ const FilterBox = () => {
                   </Select>
                 </FormControl>
                 <FormControl sx={{ m: 0, mt: 0 }} component="fieldset" variant="standard" style={{ width: '100%' }}>
-                  {/* <FormLabel component="label" sx={{ mb: 1 }} style={{ fontWeight: 600 }}>Lesson Location</FormLabel> */}
                   <FormLabel id="location" className='label'> Location </FormLabel>
                   <RadioGroup aria-labelledby="location" value={isOnline} onChange={handleIsOnlineChange} defaultValue={1} row className='name-box'>
                     <FormControlLabel
@@ -236,9 +136,8 @@ const FilterBox = () => {
                 </FormControl>
                 {isOnline === 0 && <>
                   <FormControl fullWidth>
-                    <FormLabel className='label'>Postcode</FormLabel>
-                    <PostcodeSelect variant="outlined"
-                      placeholder="your postcode" style={{ width: '100%', margin: 0 }} fullWidth value={postcode} onChange={(e) => dispatch(setPostcode(e.target.value))} />
+                    <FormLabel className='label'>Position</FormLabel>
+                    <PlaceSelect style={{ width: '100%', margin: 0 }} value={address} onChange={(e) => dispatch(setLocation(e.target.value))} />
                   </FormControl>
                   <FormControl fullWidth>
                     <FormLabel><span className='label'>Distance</span> : Within {distance} Miles</FormLabel>
