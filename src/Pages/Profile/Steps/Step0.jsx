@@ -52,12 +52,12 @@ const Step0 = (props) => {
               defaultValue="-1"
               name="radio-buttons-group"
             >
-              <FormControlLabel control={<Checkbox checked={level['7+/11+']} onChange={(e) => dispatch(setLevel({ '7+/11+': e.target.checked }))} />} label="Maths ( 7+/11+ )" />
-              <FormControlLabel control={<Checkbox checked={level['Primary']} onChange={(e) => dispatch(setLevel({ 'Primary': e.target.checked }))} />} label="Maths ( Primary )" />
-              <FormControlLabel control={<Checkbox checked={level['Secondary']} onChange={(e) => dispatch(setLevel({ 'Secondary': e.target.checked }))} />} label="Maths ( Secondary )" />
-              <FormControlLabel control={<Checkbox checked={level['GCSE']} onChange={(e) => dispatch(setLevel({ 'GCSE': e.target.checked }))} />} label="Maths ( GCSE )" />
-              <FormControlLabel control={<Checkbox checked={level['A-level']} onChange={(e) => dispatch(setLevel({ 'A-level': e.target.checked }))} />} label="Maths ( A-level )" />
-              <FormControlLabel control={<Checkbox checked={level['Degree/Adult']} onChange={(e) => dispatch(setLevel({ 'Degree/Adult': e.target.checked }))} />} label="Maths ( Degree/Adult )" />
+              <FormControlLabel control={<Checkbox checked={level['7+/11+']} onChange={(e) => dispatch(setLevel({ '7+/11+': e.target.checked }))} size='large'/>} label="Maths ( 7+/11+ )" />
+              <FormControlLabel control={<Checkbox checked={level['Primary']} onChange={(e) => dispatch(setLevel({ 'Primary': e.target.checked }))}  size='large'/>} label="Maths ( Primary )" />
+              <FormControlLabel control={<Checkbox checked={level['Secondary']} onChange={(e) => dispatch(setLevel({ 'Secondary': e.target.checked }))}  size='large'/>} label="Maths ( Secondary )" />
+              <FormControlLabel control={<Checkbox checked={level['GCSE']} onChange={(e) => dispatch(setLevel({ 'GCSE': e.target.checked }))}  size='large'/>} label="Maths ( GCSE )"  size='large'/>
+              <FormControlLabel control={<Checkbox checked={level['A-level']} onChange={(e) => dispatch(setLevel({ 'A-level': e.target.checked }))}  size='large'/>} label="Maths ( A-level )" />
+              <FormControlLabel control={<Checkbox checked={level['Degree/Adult']} onChange={(e) => dispatch(setLevel({ 'Degree/Adult': e.target.checked }))}  size='large'/>} label="Maths ( Degree/Adult )" />
             </FormGroup>
             <span className='button-box'>
               <Button
