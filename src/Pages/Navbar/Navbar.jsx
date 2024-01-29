@@ -106,7 +106,7 @@ const Navbar = () => {
               </Link>
             </li>
             <li>
-              <Link className="nav-item bg-blue join" to="/signup">
+              <Link className="nav-item join" to="/signup">
                 Join maths directory
               </Link>
             </li>
@@ -196,7 +196,6 @@ const Navbar = () => {
           }
         </ul>
       </div>
-
     </div>
   );
 };

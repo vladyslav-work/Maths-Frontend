@@ -71,7 +71,58 @@ export default function PlaceSelect(props) {
     [],
   );
 
+  
+
   React.useEffect(() => {
+    const getPostcode = async (option) => {
+      console.log('getpostcode', option);
+      if( typeof option === 'string' ) return option
+      if (!placesService.current) {
+        if (!map) {
+          let sydney = new window.google.maps.LatLng(-33.867, 151.195);
+          // eslint-disable-next-line react-hooks/exhaustive-deps
+          map = new window.google.maps.Map(document.getElementById('map'), {
+            center: sydney,
+            zoom: 15
+          });
+        }
+        placesService.current = new window.google.maps.places.PlacesService(map);
+      }
+      if (!option?.place_id) {
+        return undefined
+      }
+      console.log('getpostcode', 2);
+  
+      return new Promise((resolve, reject) => {
+        placesService.current.getDetails({
+          placeId: option.place_id,
+          fields: ['address_components']
+        }, (place, status) => {
+          if (status === window.google.maps.places.PlacesServiceStatus.OK) {
+            const addressComponents = place.address_components;
+            const addressList = option.description.split(',');
+            let address = '';
+            if (addressList.length > 2) {
+              address = addressList.reverse().slice(0, 3).reverse().join(',');
+            } else {
+              address = addressList.join(',');
+            }
+            for (let i = 0; i < addressComponents.length; i++) {
+              const component = addressComponents[i];
+              if (component.types.indexOf("postal_code") !== -1) {
+                address = component.long_name;
+              }
+            }
+            resolve(address);
+          } else {
+            console.error('Place details request failed due to ', status);
+            resolve(undefined);
+          }
+        });
+      });
+    }
+
+
     let active = true;
 
     if (!autocompleteService.current && window.google) {
@@ -87,7 +138,7 @@ export default function PlaceSelect(props) {
       return undefined;
     }
 
-    fetch({ input: inputValue }, (results) => {
+    fetch({ input: inputValue }, async (results) => {
       if (active) {
         let newOptions = [];
 
@@ -95,9 +146,19 @@ export default function PlaceSelect(props) {
           newOptions = [value];
         }
 
+
+
         if (results) {
           newOptions = [...newOptions, ...results];
         }
+
+        await Promise.all(newOptions.map(async (option, index) => {
+          newOptions[index].postcode = await getPostcode(option);
+          if (!newOptions[index].postcode) {
+            newOptions[index].postcode = option.description
+          }
+        }));
+
 
         setOptions(newOptions);
       }
@@ -125,14 +186,22 @@ export default function PlaceSelect(props) {
 
     placesService.current.getDetails({
       placeId: newValue.place_id,
-      fields: ['name', 'geometry', 'formatted_address']
+      fields: ['name', 'geometry', 'formatted_address', 'address_component']
     }, (place, status) => {
       if (status === window.google.maps.places.PlacesServiceStatus.OK) {
         const location = place.geometry.location;
+        const addressComponents = place.address_components;
         const addressList = newValue.description.split(',');
         let address = ''
         if (addressList.length > 2) address = addressList.reverse().slice(0, 3).reverse().join(',')
         else address = addressList.join(',')
+        for (let i = 0; i < addressComponents.length; i++) {
+            const component = addressComponents[i];
+            console.log(component.types, component.types.indexOf("postal_code"));
+            if (component.types.indexOf("postal_code") !== -1) {
+              address = component.long_name;
+            }
+        }
         onChange({
           target: {
             value: {
@@ -151,13 +220,13 @@ export default function PlaceSelect(props) {
     });
   }
 
+  
+
   return (
     <Autocomplete
       id="google-map-demo"
       className='postcode-select'
-      getOptionLabel={(option) =>
-        typeof option === 'string' ? option : option.description
-      }
+      getOptionLabel={ option => typeof option === 'string' ? option : option.postcode }
       filterOptions={(x) => x}
       options={options}
       autoComplete
