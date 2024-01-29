@@ -195,10 +195,10 @@ const Step3 = (props) => {
                         </Select>
                       </FormControl>
                       <TextField variant="outlined" hiddenLabel style={{ flex: '7', margin: '0' }} value={newLink?.linkValue} onChange={e => setNewLink({ ...newLink, linkValue: e.target.value })} error={linkError['value']} />
-                      <IconButton aria-label="delete" style={{ flex: '0' }} onClick={setLink}>
+                      <IconButton aria-label="delete" style={{ flex: '0' }} onClick={setLink} color="success">
                         <Check />
                       </IconButton>
-                      <IconButton aria-label="delete" style={{ flex: '0' }}>
+                      <IconButton aria-label="delete" style={{ flex: '0' }} color="error">
                         <Delete />
                       </IconButton>
                     </div>
@@ -225,10 +225,10 @@ const Step3 = (props) => {
                             }
                           </Select>
                         </FormControl>
-                        <IconButton aria-label="delete" style={{ flex: '0' }} onClick={setLink}>
+                        <IconButton aria-label="delete" style={{ flex: '0' }} onClick={setLink} color="success">
                           <Check />
                         </IconButton>
-                        <IconButton aria-label="delete" style={{ flex: '0' }}>
+                        <IconButton aria-label="delete" style={{ flex: '0' }} color="error">
                           <Delete />
                         </IconButton>
                       </div>

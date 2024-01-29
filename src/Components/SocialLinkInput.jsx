@@ -18,7 +18,7 @@ const SocialLinkInput = (props) => {
   const dispatch = useDispatch()
   return (<div style={{width:'100%', display:'flex', alignItems:'center'}}>
     {icons[linkName]}<span style={{flex: 1}}>{linkValue}</span>
-    <IconButton aria-label="delete" style={{ flex: '0', overflow:"clip" }} onClick={e => dispatch(setLinks({[linkName]:null}))}>
+    <IconButton aria-label="delete" style={{ overflow:"clip" }} onClick={e => dispatch(setLinks({[linkName]:null}))} color="error">
       <Delete />
     </IconButton></div>)
 }
