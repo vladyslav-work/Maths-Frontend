@@ -55,7 +55,7 @@ const initialState = {
     _id: null,
     isAgency: -1,
     level: { '7+/11+': false, 'Primary': false, 'Secondary': false, 'GCSE': false, 'A-level': false, 'Degree/Adult': false }, // -1 ~ 7
-    exam: -1, // AQA, OCR, Edcxcel, WJEC, CCEA, Other
+    exam:  { 'AQA': false, 'OCR': false, 'Edcxcel': false, 'WJEC': false, 'CCEA': false, 'Other': false }, // AQA, OCR, Edcxcel, WJEC, CCEA, Other
     price: [0, 100],
     online: false,
     faceToFace: false,
@@ -84,7 +84,7 @@ const initialState = {
     _id: null,
     isAgency: -1,
     level: { '7+/11+': false, 'Primary': false, 'Secondary': false, 'GCSE': false, 'A-level': false, 'Degree/Adult': false }, // -1 ~ 7
-    exam: -1, // AQA, OCR, Edcxcel, WJEC, CCEA, Other
+    exam:  { 'AQA': false, 'OCR': false, 'Edcxcel': false, 'WJEC': false, 'CCEA': false, 'Other': false }, // AQA, OCR, Edcxcel, WJEC, CCEA, Other
     price: [0, 100],
     online: false,
     faceToFace: false,
@@ -119,7 +119,7 @@ const setProfileReducer = createSlice({
   initialState,
   reducers: {
     setLevel: (state, action) => { state.information.level = {...state.information.level, ...action.payload} },
-    setExam: (state, action) => { state.information.exam = action.payload },
+    setExam: (state, action) => { state.information.exam = { ...state.information.exam, ...action.payload } },
     setPrice: (state, action) => { state.information.price = [parseInt(action.payload[0]), parseInt(action.payload[1])] },
     setOnline: (state, action) => { state.information.online = action.payload },
     setFaceToFace: (state, action) => { state.information.faceToFace = action.payload },

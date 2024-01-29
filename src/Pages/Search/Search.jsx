@@ -1,17 +1,22 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import './Search.css';
 import FilterBox from './Components/FilterBox';
 import ResultBox from './Components/ResultBox';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { fetchTutors } from '../../store/search';
 
 const Search = (props) => {
   const dispatch = useDispatch()
-const {filters} = useSelector(state => state.search)
+  const filters = useMemo(() => {
+    let filterParams = {
+      isOnline: 1,
+      price: '0,100'
+    }
+    return filterParams
+  }, []);
   useEffect(() => {
     dispatch(fetchTutors(filters))
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dispatch])
+  }, [dispatch, filters])
   return (
     <div className='search-container'>
       <FilterBox />

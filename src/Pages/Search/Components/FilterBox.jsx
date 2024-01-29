@@ -11,14 +11,7 @@ const FilterBox = () => {
   const { level, gender, isOnline, price, distance, address, exam, latitude, longitude } = filters
 
   const searchHandle = () => {
-    let filterParams = {
-      level: null,
-      distance: 3,
-      gender: -1,
-      isOnline: 1,
-      price: [0, 100],
-      latitude: -1,
-      longitude: -1};
+    let filterParams = {};
     if (level) filterParams.level = level;
     if (isOnline > -1) filterParams.isOnline = isOnline;
     if (isOnline === 0) {
@@ -28,7 +21,7 @@ const FilterBox = () => {
     }
     if (gender > -1) filterParams.gender = gender;
     filterParams.price = price.join(',');
-    if (exam > -1) filterParams.exam = exam;
+    if (exam) filterParams.exam = exam;
     dispatch(fetchTutors(filterParams));
   };
 
@@ -179,17 +172,17 @@ const FilterBox = () => {
                   <FormLabel id="exam-board" className='label'> Exam board</FormLabel>
                   <Select
                     id="exam-board"
-                    value={exam}
+                    value={exam || ' '}
                     placeholder='Exam Board'
-                    onChange={(e) => dispatch(setExam(e.target.value))}
+                    onChange={(e) => dispatch(setExam(e.target.value === ' ' ? null : e.target.value))}
                   >
-                    <MenuItem value={-1}><em>None</em></MenuItem>
-                    <MenuItem value={0}>AQA</MenuItem>
-                    <MenuItem value={1}>OCR</MenuItem>
-                    <MenuItem value={2}>Edexcel</MenuItem>
-                    <MenuItem value={3}>WJEC</MenuItem>
-                    <MenuItem value={4}>CCEA</MenuItem>
-                    <MenuItem value={5}>Other</MenuItem>
+                    <MenuItem value={' '}><em>None</em></MenuItem>
+                    <MenuItem value="AQA">AQA</MenuItem>
+                    <MenuItem value="OCR">OCR</MenuItem>
+                    <MenuItem value="Edexcel">Edexcel</MenuItem>
+                    <MenuItem value="WJEC">WJEC</MenuItem>
+                    <MenuItem value="CCEA">CCEA</MenuItem>
+                    <MenuItem value="Other">Other</MenuItem>
                   </Select>
                 </FormControl>
                 <FormControl fullWidth>

@@ -3,11 +3,10 @@ import { useSelector, useDispatch } from 'react-redux';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import SweetAlert from 'sweetalert2';
 import { setExam } from '../../../store/setProfile'
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
-import { Radio, RadioGroup } from '@mui/material';
+import { FormGroup, Checkbox } from '@mui/material';
 
 const Step1 = (props) => {
   const {goBack, goNext, save} = props
@@ -15,16 +14,6 @@ const Step1 = (props) => {
   const {exam, _id: profileId} = useSelector(state => state.profile.information)
   const dispatch = useDispatch()
   const next = () => {
-    if (exam < 0) {
-      SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: 'Please select the exam board you can teach.',
-        confirmButtonColor: '#0099FF',
-      });
-      return;
-    }
     goNext()
   }
 
@@ -50,19 +39,18 @@ const Step1 = (props) => {
         <hr style={{marginBottom:'2rem'}}/>
         <div style={{display:'flex', justifyContent:'center'}}>
           <FormControl style={{ maxWidth: '400px', width:'100%' }}>
-            <RadioGroup
+            <FormGroup
               aria-labelledby="demo-radio-buttons-group-label"
+              defaultValue="-1"
               name="radio-buttons-group"
-              value={exam}
-              onChange={e => dispatch(setExam(parseInt(e.target.value)))}
             >
-              <FormControlLabel value="0" control={<Radio />} label="AQA" />
-              <FormControlLabel value="1" control={<Radio />} label="OCR" />
-              <FormControlLabel value="2" control={<Radio />} label="Edexcel" />
-              <FormControlLabel value="3" control={<Radio />} label="WJEC" />
-              <FormControlLabel value="4" control={<Radio />} label="CCEA" />
-              <FormControlLabel value="5" control={<Radio />} label="Other" />
-            </RadioGroup>
+              <FormControlLabel control={<Checkbox checked={exam['AQA']} onChange={(e) => dispatch(setExam({ 'AQA': e.target.checked }))} size='large'/>} label="AQA" />
+              <FormControlLabel control={<Checkbox checked={exam['OCR']} onChange={(e) => dispatch(setExam({ 'OCR': e.target.checked }))}  size='large'/>} label="OCR" />
+              <FormControlLabel control={<Checkbox checked={exam['Edexcel']} onChange={(e) => dispatch(setExam({ 'Edexcel': e.target.checked }))}  size='large'/>} label="Edexcel" />
+              <FormControlLabel control={<Checkbox checked={exam['WJEC']} onChange={(e) => dispatch(setExam({ 'WJEC': e.target.checked }))}  size='large'/>} label="WJEC"  size='large'/>
+              <FormControlLabel control={<Checkbox checked={exam['CCEA']} onChange={(e) => dispatch(setExam({ 'CCEA': e.target.checked }))}  size='large'/>} label="CCEA" />
+              <FormControlLabel control={<Checkbox checked={exam['Other']} onChange={(e) => dispatch(setExam({ 'Other': e.target.checked }))}  size='large'/>} label="Other" />
+            </FormGroup>
             <span className='button-box'>
               <Button
                 type="button"

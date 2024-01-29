@@ -1,6 +1,5 @@
 import React, {  useState } from 'react';
 import { LocationOnOutlined, EmailOutlined, PhoneOutlined, ComputerOutlined, PersonOutlined } from '@mui/icons-material';
-import { useSelector } from 'react-redux';
 import { API_URL } from '../../../api';
 // import { LinkedIn, Twitter, Web, Instagram, Facebook } from '@mui/icons-material';
 
@@ -9,7 +8,6 @@ const MainBox = (props) => {
   const [showNumber, setShowNumber] = useState(false)
   const { user, avatar, address, price, title, email, phone, level, gender, qualifications, socialLinks, online, faceToFace } = tutor
   const { firstName, lastName } = user
-  const { levelNames } = useSelector(state => state.main)
   const qualificationsArray = Object.keys(qualifications).filter(qualification => qualifications[qualification] > 0 && qualification !== 'Student')
   const costText = value => `\u00A3${value}`;
   const maleAvatar = '/assets/image/user/male.png'
@@ -29,7 +27,7 @@ const MainBox = (props) => {
             <div>
               <div className="names">
                 <span className="name blue">{firstName}</span>
-                <span className="name blue">{lastName[0]}.</span>
+                <span className="name blue">{lastName && lastName[0]}.</span>
               </div>
               <div className="title">{title}</div>
             </div>
@@ -51,7 +49,7 @@ const MainBox = (props) => {
           </div>
           <div className="info">
             {level && <div className="info-item"><strong>Tutoring</strong> : {Object.keys(level).filter(levelKey => level[levelKey]).map((levelKey, index, array) => {
-              return <strong key={index}>{levelNames[levelKey]}{index < array.length - 1 && ','}</strong>
+              return <span key={index}>{levelKey}{index < array.length - 1 && ','}</span>
             })}</div>}
           </div>
           <div className="qualifications">
