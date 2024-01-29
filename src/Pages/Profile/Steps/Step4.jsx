@@ -12,7 +12,7 @@ const Step2 = (props) => {
   const dispatch = useDispatch()
   const { qualifications, _id: profileId } = useSelector(state => state.profile.information)
   let answersCount = Object.keys(qualifications).filter(qualification => qualifications[qualification] > -1).length
-  if (qualifications['Student'] > -1) {
+  if (qualifications['Student'] > 0) {
     answersCount -= 1
   }
   const next = () => {
