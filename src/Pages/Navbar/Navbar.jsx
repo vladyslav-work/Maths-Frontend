@@ -101,7 +101,7 @@ const Navbar = () => {
           </li>
           : (<>
             <li>
-              <Link className="nav-item link" to="/signin">
+              <Link className="nav-item link sign-in" to="/signin">
                 Sign in
               </Link>
             </li>

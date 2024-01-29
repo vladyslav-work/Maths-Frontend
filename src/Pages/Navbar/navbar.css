@@ -59,6 +59,14 @@
     color: white;
 }
 
+.nav-container .sign-in {
+    color: #0262C2;
+}
+
+.nav-container .sign-in:hover {
+    color: black ! important;
+}
+
 .nav-container .nav-item.join:hover {
     background-color: white;
     color: #0262C2;
