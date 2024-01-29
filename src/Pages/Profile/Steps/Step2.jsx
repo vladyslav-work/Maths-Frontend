@@ -9,7 +9,7 @@ import PlaceSelect from '../../../Components/PlaceSelect/PlaceSelect';
 
 const Step2 = (props) => {
   const { goBack, goNext, save } = props
-  const { price, online, faceToFace, distance, address, _id: profileId } = useSelector(state => state.profile.information)
+  const { price, online, faceToFace, distance, address, postcode, _id: profileId } = useSelector(state => state.profile.information)
   const dispatch = useDispatch()
   //----------- price -------------
   const minDistance = 0;
@@ -64,7 +64,7 @@ const Step2 = (props) => {
     const place = event.target.value
     console.log('handlePlaceSelect', place);
     if(!place) return
-    dispatch(setPosition({latitude : place.latitude, longitude: place.longitude, address: place.address}))
+    dispatch(setPosition({latitude : place.latitude, longitude: place.longitude, address: place.address, postcode: place.postcode}))
   }
 
   return (
@@ -112,7 +112,7 @@ const Step2 = (props) => {
             </FormControl>
             {faceToFace && <>
               <FormControl className='name-box'>
-                <FormLabel id="demo-row-radio-buttons-group-label" style={{marginBottom: '0.5rem'}}>Location {!address || address === '' ? '' : ` : ${address}`}</FormLabel>
+                <FormLabel id="demo-row-radio-buttons-group-label" style={{marginBottom: '0.5rem'}}>Postcode {!address || address === '' ? '' : ` : ${postcode}`}</FormLabel>
                 <PlaceSelect variant="outlined" className='name-box' onChange={handlePlaceSelect} />
                   <FormHelperText>Your full address will never be shown. Only area e.g. London, Muswell Hill</FormHelperText>
               </FormControl>

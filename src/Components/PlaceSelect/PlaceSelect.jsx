@@ -195,18 +195,20 @@ export default function PlaceSelect(props) {
         let address = ''
         if (addressList.length > 2) address = addressList.reverse().slice(0, 3).reverse().join(',')
         else address = addressList.join(',')
+      let postcode = ""
         for (let i = 0; i < addressComponents.length; i++) {
             const component = addressComponents[i];
             console.log(component.types, component.types.indexOf("postal_code"));
             if (component.types.indexOf("postal_code") !== -1) {
-              address = component.long_name;
+              postcode = component.long_name;
             }
         }
         onChange({
           target: {
             value: {
               placeId: newValue.place_id,
-              address: address,
+              address,
+              postcode,
               latitude: location.lat(),
               longitude: location.lng()
             }
