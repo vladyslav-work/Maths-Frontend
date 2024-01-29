@@ -17,7 +17,7 @@ const MyProfile = (props) => {
     'website': <Web />,
     'linkedin': <LinkedIn />,
     'instagram': <Instagram />,
-    'twitter': <Twitter />,
+    'x': <Twitter />,
     'whatsapp': <WhatsApp />
   }
   const navigate = useNavigate()

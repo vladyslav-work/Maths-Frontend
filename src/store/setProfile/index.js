@@ -66,7 +66,7 @@ const initialState = {
     links: {
       facebook: null,
       website: null,
-      twitter: null,
+      x: null,
       instagram: null,
       linkedin: null,
     },
@@ -95,7 +95,7 @@ const initialState = {
     links: {
       facebook: null,
       website: null,
-      twitter: null,
+      x: null,
       instagram: null,
       linkedin: null,
     },

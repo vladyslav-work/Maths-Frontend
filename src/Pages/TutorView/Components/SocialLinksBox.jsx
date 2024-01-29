@@ -11,7 +11,7 @@ const SocialLinksBox = (props) => {
       <h3 style={{ margin: '0 0 0.5rem 0rem' }}>Social Links</h3>
       {count > 0 ? (<>{socialLinks?.facebook && <a href="/" target='_blank' rel='noreferrer' className='social-link'> <Facebook style={{ marginRight: '0.75rem' }} /> Facebook</a>}
         {socialLinks?.instagram && <a href="/" target='_blank' rel='noreferrer' className='social-link'> <Instagram style={{ marginRight: '0.75rem', color: '#7700ff' }} /> Instagram</a>}
-        {socialLinks?.twitter && <a href="/" target='_blank' rel='noreferrer' className='social-link'> <Twitter style={{ marginRight: '0.75rem', color: '#000000' }} /> Twitter</a>}
+        {socialLinks?.twitter && <a href="/" target='_blank' rel='noreferrer' className='social-link'> <Twitter style={{ marginRight: '0.75rem', color: '#000000' }} /> X</a>}
         {socialLinks?.linkedin && <a href="/" target='_blank' rel='noreferrer' className='social-link'> <LinkedIn style={{ marginRight: '0.75rem', color: '#0d4c94' }} /> Linkedin</a>}
         {socialLinks?.website && <a href="/" target='_blank' rel='noreferrer' className='social-link'> <Web style={{ marginRight: '0.75rem', color: '#10ac02' }} /> Website</a>}</>) : <p style={{textAlign:'center', color:'darkgray'}}><i>No Link</i></p>}
 

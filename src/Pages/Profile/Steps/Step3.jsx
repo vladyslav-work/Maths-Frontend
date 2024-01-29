@@ -18,6 +18,8 @@ const Step3 = (props) => {
   const [error, setError] = useState({})
   const [linkError, setLinkError] = useState({})
 
+  const linkNames = [{key: 'faceBook', value:'FaceBook'}, {key: 'instagram', value:'Instagram'}, {key: 'x', value:'X'},{key: 'website', value:'Website'},{key: 'linkedin', value:'Linkedin'}]
+
   const dispatch = useDispatch()
   const next = () => {
     let newError = {}
@@ -186,8 +188,9 @@ const Step3 = (props) => {
                           <MenuItem value="">
                             <em>None</em>
                           </MenuItem>
+                          {linkNames.filter(linkName => !links[linkName.key]).map((linkName, index) => <MenuItem key={index} value={linkName.key}>{linkName.value}</MenuItem>)}
                           {
-                            Object.keys(links).filter(key => !links[key]).map((linkName, index) => <MenuItem key={index} value={linkName}>{linkName}</MenuItem>)
+                            Object.keys(links)
                           }
                         </Select>
                       </FormControl>
