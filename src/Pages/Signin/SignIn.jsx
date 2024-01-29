@@ -133,6 +133,9 @@ const SignIn = () => {
                   onChange={(e) => setUser({ ...user, password: e.target.value })}
                 />
               </div>
+              <p style={{ width: '100%', padding: '0.5rem', textAlign: 'left', margin: '0' }}>
+                <Link to='/forgot_password' className='blue link'> Forgot Password </Link>
+              </p>
               <span style={{ width: '100%', padding: '0.5rem' }} className='name-box'>
                 <LoadingButton
                   type='submit'
@@ -145,7 +148,7 @@ const SignIn = () => {
                 </LoadingButton>
               </span>
               <p style={{ width: '100%', padding: '0.5rem', textAlign: 'center', margin: '0' }}>
-                New user?  <Link to='/signup' className='blue'> Create an account </Link>
+                New user?  <Link to='/signup' className='blue link'> Create an account </Link>
               </p>
             </div>
           </Box>

@@ -132,6 +132,14 @@ input[type='file']::file-selector-button:hover {
     width: auto;
 }
 
+.sign-up-container .link {
+    text-decoration: none;
+}
+
+.sign-up-container .link:hover {
+    text-decoration: underline;
+}
+
 @media screen and (max-width: 1200px) {
     input[type='file'] {
         min-width: 26%;

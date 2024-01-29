@@ -13,6 +13,7 @@ import DashBoard from './Dashboard/Dashboard';
 import { useSelector } from 'react-redux';
 import Billing from './Billing/Billing';
 import Terms from './Terms';
+import ForgotPassword from './ForgotPassword/ForgotPassword';
 
 const ProtectedRoute = ({ children, isAuthenticated, redirect }) => {
   return isAuthenticated ? children : <Navigate to={{ pathname: '/signin', search: `?redirect=${redirect}` }} replace />;
@@ -32,6 +33,7 @@ const Routing = () => {
       <Route path="/" element={<Home />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path='/signin' element={<SignIn />} />
+      <Route path='/forgot_password' element={<ForgotPassword />} />
       <Route
         path="/profile"
         element={
