@@ -11,7 +11,7 @@ const MyProfile = (props) => {
   const maleAvatar = '/assets/image/user/male.png'
   const femaleAvatar = '/assets/image/user/female.png'
   const defaultUserAvatar = '/assets/image/user/User-avatar.svg.png'
-  
+
   const socialLinkIcons = {
     'facebook': <Facebook />,
     'website': <Web />,
@@ -55,13 +55,13 @@ const MyProfile = (props) => {
     <div className="my-profile bd-grey">
       {/* <div className="billed" style={{backgroundColor: mark !== 'Expired' ? '#0262C2' : '#e2ad00'}}>{mark}</div> */}
       <div className="avatar">
-        <div className="image" style={{ backgroundImage: `url(${userAvatar})` }}></div>
+        {(_id && status > 0) && <div className="image" style={{ backgroundImage: `url(${userAvatar})` }}></div>}
         <div className="button"><Button variant="contained" style={{ textWrap: 'nowrap' }} onClick={() => navigate('/profile')} className="bg-blue">{_id ? 'Edit profile' : 'Create profile'}</Button></div>
       </div>
       <div className="description">
         <div className="tutor-header">
           <div className="text">
-            {_id && status > 0 && <>
+            {(_id && status > 0) ? <>
               <div className="main-text">
                 <div className="names">
                   <span className="name">{firstName}</span>
@@ -76,7 +76,12 @@ const MyProfile = (props) => {
                   {phone && <span className="info-item grey"><PhoneOutlined /> {phone}</span>}
                 </div>
               </div>
-            </>}
+            </> :
+              <div className="main-text" style={{ padding: '1rem' }}>
+                <div className="names">
+                  <span className="name">You haven't submitted your profile yet.</span>
+                </div>
+              </div>}
           </div>
           <div className="button"><Button variant="contained" style={{ textWrap: 'nowrap' }} onClick={() => navigate('/profile')} className="bg-blue">{_id ? 'Edit profile' : 'Create profile'}</Button></div>
         </div>
