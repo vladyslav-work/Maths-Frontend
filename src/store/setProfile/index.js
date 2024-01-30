@@ -163,8 +163,10 @@ const setProfileReducer = createSlice({
       state.information = { ...state.information, ...action.payload }
     },
     deleteMessages: (state, action) => {
-      console.log(action.payload);
       state.messages = state.messages.filter(message => action.payload.findIndex( id => id === message._id) < 0)
+    },
+    setStatus: (state, action) => {
+      state.user.status = action.payload
     }
   },
   extraReducers: (builder) => {
@@ -193,6 +195,6 @@ const setProfileReducer = createSlice({
   }
 });
 
-export const { nextStep, backStep, setLevel, setExam, setPrice, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setOnline, setDistance, setAddress, setPublish, setIsAgency, setAvatar, initProfile, setSuccess, initInformation, setPosition, deleteMessages } = setProfileReducer.actions;
+export const { nextStep, backStep, setLevel, setExam, setPrice, setTitle, setAbout, setEmail, setGender, setPhone, setQualifications, setLinks, setFaceToFace, setOnline, setDistance, setAddress, setPublish, setIsAgency, setAvatar, initProfile, setSuccess, initInformation, setPosition, deleteMessages, setStatus } = setProfileReducer.actions;
 
 export default setProfileReducer.reducer;

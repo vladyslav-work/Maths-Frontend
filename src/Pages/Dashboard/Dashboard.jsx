@@ -2,14 +2,14 @@ import React, { useEffect, useState } from "react";
 import './Dashboard.css'
 import MyProfile from "./Components/MyProfile/MyProfile";
 import Messages from "./Components/Messages/Messages";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { getMyMessages, readMessages } from "../../store/setProfile";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Main from "./Components/Main/Main";
+import Setting from "./Components/Setting/Setting";
 
 const DashBoard = () => {
   const dispatch = useDispatch()
-  const { _id: profileId, status } = useSelector(state => state.profile.user)
   const location = useLocation()
 
   const [tab, setTab] = useState('dashboard')
@@ -40,6 +40,7 @@ const DashBoard = () => {
       </div>
       <div className="dashboard-content">
         {tab === 'dashboard' && <Main />}
+        {tab === 'setting' && <Setting />}
         {tab === 'profile' && <MyProfile />}
         {tab === 'message' && <Messages />}
       </div>
