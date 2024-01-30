@@ -79,19 +79,9 @@ const Navbar = () => {
             <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${API_URL}${avatar}` : defaultAvatar})` }}></div>
             {showProfileMenu && (<div className="profile-menu" >
               <ul>
-                {
-                  profileId && status > 0
-                    ? <>
-                      <li><Link to="/dashboard" className='link'>{fullName}</Link></li>
-                      <hr />
-                      <li><Link to='/dashboard' className='link'>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</Link></li>
-                    </>
-                    : <>
-                      <li><Link to="/profile" className='link'>{fullName}</Link></li>
-                      <hr />
-                      <li><Link to='/profile' className='link'>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</Link></li>
-                    </>
-                }
+                <li><Link to="/dashboard" className='link'>{fullName}</Link></li>
+                <hr />
+                <li><Link to='/dashboard' className='link'>{unreadMessageCount > 0 ? <Badge badgeContent={unreadMessageCount} color='error'>Dashboard</Badge> : 'Dashboard'}</Link></li>
                 <li><Link to="/billing">Subscription</Link></li>
                 <li><Link to='/' onClick={() => {
                   logoutHandle()
@@ -126,13 +116,9 @@ const Navbar = () => {
       <div className={'menu ' + (menuOpen && 'active')}>
         <ul>
           {isAuth && <li className='full-name'>
-            {profileId && status > 0
-              ? <Link className="nav-item link" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${API_URL}${avatar}` : defaultAvatar})`, display: 'inline-block', justifyContent: 'flex-start' }}></div> {fullName}
-              </Link>
-              : <Link className="nav-item link" to="/profile" onClick={() => setMenuOpen(!menuOpen)} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${API_URL}${avatar}` : defaultAvatar})`, display: 'inline-block', justifyContent: 'flex-start' }}></div> {fullName}
-              </Link>}
+            ? <Link className="nav-item link" to="/dashboard" onClick={() => setMenuOpen(!menuOpen)} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <div className='avatar' style={{ backgroundImage: `url(${avatar ? `${API_URL}${avatar}` : defaultAvatar})`, display: 'inline-block', justifyContent: 'flex-start' }}></div> {fullName}
+            </Link>
           </li>}
           <li>
             <Link className="nav-item link" to="/" onClick={() => setMenuOpen(!menuOpen)}>
