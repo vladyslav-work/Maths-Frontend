@@ -5,6 +5,7 @@ import Messages from "./Components/Messages/Messages";
 import { useDispatch, useSelector } from "react-redux";
 import { getMyMessages, readMessages } from "../../store/setProfile";
 import { Link, useLocation, useParams } from "react-router-dom";
+import Main from "./Components/Main/Main";
 
 const DashBoard = () => {
   const dispatch = useDispatch()
@@ -38,6 +39,7 @@ const DashBoard = () => {
         <Link className={"tab" + (tab === 'message' ? ' active' : '')} to="/dashboard?tab=message">Messages</Link>
       </div>
       <div className="dashboard-content">
+        {tab === 'dashboard' && <Main />}
         {tab === 'profile' && <MyProfile />}
         {tab === 'message' && <Messages />}
       </div>
