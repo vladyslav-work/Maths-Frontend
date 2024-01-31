@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import './ForgotPassword.css';
 import Box from '@mui/material/Box';
 import { LoadingButton } from '@mui/lab';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import SweetAlert from 'sweetalert2';
 import CssTextField from '../../Components/CssTextField';
 import { API_URL } from '../../api';
@@ -11,6 +11,7 @@ import { showErrorMessage } from '../../utils';
 
 const ForgotPassword = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const queryParams = new URLSearchParams(location.search);
 
   // Access individual query parameters by name
@@ -62,8 +63,9 @@ const ForgotPassword = () => {
           confirmButtonColor: '#0099FF',
           customClass: {
             icon: 'no-before-icon',
-          },
+          }
         });
+        navigate('/signin')
       } catch (error) {
         console.log(error);
         showErrorMessage(error.response?.data?.message || "Reset Process confirm failed, please try again!")
@@ -99,6 +101,7 @@ const ForgotPassword = () => {
             icon: 'no-before-icon',
           },
         });
+        navigate('/')
       } catch (error) {
         console.log(error);
         showErrorMessage(error.response?.data?.message || "Reset Process create failed, please try again!")
