@@ -10,6 +10,7 @@ const initialState = {
   firstName: null,
   lastName: null,
   gender: null,
+  isGuest: false,
   levelNames: ['7+/11+', 'Primary', 'Secondary', 'GCSE', 'A-level', 'Degree/Adult'],
   signup: {
     waiting: false,
@@ -99,9 +100,9 @@ const mainSlice = createSlice({
   },
   extraReducers: (builder) => builder
     .addCase(signup.pending, (state) => ({ ...state, signup: { success: 0, waiting: true, message: '' } }))
-    .addCase(signup.fulfilled, (state) => ({
+    .addCase(signup.fulfilled, (state, action) => ({
       ...state,
-      signup: { success: 1, waiting: false, message: '' }
+      signup: { success: 1, waiting: false, message: action.payload?.message }
     }))
     .addCase(signup.rejected, (state, action) => {
       console.log(action);

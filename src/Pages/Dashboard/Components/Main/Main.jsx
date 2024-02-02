@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import './Main.css'
 import { useSelector } from "react-redux";
 
-
 const Main = (props) => {
   const { _id, status } = useSelector(state => state.profile.user)
   const { messages } = useSelector(state => state.profile)
@@ -11,7 +10,7 @@ const Main = (props) => {
   useEffect(() => {
     const count = messages.filter((message) => !message.read).length
     if(count > 1) setUnreadCount(`There are ${count} unread messages.`)
-    if(count === 1) unreadCount(`There is ${count} unread message.`)
+    if(count === 1) setUnreadCount(`There is ${count} unread message.`)
   }, [messages, unreadCount])
 
   let profileStatus = 'You didn\'t create your profile.'

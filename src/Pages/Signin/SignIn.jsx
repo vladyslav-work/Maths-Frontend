@@ -4,9 +4,9 @@ import Box from '@mui/material/Box';
 import { LoadingButton } from '@mui/lab';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import SweetAlert from 'sweetalert2';
-import CssTextField from '../../Components/CssTextField';
 import { useDispatch, useSelector } from 'react-redux';
 import { initLogin, login } from '../../store/main';
+import { TextField } from '@mui/material';
 
 const SignIn = () => {
   const dispatch = useDispatch();
@@ -17,15 +17,21 @@ const SignIn = () => {
 
   // Access individual query parameters by name
   const redirect = queryParams.get('redirect');
+  const guest = queryParams.get('guest');
+
+  const [user, setUser] = useState({
+    email: '',
+    password: '',
+    isGuest: false
+  });
 
   useEffect(() => {
     if(isAuth) navigate(redirect ?? '/')
   }, [isAuth, redirect, navigate])
-
-  const [user, setUser] = useState({
-    email: '',
-    password: ''
-  });
+  useEffect(() => {
+    console.log(guest);
+    if (guest !== null) setUser({ ...user, isGuest: true });
+  }, [guest, user]);
 
   const createUser = (user) => {
     if (waiting) return;
@@ -112,8 +118,7 @@ const SignIn = () => {
             <div className="form">
               <hr />
               <div style={{ width: '100%' }} className='name-box'>
-                <CssTextField
-                  required
+                <TextField
                   id="email-input"
                   label="Email"
                   type="email"
@@ -123,7 +128,7 @@ const SignIn = () => {
                 />
               </div>
               <div style={{ width: '100%' }} className='name-box'>
-                <CssTextField
+                <TextField
                   id="password-input"
                   label="Password"
                   type='password'
@@ -133,6 +138,24 @@ const SignIn = () => {
                   onChange={(e) => setUser({ ...user, password: e.target.value })}
                 />
               </div>
+              {/* <div style={{ width: "100%" }} className="name-box">
+                <FormControl fullWidth style={{ margin: "8px" }}>
+                  <InputLabel id="account-type-label">Account Type</InputLabel>
+                  <Select
+                    labelId="account-type-label"
+                    id="account-type"
+                    value={user.isGuest ? "guest" : "tutor"}
+                    label="Account Type"
+                    style={{ flex: 1 }}
+                    onChange={(e) =>
+                      setUser({ ...user, isGuest: e.target.value === "guest" })
+                    }
+                  >
+                    <MenuItem value="tutor">Tutor</MenuItem>
+                    <MenuItem value="guest">Guest</MenuItem>
+                  </Select>
+                </FormControl>
+              </div> */}
               <p style={{ width: '100%', padding: '0.5rem', textAlign: 'left', margin: '0' }}>
                 <Link to='/forgot_password' className='blue link'> Forgot Password </Link>
               </p>
@@ -148,7 +171,7 @@ const SignIn = () => {
                 </LoadingButton>
               </span>
               <p style={{ width: '100%', padding: '0.5rem', textAlign: 'center', margin: '0' }}>
-                New user?  <Link to='/signup' className='blue link'> Create an account </Link>
+                New user?  <Link to={"/signup" + location.search} className='blue link'> Create an account </Link>
               </p>
             </div>
           </Box>

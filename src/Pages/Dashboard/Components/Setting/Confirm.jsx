@@ -48,7 +48,7 @@ export default function Confirm(props) {
 
   return (
     <React.Fragment>
-      <Button variant="outlined" color="error" onClick={handleClickOpen}>
+      <Button variant="outlined" color="error" onClick={handleClickOpen} fullWidth={props.isMobile}>
         {deactivate ? "Deactivate account" : "Delete account"}
       </Button>
       <Dialog

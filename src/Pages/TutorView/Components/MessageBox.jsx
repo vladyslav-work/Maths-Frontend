@@ -4,22 +4,47 @@ import Textarea from '../../../Components/TextArea';
 import { Button } from '@mui/material';
 import { createAxiosInstance } from '../../../api';
 import SweetAlert from 'sweetalert2'
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 const MessageBox = (props) => {
   const { tutor } = props
+  const navigate = useNavigate()
   const [message, setMessage] = useState('')
+  const {userId} = useSelector(state => state.main)
 
   const sendMessage = (e) => {
     e.stopPropagation()
-    console.log('111');
     if (message.trim().length === 0) {
-      console.log('222');
       SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
+        icon: 'error',
         imageHeight: '100px',
         title: 'Oops...',
         text: 'Your message is empty, please input your message.',
         confirmButtonColor: '#0099FF',
+      });
+      return
+    }
+    if(!userId) {
+      SweetAlert.fire({
+        // position: 'top-end',
+        icon: 'info',
+        imageHeight: '100px',
+        title: 'Confirm',
+        html: "You should login as guest to send a message. Could you sign up as guest now?",
+        // text: ' I will respond to you as soon as I can.   ---Meera Vasudeva---',
+        width: 600,
+        confirmButtonColor: '#0099FF',
+        cancelButtonColor: 'rgb(255 0 0 / 76%)',
+        showCancelButton: true,
+        confirmButtonText: 'Login',
+        customClass: {
+          icon: 'no-before-icon',
+        },
+      }).then((result) => {
+        if(result.isConfirmed){
+          navigate('/signup?guest')
+        }
       });
       return
     }

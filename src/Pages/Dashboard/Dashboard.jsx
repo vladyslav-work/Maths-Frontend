@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import './Dashboard.css'
 import MyProfile from "./Components/MyProfile/MyProfile";
 import Messages from "./Components/Messages/Messages";
-import { useDispatch } from "react-redux";
-import { getMyMessages, readMessages } from "../../store/setProfile";
+import { useDispatch, useSelector } from "react-redux";
+import { getMyMessages } from "../../store/setProfile";
 import { Link, useLocation } from "react-router-dom";
 import Main from "./Components/Main/Main";
 import Setting from "./Components/Setting/Setting";
@@ -13,6 +13,7 @@ const DashBoard = () => {
   const location = useLocation()
 
   const [tab, setTab] = useState('dashboard')
+  const { isGuest } = useSelector(state => state.main)
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -21,30 +22,32 @@ const DashBoard = () => {
     if (tabName && tabName !== "") {
       setTab(tabName);
     } else {
-      setTab("dashboard");
+      if (isGuest) {
+        setTab("setting");
+      } else {
+        setTab("dashboard");
+      }
     }
-  }, [location]);
+  }, [isGuest, location]);
 
   useEffect(() => {
     dispatch(getMyMessages())
-    dispatch(readMessages())
   }, [dispatch])
 
   return (
     <div className="dashboard-container">
       <div className="dashboard-menu">
-        <Link className={"tab" + (tab === 'dashboard' ? ' active' : '')} to="/dashboard">Dashboard</Link>
+        {isGuest || <Link className={"tab" + (tab === 'dashboard' ? ' active' : '')} to="/dashboard">Dashboard</Link>}
         <Link className={"tab" + (tab === 'setting' ? ' active' : '')} to="/dashboard?tab=setting">Account Setting</Link>
-        <Link className={"tab" + (tab === 'profile' ? ' active' : '')} to="/dashboard?tab=profile">Tutor Profile</Link>
-        <Link className={"tab" + (tab === 'message' ? ' active' : '')} to="/dashboard?tab=message">Messages</Link>
+        {isGuest || <Link className={"tab" + (tab === 'profile' ? ' active' : '')} to="/dashboard?tab=profile">Tutor Profile</Link>}
+        {isGuest || <Link className={"tab" + (tab === 'message' ? ' active' : '')} to="/dashboard?tab=message">Messages</Link>}
       </div>
       <div className="dashboard-content">
-        {tab === 'dashboard' && <Main />}
+        {isGuest || (tab === 'dashboard' && <Main />)}
         {tab === 'setting' && <Setting />}
-        {tab === 'profile' && <MyProfile />}
-        {tab === 'message' && <Messages />}
+        {isGuest || (tab === 'profile' && <MyProfile />)}
+        {isGuest || (tab === 'message' && <Messages />)}
       </div>
-
     </div>
   )
 }
