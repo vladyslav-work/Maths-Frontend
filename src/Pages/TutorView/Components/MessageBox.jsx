@@ -31,7 +31,7 @@ const MessageBox = (props) => {
         icon: 'info',
         imageHeight: '100px',
         title: 'Confirm',
-        html: "You should login as guest to send a message. Could you sign up as guest now?",
+        html: "You should login as a Parent/student to send a message. Could you sign up as a Parent/student now?",
         // text: ' I will respond to you as soon as I can.   ---Meera Vasudeva---',
         width: 600,
         confirmButtonColor: '#0099FF',

@@ -197,8 +197,8 @@ const SignUp = () => {
                       setUser({ ...user, isGuest: e.target.value === "guest" })
                     }
                   >
-                    <MenuItem value="tutor">Tutor</MenuItem>
-                    <MenuItem value="guest">Guest</MenuItem>
+                    <MenuItem value="tutor">Tutor or Agency</MenuItem>
+                    <MenuItem value="guest">Parent/student</MenuItem>
                   </Select>
                 </FormControl>
               </div>
