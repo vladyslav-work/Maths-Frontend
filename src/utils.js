@@ -11,7 +11,7 @@ export const getPositionFromPostcode = async (postcode) => {
 }
 export const showErrorMessage = ( message ) => {
   SweetAlert.fire({
-    imageUrl: '/assets/error-icon.png',
+    icon: 'error',
     imageHeight: '100px',
     title: 'Oops...',
     text: message,

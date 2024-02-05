@@ -51,6 +51,13 @@
   text-transform: capitalize;
 }
 
+.my-profile .main-text .alert {
+  text-transform: none;
+  margin-right: 0.5rem;
+  font-size: 18pt;
+  font-weight: 800;
+}
+
 .my-profile .billed {
   position: absolute;
   left: 0;

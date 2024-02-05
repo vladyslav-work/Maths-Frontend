@@ -1,12 +1,12 @@
 import React, {  useState } from 'react';
-import { LocationOnOutlined, EmailOutlined, PhoneOutlined, ComputerOutlined, PersonOutlined } from '@mui/icons-material';
+import { /*LocationOnOutlined,*/ EmailOutlined, PhoneOutlined, ComputerOutlined, PersonOutlined } from '@mui/icons-material';
 import { API_URL } from '../../../api';
 // import { LinkedIn, Twitter, Web, Instagram, Facebook } from '@mui/icons-material';
 
 const MainBox = (props) => {
   const { tutor } = props
   const [showNumber, setShowNumber] = useState(false)
-  const { user, avatar, address, price, title, email, phone, level, gender, qualifications, socialLinks, online, faceToFace } = tutor
+  const { user, avatar, /*address,*/ price, title, email, phone, level, gender, qualifications, socialLinks, online, faceToFace } = tutor
   const { firstName, lastName } = user
   const qualificationsArray = Object.keys(qualifications).filter(qualification => qualifications[qualification] > 0 && qualification !== 'Student')
   const costText = value => `\u00A3${value}`;
@@ -40,7 +40,7 @@ const MainBox = (props) => {
             </div>
           </div>
           <div className="info">
-            {address && <div className="info-item grey"><LocationOnOutlined /> {address}</div>}
+            {/* {address && <div className="info-item grey"><LocationOnOutlined /> {address}</div>} */}
             {email && email.length > 0 && <div className="info-item grey"><EmailOutlined /> {email}</div>}
             {phone && phone.length > 0 &&  <div className="info-item grey">
               <PhoneOutlined />

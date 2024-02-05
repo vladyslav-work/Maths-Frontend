@@ -1,16 +1,13 @@
 import React from "react";
 import "./Setting.css";
-import { Stack, Button, useMediaQuery } from "@mui/material";
+import { Stack, useMediaQuery } from "@mui/material";
 import Confirm from "./Confirm";
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import ConfirmType from "./ConfirmType";
 
-const Setting = (props) => {
-  const navigate = useNavigate();
+const Setting = () => {
   const isMobile = useMediaQuery("(max-width: 525px)");
   const { status } = useSelector((state) => state.profile.user);
-  const { isGuest } = useSelector((state) => state.main);
   return (
     <div className="settings bd-grey">
       <h3>Account Setting</h3>
@@ -18,15 +15,6 @@ const Setting = (props) => {
         <Confirm isMobile={isMobile}/>
         {(status === 0 || status === 1) && <Confirm deactivate isMobile={isMobile}/>}
         <ConfirmType isMobile={isMobile} />
-        {isGuest || (
-          <Button
-            variant="outlined"
-            fullWidth={isMobile}
-            onClick={() => navigate("/billing")}
-          >
-            Subscribe
-          </Button>
-        )}
       </Stack>
     </div>
   );

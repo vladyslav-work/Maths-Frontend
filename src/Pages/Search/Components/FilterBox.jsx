@@ -1,16 +1,19 @@
-import React from 'react';
-import { FormControl, Select, MenuItem, Box, FormControlLabel, Slider, FormLabel, Radio, RadioGroup } from '@mui/material';
+import React, { useState } from 'react';
+import { FormControl, Select, MenuItem, Box, FormControlLabel, Slider, FormLabel, Radio, RadioGroup, FormHelperText } from '@mui/material';
 import Button from '@mui/material/Button';
 import { useDispatch, useSelector } from 'react-redux';
 import { setGender, setLevel, setLocation, setDistance, setIsOnline, setPrice, setFilters, setExam, fetchTutors } from '../../../store/search';
 import PlaceSelect from '../../../Components/PlaceSelect/PlaceSelect';
+import { showErrorMessage } from '../../../utils';
 
 const FilterBox = () => {
   const dispatch = useDispatch();
   const { filters } = useSelector(state => state.search)
-  const { level, gender, isOnline, price, distance, address, exam, latitude, longitude } = filters
+  const { level, gender, isOnline, price, distance, postcode, exam, latitude, longitude } = filters
+  const [postcodeError, setPostcodeError] = useState(null)
 
   const searchHandle = () => {
+    if(postcodeError) showErrorMessage(postcodeError)
     let filterParams = {};
     if (level) filterParams.level = level;
     if (isOnline > -1) filterParams.isOnline = isOnline;
@@ -83,6 +86,11 @@ const FilterBox = () => {
     dispatch(setIsOnline(parseInt(e.target.value)))
   }
 
+  const handlePostcodeChange = (e) => {
+    dispatch(setLocation(e.target.value))
+    setPostcodeError(e.target.value.error)
+  }
+
   return (
     <div className='filter-box'>
       <div className="box bd-grey">
@@ -136,8 +144,9 @@ const FilterBox = () => {
                 </FormControl>
                 {isOnline === 0 && <>
                   <FormControl fullWidth>
-                    <FormLabel className='label'>Position</FormLabel>
-                    <PlaceSelect style={{ width: '100%', margin: 0 }} value={address} onChange={(e) => dispatch(setLocation(e.target.value))} />
+                    <FormLabel className='label'>Postcode(UK only)</FormLabel>
+                    <PlaceSelect style={{ width: '100%', margin: 0 }} value={postcode} onChange={handlePostcodeChange} error={postcodeError}/>
+                    {!!postcodeError && <FormHelperText error={true}>{postcodeError}</FormHelperText>}
                   </FormControl>
                   <FormControl fullWidth>
                     <FormLabel><span className='label'>Distance</span> : Within {distance} Miles</FormLabel>

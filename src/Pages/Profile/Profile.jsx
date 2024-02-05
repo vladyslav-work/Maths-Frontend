@@ -32,14 +32,15 @@ const Profile = () => {
   const nextStep = () => {
     if (step === 5) return
     if (step !== 0) return goToStep(step + 1)
-    const needTest = level['Secondary'] || level['GCSE'] || level['A-Level']
+    const needTest = level['Secondary'] || level['GCSE'] || level['A-level']
+  console.log(level, needTest);
     goToStep(needTest ? 1 : 2)
   }
 
   const backStep = () => {
     if (step === 0) return
     if (step !== 2) return goToStep(step - 1)
-    const needTest = level['Secondary'] || level['GCSE'] || level['A-Level']
+    const needTest = level['Secondary'] || level['GCSE'] || level['A-level']
     goToStep(needTest ? 1 : 0)
   }
 

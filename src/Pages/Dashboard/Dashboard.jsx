@@ -3,7 +3,7 @@ import './Dashboard.css'
 import MyProfile from "./Components/MyProfile/MyProfile";
 import Messages from "./Components/Messages/Messages";
 import { useDispatch, useSelector } from "react-redux";
-import { getMyMessages } from "../../store/setProfile";
+import { getMyMessages, getMyProfile } from "../../store/setProfile";
 import { Link, useLocation } from "react-router-dom";
 import Main from "./Components/Main/Main";
 import Setting from "./Components/Setting/Setting";
@@ -32,6 +32,7 @@ const DashBoard = () => {
 
   useEffect(() => {
     dispatch(getMyMessages())
+    dispatch(getMyProfile())
   }, [dispatch])
 
   return (

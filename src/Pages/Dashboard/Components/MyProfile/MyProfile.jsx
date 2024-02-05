@@ -1,5 +1,5 @@
 import React from "react";
-import { ComputerOutlined, EmailOutlined, Facebook, Instagram, LinkedIn, LocationOnOutlined, PersonOutlined, PhoneOutlined, Web, WhatsApp } from "@mui/icons-material";
+import { ComputerOutlined, EmailOutlined, Facebook, Instagram, LinkedIn, PersonOutlined, PhoneOutlined, Web, WhatsApp } from "@mui/icons-material";
 import { Button } from "@mui/material";
 import './MyProfile.css'
 import { useNavigate } from "react-router-dom";
@@ -21,7 +21,7 @@ const MyProfile = (props) => {
     'whatsapp': <WhatsApp />
   }
   const navigate = useNavigate()
-  const { avatar, address, about, price, qualifications, title, online, faceToFace, gender, links, email, phone, level, _id, status } = useSelector(state => state.profile.user)
+  const { avatar, /*address,*/ about, price, qualifications, title, online, faceToFace, gender, links, email, phone, level, _id, status } = useSelector(state => state.profile.user)
   const { firstName, lastName, /* billedAt, createdAt */ } = useSelector(state => state.main)
   const qualificationArray = Object.keys(qualifications).filter(key => qualifications[key] > 0 && key !== 'Student')
   const availableLinkObject = {}
@@ -61,7 +61,7 @@ const MyProfile = (props) => {
       <div className="description">
         <div className="tutor-header">
           <div className="text">
-            {(_id && status > 0) ? <>
+            {_id && (status === 1 ? <>
               <div className="main-text">
                 <div className="names">
                   <span className="name">{firstName}</span>
@@ -71,7 +71,7 @@ const MyProfile = (props) => {
               </div>
               <div className="info">
                 <div className="info-items">
-                  {address && <span className="info-item"><LocationOnOutlined /> {address}</span>}
+                  {/* {address && <span className="info-item"><LocationOnOutlined /> {address}</span>} */}
                   {email && <span className="info-item grey"><EmailOutlined /> {email}</span>}
                   {phone && <span className="info-item grey"><PhoneOutlined /> {phone}</span>}
                 </div>
@@ -79,9 +79,9 @@ const MyProfile = (props) => {
             </> :
               <div className="main-text" style={{ padding: '1rem' }}>
                 <div className="names">
-                  <span className="name">You haven't submitted your profile yet.</span>
+                  <span className="alert">{status === -1 ? "You haven't submitted your profile yet." : status === 0 ? "Please wait for approvement of admin." : "Your profile is deactivated."}</span>
                 </div>
-              </div>}
+              </div>)}
           </div>
           <div className="button"><Button variant="contained" style={{ textWrap: 'nowrap' }} onClick={() => navigate('/profile')} className="bg-blue">{_id ? 'Edit profile' : 'Create profile'}</Button></div>
         </div>

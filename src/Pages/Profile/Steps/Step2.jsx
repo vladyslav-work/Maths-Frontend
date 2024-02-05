@@ -9,7 +9,7 @@ import PlaceSelect from '../../../Components/PlaceSelect/PlaceSelect';
 
 const Step2 = (props) => {
   const { goBack, goNext, save } = props
-  const { price, online, faceToFace, distance, address, postcode, _id: profileId } = useSelector(state => state.profile.information)
+  const { price, online, faceToFace, distance, postcode, _id: profileId } = useSelector(state => state.profile.information)
   const dispatch = useDispatch()
   //----------- price -------------
   const minDistance = 0;
@@ -44,7 +44,7 @@ const Step2 = (props) => {
       return;
     }
     if (faceToFace) {
-      if (address.trim().length === 0) {
+      if (postcode.trim().length === 0) {
         showErrorMessage('Please input your location.')
         return;
       }
@@ -106,13 +106,13 @@ const Step2 = (props) => {
                 name="row-radio-buttons-group"
                 style={{ justifyContent: "space-between" }}
               >
-                <FormControlLabel control={<Checkbox checked={online} onChange={e => dispatch(setOnline(e.target.checked))} />} label="Online" />
-                <FormControlLabel control={<Checkbox checked={faceToFace} onChange={e => dispatch(setFaceToFace(e.target.checked))} />} label="Face to face" />
+                <FormControlLabel control={<Checkbox checked={online} onChange={e => dispatch(setOnline(e.target.checked))} size='large'/>} label="Online" />
+                <FormControlLabel control={<Checkbox checked={faceToFace} onChange={e => dispatch(setFaceToFace(e.target.checked))} size='large'/>} label="Face to face" />
               </FormGroup>
             </FormControl>
             {faceToFace && <>
               <FormControl className='name-box'>
-                <FormLabel id="demo-row-radio-buttons-group-label" style={{marginBottom: '0.5rem'}}>Postcode {!address || address === '' ? '' : ` : ${postcode}`}</FormLabel>
+                <FormLabel id="demo-row-radio-buttons-group-label" style={{marginBottom: '0.5rem'}}>Postcode {!postcode || postcode === '' ? '' : ` : ${postcode}`}</FormLabel>
                 <PlaceSelect variant="outlined" className='name-box' onChange={handlePlaceSelect} />
                   <FormHelperText>Your full address will never be shown. Only area e.g. London, Muswell Hill</FormHelperText>
               </FormControl>

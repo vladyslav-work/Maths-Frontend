@@ -13,6 +13,7 @@ const initialState = {
     latitude: -1,
     longitude: -1,
     exam: null,
+    postcode: ''
   },
   loading: false,
   resultCount: 0,
@@ -67,7 +68,7 @@ const searchSlice = createSlice({
     }).addCase(fetchTutors.rejected, (state, action) => {
       SweetAlert.fire(
         {
-          imageUrl: '/assets/error-icon.png',
+          icon: 'error',
           imageHeight: '100px',
           title: 'Oops...',
           text: action.payload?.message || 'Failed fetching tutors.',
