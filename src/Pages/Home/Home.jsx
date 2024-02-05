@@ -11,6 +11,7 @@ import AcrossCard from './Components/AcrossCard'
 import { createAxiosInstance } from '../../api'
 import { setUser } from '../../store/main'
 import { ReactComponent as UnderCurve } from '../../assets/images/undercurve.svg';
+import { setToken } from '../../utils'
 
 const Home = () => {
   const dispatch = useDispatch()
@@ -94,7 +95,8 @@ const Home = () => {
           icon: 'no-before-icon',
         },
       });
-      dispatch(setUser(response.data))
+      dispatch(setUser(response.data.userInfo))
+      dispatch(setToken(response.data.token))
     }).catch(err => {
       SweetAlert.fire({
         imageUrl: '/assets/error-icon.png',
