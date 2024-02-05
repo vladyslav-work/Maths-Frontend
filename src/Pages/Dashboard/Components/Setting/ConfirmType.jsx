@@ -37,7 +37,7 @@ export default function ConfirmType(props) {
   return (
     <React.Fragment>
       <Button variant="outlined" color="error" onClick={handleClickOpen} fullWidth={props.isMobile}>
-      change account as {isGuest ? "tutor" : " guest"}
+      change account as {isGuest ? "tutor" : " parent/student"}
       </Button>
       <Dialog
         open={open}
@@ -46,13 +46,13 @@ export default function ConfirmType(props) {
         aria-describedby="alert-dialog-description"
       >
         <DialogTitle id="alert-dialog-title">
-        Change your account to {isGuest ? "tutor" : " guest"} account?
+        Change your account to {isGuest ? "tutor" : " parent/student"} account?
         </DialogTitle>
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
             {isGuest
               ? "Your account will be tutor account that will have a profile and will be searched by students and parents."
-              : "Changing your account to guest account will delete your profile. Once deleted, your profile will be unable to be recovered."}
+              : "Changing your account to parent/student account will delete your profile. Once deleted, your profile will be unable to be recovered."}
           </DialogContentText>
         </DialogContent>
         <DialogActions>
