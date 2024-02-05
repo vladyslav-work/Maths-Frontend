@@ -7,7 +7,7 @@ import {
   LinkedIn,
   PersonOutlined,
   PhoneOutlined,
-  Web
+  Web,
 } from "@mui/icons-material";
 import { Button } from "@mui/material";
 import "./MyProfile.css";
@@ -23,10 +23,10 @@ const MyProfile = (props) => {
 
   const socialLinkIcons = {
     facebook: <Facebook />,
-    website: <Web style={{ color: '#10ac02' }}/>,
-    linkedin: <LinkedIn style={{ color: '#0d4c94' }}/>,
-    instagram: <Instagram style={{ color: '#7700ff' }}/>,
-    x: <Twitter style={{ width: "24px", padding: "1px" }} />
+    website: <Web style={{ color: "#10ac02" }} />,
+    linkedin: <LinkedIn style={{ color: "#0d4c94" }} />,
+    instagram: <Instagram style={{ color: "#7700ff" }} />,
+    x: <Twitter style={{ width: "24px", padding: "1px" }} />,
   };
   const navigate = useNavigate();
   const {
@@ -104,45 +104,46 @@ const MyProfile = (props) => {
       <div className="description">
         <div className="tutor-header">
           <div className="text">
-            {_id &&
-              (status === 1 ? (
-                <>
-                  <div className="main-text">
-                    <div className="names">
-                      <span className="name">{firstName}</span>
-                      <span className="name">{lastName}</span>
-                    </div>
-                    <div className="title blue">{title}</div>
-                  </div>
-                  <div className="info">
-                    <div className="info-items">
-                      {/* {address && <span className="info-item"><LocationOnOutlined /> {address}</span>} */}
-                      {email && (
-                        <span className="info-item grey">
-                          <EmailOutlined /> {email}
-                        </span>
-                      )}
-                      {phone && (
-                        <span className="info-item grey">
-                          <PhoneOutlined /> {phone}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <div className="main-text" style={{ padding: "1rem" }}>
+            {_id && status === 1 ? (
+              <>
+                <div className="main-text">
                   <div className="names">
-                    <span className="alert">
-                      {status === -1
-                        ? "You haven't submitted your profile yet."
-                        : status === 0
-                        ? "Please wait for approvement of admin."
-                        : "Your profile is deactivated."}
-                    </span>
+                    <span className="name">{firstName}</span>
+                    <span className="name">{lastName}</span>
+                  </div>
+                  <div className="title blue">{title}</div>
+                </div>
+                <div className="info">
+                  <div className="info-items">
+                    {/* {address && <span className="info-item"><LocationOnOutlined /> {address}</span>} */}
+                    {email && (
+                      <span className="info-item grey">
+                        <EmailOutlined /> {email}
+                      </span>
+                    )}
+                    {phone && (
+                      <span className="info-item grey">
+                        <PhoneOutlined /> {phone}
+                      </span>
+                    )}
                   </div>
                 </div>
-              ))}
+              </>
+            ) : (
+              <div className="main-text" style={{ padding: "1rem" }}>
+                <div className="names">
+                  <span className="alert">
+                    {!_id
+                      ? "You haven't created a profile yet."
+                      : status === -1
+                      ? "You have a profile as draft, but not submitted."
+                      : status === 0
+                      ? "Please wait for approvement of admin."
+                      : "Your profile is deactivated."}
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
           <div className="button">
             <Button
