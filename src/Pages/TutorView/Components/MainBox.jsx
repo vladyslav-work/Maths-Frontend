@@ -6,7 +6,7 @@ import { API_URL } from '../../../api';
 const MainBox = (props) => {
   const { tutor } = props
   const [showNumber, setShowNumber] = useState(false)
-  const { user, avatar, /*address,*/ price, title, email, phone, level, gender, qualifications, socialLinks, online, faceToFace } = tutor
+  const { user, avatar, /*address,*/ price, title, email, phone, level, gender, qualifications, online, faceToFace } = tutor
   const { firstName, lastName } = user
   const qualificationsArray = Object.keys(qualifications).filter(qualification => qualifications[qualification] > 0 && qualification !== 'Student')
   const costText = value => `\u00A3${value}`;
@@ -14,7 +14,6 @@ const MainBox = (props) => {
   const femaleAvatar = '/assets/image/user/female.png'
   const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
   const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
-  const countLinks = socialLinks ? Object.keys(socialLinks).filter(key => socialLinks[key]).length : 0
   return (
     <div className="box main bd-grey">
       <div className="avatar">
