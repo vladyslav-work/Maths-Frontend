@@ -122,7 +122,7 @@ const Step3 = (props) => {
                 <TextField variant="outlined" hiddenLabel style={{ margin: '0' }} onChange={(e) => setNewTitle(e.target.value)} placeholder='E.g. Experienced and committed maths tutor. Limit: 50 characters' error={error['title']} value={title}/>
               </FormControl>
               <FormControl style={{ marginTop: '1rem' }} className='name-box'>
-                <FormLabel id="demo-row-radio-buttons-group-label" className='mb-1'>Upload a professional profile of yourself or your company's logo</FormLabel>
+                <FormLabel id="demo-row-radio-buttons-group-label" className='mb-1'>Upload a professional profile of yourself{isAgency > 0 && " or your company's logo"}</FormLabel>
                 <div style={{ display: 'flex', justifyContent: 'center' }}>
                   <div className='image-input'>
                     <UploadAvatar/>
