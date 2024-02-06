@@ -54,7 +54,6 @@ const Navbar = () => {
   }, []);
 
   const handleClick = () => {
-    console.log(showProfileMenu);
     setShowProfileMenu(!showProfileMenu);
   };
   const dispatch = useDispatch();

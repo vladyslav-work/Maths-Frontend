@@ -72,7 +72,6 @@ const Billing = () => {
 
   const handleError = () => {
     let newError = {}
-    console.log(card);
     const body = {
       card: card.replace(/ /g, ''),
       expire: expire.replace(/\//g, ''),
@@ -103,7 +102,6 @@ const Billing = () => {
     if (body.cvc.trim().length < 3) newError.cvc = 'Please input valid value'
     if (body.cvc.trim().length === 0) newError.cvc = 'Please input your name'
     setError(newError)
-    console.log(newError);
     if (Object.keys(newError).length > 0) return null
     return body
   }
@@ -137,7 +135,6 @@ const Billing = () => {
   }
 
   const charge = async (cardResponse) => {
-    console.log(cardResponse);
     return createAxiosInstance()
       .post("/api/billings/", { token: cardResponse?.id })
       .then(() => {
@@ -172,7 +169,6 @@ const Billing = () => {
   }, []);
 
   const loadStripe = () => {
-    console.log('process.env.REACT_APP_STRIPE_PUBLIC_KEY', process.env.REACT_APP_STRIPE_PUBLIC_KEY);
     if (!window.document.getElementById("stripe-script")) {
       var s = window.document.createElement("script");
       s.id = "stripe-script";

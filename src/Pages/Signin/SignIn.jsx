@@ -29,7 +29,6 @@ const SignIn = () => {
     if(isAuth) navigate(redirect ?? '/')
   }, [isAuth, redirect, navigate])
   useEffect(() => {
-    console.log(guest);
     if (guest !== null) setUser({ ...user, isGuest: true });
   }, [guest, user]);
 

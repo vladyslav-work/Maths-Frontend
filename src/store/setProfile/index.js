@@ -154,7 +154,6 @@ const setProfileReducer = createSlice({
     setSuccess: (state, action) => {
       state.success = action.payload.success
       state.message = action.payload.message
-      console.log(action.payload, state.success);
     },
     initInformation: (state) => {
       state.information = state.user
@@ -179,7 +178,6 @@ const setProfileReducer = createSlice({
       .addCase(saveProfile.rejected, (state, action) => ({ ...state, success: -1, message: action.payload?.message || "Your profile save failed. Please try again." }))
       .addCase(submitProfile.pending, (state, action) => ({ ...state, success: 0, message: '' }))
       .addCase(submitProfile.fulfilled, (state, action) => {
-        console.log('fulfilled', action.payload);
         return { ...state, user: { ...state.user, ...action.payload }, success: 1, message: "Your profile is submitted successfully. Your account is live now." }
       })
       .addCase(submitProfile.rejected, (state, action) => ({ ...state, success: -1, message: action.payload?.message || "Your profile submit failed. Please try again." }))

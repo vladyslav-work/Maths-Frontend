@@ -18,7 +18,6 @@ const DashBoard = () => {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const tabName = params.get("tab");
-    console.log(tabName);
     if (tabName && tabName !== "") {
       setTab(tabName);
     } else {

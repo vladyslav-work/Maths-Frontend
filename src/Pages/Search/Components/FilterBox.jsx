@@ -13,7 +13,7 @@ const FilterBox = () => {
   const [postcodeError, setPostcodeError] = useState(null)
 
   const searchHandle = () => {
-    if(postcodeError) showErrorMessage(postcodeError)
+    if(postcodeError) return showErrorMessage(postcodeError)
     let filterParams = {};
     if (level) filterParams.level = level;
     if (isOnline > -1) filterParams.isOnline = isOnline;

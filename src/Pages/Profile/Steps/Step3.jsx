@@ -69,7 +69,6 @@ const Step3 = (props) => {
     if (newLink.linkName === '') newLinkError['name'] = true
     if (newLink.linkValue.trim().length === 0) newLinkError['value'] = true
     setLinkError(newLinkError)
-    console.log(newLinkError);
     if (Object.keys(newLinkError).length > 0) return;
     dispatch(setLinks({ [newLink.linkName]: newLink.linkValue }))
     setNewLink(null)

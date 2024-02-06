@@ -105,7 +105,6 @@ const mainSlice = createSlice({
       signup: { success: 1, waiting: false, message: action.payload?.message }
     }))
     .addCase(signup.rejected, (state, action) => {
-      console.log(action);
       return {
         ...state,
         signup: { success: -1, waiting: false, message: action.payload?.message }

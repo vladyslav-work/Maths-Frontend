@@ -15,7 +15,6 @@ const MainBox = (props) => {
   const defaultAvatar = gender === 1 ? femaleAvatar : maleAvatar
   const userAvatar = avatar ? `${API_URL}${avatar}` : defaultAvatar
   const countLinks = socialLinks ? Object.keys(socialLinks).filter(key => socialLinks[key]).length : 0
-  console.log('socialLinks', socialLinks, countLinks);
   return (
     <div className="box main bd-grey">
       <div className="avatar">

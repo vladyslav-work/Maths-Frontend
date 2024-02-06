@@ -33,7 +33,6 @@ const Profile = () => {
     if (step === 5) return
     if (step !== 0) return goToStep(step + 1)
     const needTest = level['Secondary'] || level['GCSE'] || level['A-level']
-  console.log(level, needTest);
     goToStep(needTest ? 1 : 2)
   }
 
@@ -50,7 +49,6 @@ const Profile = () => {
   const submit = () => dispatch(submitProfile(information))
 
   useEffect(() => {
-    console.log('success', success);
     if(success > 0){
       dispatch(setSuccess({success:0, message:''}))
       navigate('/dashboard')
@@ -86,7 +84,6 @@ const Profile = () => {
     dispatch(setSuccess({success:0, message:''}))
     return () => {
       dispatch(initInformation());
-      console.log('destroy profile');
     }
   }, [dispatch])
 

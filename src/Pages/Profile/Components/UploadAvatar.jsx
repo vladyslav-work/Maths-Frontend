@@ -34,9 +34,7 @@ export default function UploadAvatar() {
   const theme = useTheme();
 
   const handleClickOpen = (event) => {
-    console.log("wefwegwegwegh");
     const file = event.target.files[0];
-    console.log("file", URL.createObjectURL(file));
     setImage(URL.createObjectURL(file));
     setOpen(true);
   };
@@ -65,7 +63,6 @@ export default function UploadAvatar() {
       const response = await fetch(croppedImage);
       const blob = await response.blob();
       const logoFile = new File([blob], "logo.jpg", { type: "image/jpeg" });
-      console.log("donee", { logoFile, croppedImage });
       const formData = new FormData();
       formData.append("file", logoFile);
       formData.append("avatar", avatar);

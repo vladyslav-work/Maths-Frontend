@@ -20,7 +20,6 @@ const TutorBox = (props) => {
   const cutAbout = about?.slice(0, 100)
   const handleReadMore = (e, value) => {
     e.stopPropagation()
-    console.log('true');
     setReadMoreAbout(value)
   }
   const handleClick = () => {

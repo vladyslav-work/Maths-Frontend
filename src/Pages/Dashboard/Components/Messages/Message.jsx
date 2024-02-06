@@ -12,7 +12,6 @@ const Message = (props) => {
   const cutMessage = message.content.slice(0, 40)
   const handleReadMore = (e, value) => {
     e.stopPropagation()
-    console.log('true');
     setReadMoreMessage(value)
   }
   const dispatch = useDispatch()

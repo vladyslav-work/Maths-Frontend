@@ -74,7 +74,6 @@ export default function PlaceSelect(props) {
 
   React.useEffect(() => {
     const getPostcode = async (option) => {
-      console.log("getpostcode", option);
       if (typeof option === "string") return option;
       if (!placesService.current) {
         if (!map) {
@@ -92,7 +91,6 @@ export default function PlaceSelect(props) {
       if (!option?.place_id) {
         return undefined;
       }
-      console.log("getpostcode", 2);
 
       return new Promise((resolve, reject) => {
         placesService.current.getDetails(
@@ -183,6 +181,17 @@ export default function PlaceSelect(props) {
       placesService.current = new window.google.maps.places.PlacesService(map);
     }
     if (!newValue?.place_id) {
+      onChange({
+        target: {
+          value: {
+            placeId: newValue.place_id,
+            postcode: "",
+            latitude: -1,
+            longitude: -1,
+            error: 'Please input a valid postcode'
+          },
+        },
+      });
       return undefined;
     }
 
@@ -194,7 +203,6 @@ export default function PlaceSelect(props) {
       (place, status) => {
         let newError = null;
         if (status === window.google.maps.places.PlacesServiceStatus.OK) {
-          console.log('place', place);
           const location = place.geometry.location;
           const addressComponents = place.address_components;
           const addressList = newValue.description.split(",");
@@ -206,10 +214,6 @@ export default function PlaceSelect(props) {
           let hasPostcode = false, isUK = false
           for (let i = 0; i < addressComponents.length; i++) {
             const component = addressComponents[i];
-            console.log(
-              component.types,
-              component.types.indexOf("postal_code")
-            );
             if (component.types.indexOf("country") !== -1 && component.long_name==='United Kingdom') {
               isUK = true
             }
@@ -235,6 +239,17 @@ export default function PlaceSelect(props) {
           // Use the location for whatever you need
         } else {
           console.error("Place details request failed due to ", status);
+          onChange({
+            target: {
+              value: {
+                placeId: newValue.place_id,
+                postcode: "",
+                latitude: -1,
+                longitude: -1,
+                error: 'Place details request failed'
+              },
+            },
+          });
           return undefined;
         }
       }
