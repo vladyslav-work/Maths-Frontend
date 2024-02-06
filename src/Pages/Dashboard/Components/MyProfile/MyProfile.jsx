@@ -109,7 +109,7 @@ const MyProfile = (props) => {
               </div></>}
             {Object.keys(availableLinkObject).length > 0 && <h3 className="qualification-title"><strong>Social Links</strong></h3>}
             <div className="qualifications">
-              {Object.keys(availableLinkObject).map((linkName, index) => (<span key={index} className="qualification social-link blue bd-blue">{socialLinkIcons[linkName]}  {availableLinkObject[linkName]}</span>))}
+              {Object.keys(availableLinkObject).map((linkName, index) => (<span key={index} className="qualification social-link blue bd-blue">{socialLinkIcons[linkName]}  <span>{availableLinkObject[linkName]}</span></span>))}
             </div>
           </div>
         </>}
