@@ -18,7 +18,7 @@ const Step3 = (props) => {
   const [error, setError] = useState({})
   const [linkError, setLinkError] = useState({})
 
-  const linkNames = [{key: 'faceBook', value:'FaceBook'}, {key: 'instagram', value:'Instagram'}, {key: 'x', value:'X'},{key: 'website', value:'Website'},{key: 'linkedin', value:'Linkedin'}]
+  const linkNames = [{key: 'facebook', value:'FaceBook'}, {key: 'instagram', value:'Instagram'}, {key: 'x', value:'X'},{key: 'website', value:'Website'},{key: 'linkedin', value:'Linkedin'}]
 
   const dispatch = useDispatch()
   const next = () => {

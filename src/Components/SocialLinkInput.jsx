@@ -6,11 +6,11 @@ import { setLinks } from "../store/setProfile";
 import { ReactComponent as Twitter } from '../assets/images/twitter.svg';
 
 const icons = {
-  'faceBook' : <Facebook style={{ marginRight: '0.75rem' }}/> ,
+  'facebook' : <Facebook style={{ marginRight: '0.75rem' }}/> ,
   'instagram' :<Instagram style={{ marginRight: '0.75rem', color: '#7700ff' }} /> ,
   'website' : <Web style={{ marginRight: '0.75rem', color: '#10ac02' }} />,
   'linkedin' :<LinkedIn style={{ marginRight: '0.75rem', color: '#0d4c94' }} /> ,
-  'x' : <Twitter style={{ marginRight: '0.75rem', color: '#000000' }} /> 
+  'x' : <Twitter style={{ marginRight: '0.75rem', color: '#000000', width: "24px" }} /> 
 }
 
 const SocialLinkInput = (props) => {
