@@ -99,7 +99,7 @@ const Home = () => {
       setToken(response.data.token)
     }).catch(err => {
       console.log(err);
-      showErrorMessage(err.response?.message || 'Internal server error.')
+      showErrorMessage(err.response?.data?.message || 'Internal server error.')
     }).finally(() => navigate('/'))
   }, [dispatch, navigate])
 
