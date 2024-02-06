@@ -9,6 +9,7 @@ import { API_URL, createAxiosInstance } from '../../../../api';
 import { showErrorMessage } from '../../../../utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { setUser } from '../../../../store/main';
+import { initProfile } from '../../../../store/setProfile';
 
 export default function ConfirmType(props) {
   const dispatch = useDispatch()
@@ -26,7 +27,8 @@ export default function ConfirmType(props) {
   const submit = async () => {
       try {
         const response = await createAxiosInstance().patch(`${API_URL}/api/auth/changeType`)
-        dispatch(setUser({isGuest: !!response.data.isGuest}))
+        if(response.data.isGuest) dispatch(initProfile())
+        dispatch(setUser({isGuest: response.data.isGuest}))
         handleClose()
       } catch (error) {
         console.log(error);
@@ -37,7 +39,7 @@ export default function ConfirmType(props) {
   return (
     <React.Fragment>
       <Button variant="outlined" color="error" onClick={handleClickOpen} fullWidth={props.isMobile}>
-      change account as {isGuest ? "tutor" : " parent/student"}
+      change account as {isGuest ? "tutor or agency" : " parent/student"}
       </Button>
       <Dialog
         open={open}
