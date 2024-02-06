@@ -155,6 +155,10 @@
   border-radius: 1rem;
   color: darkgray;
 }
+.my-profile .qualifications {
+  display: flex;
+  flex-wrap: wrap;
+}
 
 .my-profile .social-link {
   display: inline-flex;
