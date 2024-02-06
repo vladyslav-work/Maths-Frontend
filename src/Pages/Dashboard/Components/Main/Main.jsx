@@ -61,7 +61,8 @@ const Main = (props) => {
       // Calculate when the data will expire, which is one year after billedAt
       const expirationDate = new Date(billedAtDate);
       expirationDate.setFullYear(expirationDate.getFullYear() + 1);
-      date = expirationDate.toISOString().split("T")[0]; // Format the date as YYYY-MM-DD
+      const options = { day: "numeric", month: "long", year: "numeric" };
+      date = expirationDate.toLocaleDateString("en-GB", options); // Format the date as YYYY-MM-DD
     }
   } else {
     // Convert the createdAt value into a Date object (assuming createdAt is in a valid date format)
