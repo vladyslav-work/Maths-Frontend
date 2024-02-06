@@ -11,7 +11,7 @@ import AcrossCard from './Components/AcrossCard'
 import { createAxiosInstance } from '../../api'
 import { setUser } from '../../store/main'
 import { ReactComponent as UnderCurve } from '../../assets/images/undercurve.svg';
-import { setToken } from '../../utils'
+import { setToken, showErrorMessage } from '../../utils'
 
 const Home = () => {
   const dispatch = useDispatch()
@@ -96,15 +96,10 @@ const Home = () => {
         },
       });
       dispatch(setUser(response.data.userInfo))
-      dispatch(setToken(response.data.token))
+      setToken(response.data.token)
     }).catch(err => {
-      SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
-        imageHeight: '100px',
-        title: 'Oops...',
-        text: err.response?.message || 'Your verification code is not valid, please sign up again.',
-        confirmButtonColor: '#0099FF',
-      });
+      console.log(err);
+      showErrorMessage(err.response?.message || 'Internal server error.')
     }).finally(() => navigate('/'))
   }, [dispatch, navigate])
 
