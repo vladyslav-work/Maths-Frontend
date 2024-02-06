@@ -180,7 +180,7 @@ const Navbar = () => {
                     display: "inline-block",
                     justifyContent: "flex-start",
                   }}
-                ></div>{" "}
+                ></div>
                 {fullName}
               </Link>
             </li>

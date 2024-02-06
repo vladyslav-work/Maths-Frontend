@@ -177,7 +177,7 @@ const Step2 = (props) => {
                     id="demo-row-radio-buttons-group-label"
                     style={{ marginBottom: "0.5rem" }}
                   >
-                    Postcode{" "}
+                    Postcode
                     {!postcode || postcode === "" ? "" : ` : ${postcode}`}
                   </FormLabel>
                   <PlaceSelect

@@ -225,10 +225,10 @@ const SignUp = () => {
                   margin: "0",
                 }}
               >
-                Already have an account?{" "}
+                Already have an account?
                 <Link to={"/signin" + location.search} className="blue">
-                  {" "}
-                  Sign in{" "}
+                  
+                  Sign in
                 </Link>
               </p>
             </div>

@@ -7,8 +7,7 @@ import {
   LinkedIn,
   PersonOutlined,
   PhoneOutlined,
-  Web,
-  WhatsApp,
+  Web
 } from "@mui/icons-material";
 import { Button } from "@mui/material";
 import "./MyProfile.css";
@@ -24,11 +23,10 @@ const MyProfile = (props) => {
 
   const socialLinkIcons = {
     facebook: <Facebook />,
-    website: <Web />,
-    linkedin: <LinkedIn />,
-    instagram: <Instagram />,
-    x: <Twitter style={{ width: "24px", padding: "1px" }} />,
-    whatsapp: <WhatsApp />,
+    website: <Web style={{ color: '#10ac02' }}/>,
+    linkedin: <LinkedIn style={{ color: '#0d4c94' }}/>,
+    instagram: <Instagram style={{ color: '#7700ff' }}/>,
+    x: <Twitter style={{ width: "24px", padding: "1px" }} />
   };
   const navigate = useNavigate();
   const {
@@ -165,7 +163,7 @@ const MyProfile = (props) => {
                 <div className="price">
                   <span className="blue">
                     {costText(price[0])} ~ {price[1]}
-                  </span>{" "}
+                  </span>
                   hr
                 </div>
                 <div className="available">
@@ -188,7 +186,7 @@ const MyProfile = (props) => {
               </div>
               {level && (
                 <pre style={{ margin: "0.5rem 0", textWrap: "pretty" }}>
-                  <strong>Tutoring</strong> :{" "}
+                  <strong>Tutoring</strong> :
                   {Object.keys(level)
                     .filter((levelKey) => level[levelKey])
                     .map((levelKey, index, array) => {
@@ -226,7 +224,7 @@ const MyProfile = (props) => {
                     key={index}
                     className="qualification social-link blue bd-blue"
                   >
-                    {socialLinkIcons[linkName]}{" "}
+                    {socialLinkIcons[linkName]}
                     <span>{availableLinkObject[linkName]}</span>
                   </span>
                 ))}
