@@ -116,7 +116,7 @@ const Step2 = (props) => {
     >
       <div className="form">
         <p className="step-title blue">
-          Select your price price and tutoring options
+          Select your price and tutoring options
         </p>
         <hr style={{ marginBottom: "2rem" }} />
         <div style={{ display: "flex", justifyContent: "center" }}>

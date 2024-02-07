@@ -51,7 +51,7 @@ const TutorBox = (props) => {
         <div className="tutor-body">
           <div className="right-side">
             <div className="price">
-              <span className="blue">{costText(price && price[0])} ~ {price&& price[1]}</span> hr
+              <span className="blue">{costText(price && price[0])} - {price&& price[1]}</span> hr
             </div>
             <div className="available">
               {online && <span className="info-item grey"><ComputerOutlined /> Online</span>}

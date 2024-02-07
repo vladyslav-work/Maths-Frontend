@@ -144,7 +144,7 @@ const FilterBox = () => {
                 </FormControl>
                 {isOnline === 0 && <>
                   <FormControl fullWidth>
-                    <FormLabel className='label'>Postcode(UK only)</FormLabel>
+                    <FormLabel className='label'>Postcode( UK only )</FormLabel>
                     <PlaceSelect style={{ width: '100%', margin: 0 }} value={postcode} onChange={handlePostcodeChange} error={postcodeError}/>
                     {!!postcodeError && <FormHelperText error={true}>{postcodeError}</FormHelperText>}
                   </FormControl>

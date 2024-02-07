@@ -30,7 +30,7 @@ const MainBox = (props) => {
               <div className="title">{title}</div>
             </div>
             <div className='price-option'>
-              <div className='price blue'> {costText(price[0])} ~ {price[1]} </div>
+              <div className='price blue'> {costText(price[0])} - {price[1]} </div>
               <div className='grey'>
                 {online && <span className="info-item grey"><ComputerOutlined /> Online</span>}
                 {faceToFace && <span className="info-item grey"><PersonOutlined /> Face To Face</span>}

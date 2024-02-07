@@ -161,7 +161,7 @@ const MyProfile = (props) => {
               <div className="right-side">
                 <div className="price">
                   <span className="blue">
-                    {costText(price[0])} ~ {price[1]}
+                    {costText(price[0])} - {price[1]}
                   </span>
                   hr
                 </div>
