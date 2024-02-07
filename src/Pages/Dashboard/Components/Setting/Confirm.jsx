@@ -27,8 +27,8 @@ export default function Confirm(props) {
   const submit = async () => {
     if (deactivate) {
       try {
-        await createAxiosInstance().post(`${API_URL}/api/teachers/disable`)
-        dispatch(setStatus(2))
+        await createAxiosInstance().post(`${API_URL}/api/auth/deactivate`)
+        dispatch(setStatus(0))
         handleClose()
       } catch (error) {
         console.log(error);

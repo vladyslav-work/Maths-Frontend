@@ -49,6 +49,7 @@ const Profile = () => {
   const submit = () => dispatch(submitProfile(information))
 
   useEffect(() => {
+    console.log('success', success, message);
     if(success > 0){
       dispatch(setSuccess({success:0, message:''}))
       navigate('/dashboard')
@@ -56,7 +57,7 @@ const Profile = () => {
     }
     if(success < 0){
       SweetAlert.fire({
-        imageUrl: '/assets/error-icon.png',
+        icon: "error",
         imageHeight: '100px',
         title: 'Oops...',
         text: message.length > 0 ? message : 'Can\'t connect with server, Please try again',

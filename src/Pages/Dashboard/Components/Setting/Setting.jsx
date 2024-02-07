@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 import ConfirmType from "./ConfirmType";
 
 const Setting = () => {
-  const isMobile = useMediaQuery("(max-width: 525px)");
+  const isMobile = useMediaQuery("(max-width: 1020px)");
   const { status } = useSelector((state) => state.profile.user);
   return (
     <div className="settings bd-grey">

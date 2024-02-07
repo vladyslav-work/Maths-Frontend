@@ -1,19 +1,19 @@
-import * as React from 'react';
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import { API_URL, createAxiosInstance } from '../../../../api';
-import { showErrorMessage } from '../../../../utils';
-import { useDispatch, useSelector } from 'react-redux';
-import { setUser } from '../../../../store/main';
-import { initProfile } from '../../../../store/setProfile';
+import * as React from "react";
+import Button from "@mui/material/Button";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogTitle from "@mui/material/DialogTitle";
+import { API_URL, createAxiosInstance } from "../../../../api";
+import { setToken, showErrorMessage } from "../../../../utils";
+import { useDispatch, useSelector } from "react-redux";
+import { setUser } from "../../../../store/main";
+import { initProfile } from "../../../../store/setProfile";
 
 export default function ConfirmType(props) {
-  const dispatch = useDispatch()
-  const {isGuest} = useSelector(state => state.main)
+  const dispatch = useDispatch();
+  const { isGuest } = useSelector((state) => state.main);
   const [open, setOpen] = React.useState(false);
 
   const handleClickOpen = () => {
@@ -25,21 +25,33 @@ export default function ConfirmType(props) {
   };
 
   const submit = async () => {
-      try {
-        const response = await createAxiosInstance().patch(`${API_URL}/api/auth/changeType`)
-        if(response.data.isGuest) dispatch(initProfile())
-        dispatch(setUser({isGuest: response.data.isGuest}))
-        handleClose()
-      } catch (error) {
-        console.log(error);
-        showErrorMessage(error.response?.data?.message || 'Changing account type failed, please try again')
-      }
-  }
+    try {
+      const response = await createAxiosInstance().patch(
+        `${API_URL}/api/auth/changeType`
+      );
+      if (response.data.isGuest) dispatch(initProfile());
+      dispatch(setUser({ isGuest: response.data.isGuest }));
+      setToken(response.data.token);
+      handleClose();
+    } catch (error) {
+      console.log(error);
+      handleClose();
+      showErrorMessage(
+        error.response?.data?.message ||
+          "Changing account type failed, please try again"
+      );
+    }
+  };
 
   return (
     <React.Fragment>
-      <Button variant="outlined" color="error" onClick={handleClickOpen} fullWidth={props.isMobile}>
-      change account as {isGuest ? "tutor or agency" : " parent/student"}
+      <Button
+        variant="outlined"
+        color="error"
+        onClick={handleClickOpen}
+        fullWidth={props.isMobile}
+      >
+        change account as {isGuest ? "tutor or agency" : " parent/student"}
       </Button>
       <Dialog
         open={open}
@@ -48,7 +60,8 @@ export default function ConfirmType(props) {
         aria-describedby="alert-dialog-description"
       >
         <DialogTitle id="alert-dialog-title">
-        Change your account to {isGuest ? "tutor" : " parent/student"} account?
+          Change your account to {isGuest ? "tutor" : " parent/student"}{" "}
+          account?
         </DialogTitle>
         <DialogContent>
           <DialogContentText id="alert-dialog-description">

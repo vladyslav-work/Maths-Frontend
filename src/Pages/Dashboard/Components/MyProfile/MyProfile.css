@@ -78,6 +78,7 @@
   font-size: 18pt;
   font-weight: 800;
   text-transform: capitalize;
+  overflow-wrap: anywhere;
 }
 
 .my-profile .avatar .image{

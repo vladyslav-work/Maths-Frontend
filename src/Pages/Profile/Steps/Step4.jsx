@@ -106,7 +106,7 @@ const Step2 = (props) => {
               </RadioGroup>
             </FormControl>
             <FormControl style={{ marginTop: '1rem', flexDirection: 'row', alignItems:'center'}}  className='name-box qualification'>
-              <FormLabel id="demo-row-radio-buttons-group-label">Are currently study for your A-levels or Degree?</FormLabel>
+              <FormLabel id="demo-row-radio-buttons-group-label">Are currently study for your A-level or Degree?</FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-row-radio-buttons-group-label"
@@ -131,7 +131,7 @@ const Step2 = (props) => {
                 onChange={(e) => dispatch(setQualifications({'A-level Student': parseInt(e.target.value)}))}
                 className='study-answer-box'
               >
-                <FormControlLabel value="1" control={<Radio />} label="A-levels" />
+                <FormControlLabel value="1" control={<Radio />} label="A-level" />
                 <FormControlLabel value="0" control={<Radio />} label="University" />
               </RadioGroup>
             </FormControl>

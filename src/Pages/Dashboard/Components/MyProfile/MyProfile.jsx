@@ -135,10 +135,8 @@ const MyProfile = (props) => {
                   <span className="alert">
                     {!_id
                       ? "You haven't created a profile yet."
-                      : status === -1
-                      ? "You have a profile as draft, but not submitted."
                       : status === 0
-                      ? "Please wait for approvement of admin."
+                      ? "You have a profile as draft, but not submitted."
                       : "Your profile is deactivated."}
                   </span>
                 </div>

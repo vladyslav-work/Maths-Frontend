@@ -5,7 +5,11 @@ import { useSelector } from "react-redux";
 const Main = (props) => {
   const { _id, status } = useSelector((state) => state.profile.user);
   const { messages } = useSelector((state) => state.profile);
-  const { createdAt, billedAt } = useSelector((state) => state.main);
+  const {
+    createdAt,
+    billedAt,
+    status: accountStatus,
+  } = useSelector((state) => state.main);
   const [unreadCount, setUnreadCount] = useState(
     "There is no unread messages."
   );
@@ -15,24 +19,28 @@ const Main = (props) => {
     if (count === 1) setUnreadCount(`There is ${count} unread message.`);
   }, [messages, unreadCount]);
 
-  let profileStatus = "You didn't create your profile.";
+  let profileStatus = "";
   if (_id) {
     switch (status) {
-      case -1:
+      case 0:
         profileStatus = "Profile draft";
         break;
-      case 0:
-        profileStatus = "Pending approval";
-        break;
       case 1:
-        profileStatus = "Profile live";
+        if (accountStatus === 1) {
+          profileStatus = "Profile live";
+        } else {
+          profileStatus = "Pending approval";
+        }
         break;
       case 2:
-        profileStatus = "Profile Deactivated";
+        profileStatus = "Profile disabled";
         break;
       default:
+        profileStatus = "Profile not created";
         break;
     }
+  } else {
+    profileStatus = "Profile not created";
   }
 
   const subscriptionStrings = {
@@ -79,7 +87,7 @@ const Main = (props) => {
       const expirationDate = new Date(createdAtDate);
       expirationDate.setMonth(expirationDate.getMonth() + 3);
       const options = { day: "numeric", month: "long", year: "numeric" };
-      date = expirationDate.toLocaleDateString("en-GB", options); // Format the date as YYYY-MM-DD
+      date = expirationDate.toLocaleDateString("en-GB", options);
     }
   }
 

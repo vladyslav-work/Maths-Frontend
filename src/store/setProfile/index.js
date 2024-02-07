@@ -16,17 +16,18 @@ export const saveProfile = createAsyncThunk('profile/save', async (profile, { re
     return response.data
   } catch (error) {
     console.log(error);
-    rejectWithValue(error.response?.data)
+    return rejectWithValue(error.response?.data)
   }
 })
 
 export const submitProfile = createAsyncThunk('profile/submit', async (profile, { rejectWithValue }) => {
   try {
     const response = await profileAPI.submitProfile(profile)
+    console.log(response);
     return response.data
   } catch (error) {
     console.log(error);
-    rejectWithValue(error.response?.data)
+    return rejectWithValue(error.response?.data)
   }
 })
 
@@ -36,7 +37,7 @@ export const getMyMessages = createAsyncThunk('profile/getMyMessage', async (_, 
     return response.data
   } catch (error) {
     console.log(error);
-    rejectWithValue(error.response?.data)
+    return rejectWithValue(error.response?.data)
   }
 })
 
@@ -46,7 +47,7 @@ export const readMessages = createAsyncThunk('profile/readMessages', async (_, {
     return response.data
   } catch (error) {
     console.log(error);
-    rejectWithValue(error.response?.data)
+    return rejectWithValue(error.response?.data)
   }
 })
 
@@ -77,7 +78,7 @@ const initialState = {
     postcode: '',
     distance: 30,
     publish: -1,
-    status: -1,
+    status: 0,
     latitude: -1,
     longitude: -1
   },
@@ -107,7 +108,7 @@ const initialState = {
     postcode: '',
     distance: 30,
     publish: -1,
-    status: -1,
+    status: 0,
     latitude: -1,
     longitude: -1
   },

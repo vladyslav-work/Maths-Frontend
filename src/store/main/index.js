@@ -21,7 +21,8 @@ const initialState = {
     waiting: false,
     success: 0,
     message: ''
-  }
+  },
+  status: 0
 }
 
 // const initialState = {
@@ -89,8 +90,8 @@ const mainSlice = createSlice({
       if (token) {
         try {
           const decodedToken = jwtDecode(token);
-          const {createdAt, billedAt, _id : userId, email, firstName, lastName} = decodedToken
-          return {...state, userId, email, createdAt, billedAt, firstName, lastName}
+          const {createdAt, billedAt, _id : userId, email, firstName, lastName, status, isGuest} = decodedToken
+          return {...state, userId, email, createdAt, billedAt, firstName, lastName, status, isGuest}
         } catch (error) {
           console.log(error);
          return initialState
