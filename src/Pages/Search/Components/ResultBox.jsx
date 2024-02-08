@@ -27,7 +27,7 @@ const ResultBox = () => {
       )}
       <div className="name-box">
         <span style={{ fontSize: "18pt" }}>
-          <span className="blue">{resultCount}</span> {resultText}
+          {resultCount > 0 && <><span className="blue">{resultCount}</span> {resultText}</>}
         </span>
       </div>
       <div className="search-box">
