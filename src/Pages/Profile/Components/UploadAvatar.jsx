@@ -26,6 +26,7 @@ export default function UploadAvatar() {
   const [rotation, setRotation] = useState(0);
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
+  const [wait, setWait] = useState(false);
 
   const onCropComplete = (croppedArea, croppedAreaPixels) => {
     setCroppedAreaPixels(croppedAreaPixels);
@@ -66,6 +67,7 @@ export default function UploadAvatar() {
       const formData = new FormData();
       formData.append("file", logoFile);
       formData.append("avatar", avatar);
+      setWait(true);
       createAxiosInstance()
         .post(`/api/teachers/upload`, formData)
         .then((response) => {
@@ -74,6 +76,9 @@ export default function UploadAvatar() {
         })
         .catch((error) => {
           console.error(error);
+        })
+        .finally(() => {
+          setWait(false);
         });
     } catch (e) {
       console.error(e);
@@ -103,9 +108,7 @@ export default function UploadAvatar() {
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
-        <DialogTitle id="responsive-dialog-title">
-          {"Logo Cropping"}
-        </DialogTitle>
+        <DialogTitle id="responsive-dialog-title">{"Cropping"}</DialogTitle>
         <DialogContent style={{ overflowX: "hidden" }} className="dialog-body">
           <div className="cropper-body">
             <div className="cropper">
@@ -157,8 +160,8 @@ export default function UploadAvatar() {
           <Button autoFocus onClick={handleClose}>
             Cancel
           </Button>
-          <Button onClick={handleFileUpload} autoFocus>
-            Submit
+          <Button onClick={handleFileUpload} autoFocus disabled={wait}>
+            {wait ? "Uploading..." : "Submit"}
           </Button>
         </DialogActions>
       </Dialog>
